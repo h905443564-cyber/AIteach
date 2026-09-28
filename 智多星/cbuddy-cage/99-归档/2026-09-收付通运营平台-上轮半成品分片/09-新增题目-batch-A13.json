@@ -1,0 +1,127 @@
+{
+  "shard": "09-新增题目-batch-A13",
+  "batch": "A",
+  "module_scope": "客户管理",
+  "case_lib_version": "2.1.0",
+  "question_id_range": "Q-086 ~ Q-089",
+  "knowledge_covered": ["K-018"],
+  "questions": [
+    {
+      "question_id": "Q-086",
+      "knowledge_id": "K-018",
+      "knowledge_ids": ["K-018"],
+      "dimension_l1": "C",
+      "dimension_l2": "C2",
+      "question_type": "short_answer",
+      "difficulty": "basic",
+      "question": "收付通运营端管理平台的服务审批中，「业务支撑管理」承担什么作用？它与服务开通审批、服务修改审批是什么关系？",
+      "standard_answer": "业务支撑管理用于查看审批详情并提交业务支撑流程，提供统一的业务处理入口。它与服务开通审批、服务修改审批同属服务审批功能组，三者构成客户管理的三类审批入口：开通审批面向服务开通申请，修改审批面向参数修改申请，业务支撑管理提供查看审批详情与提交流程的统一入口。",
+      "rubric": [
+        {"point_id": "P1", "point": "说明业务支撑管理用于查看审批详情并提交业务支撑流程，提供统一的业务处理入口", "points": 55, "must_have": true},
+        {"point_id": "P2", "point": "指出其与服务开通审批、服务修改审批同属服务审批功能组，三者构成三类审批入口", "points": 45, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "二、客户管理 › 2.3 服务审批",
+        "block_id": "BLK-SFT-020",
+        "snippet": "业务支撑管理用于查看审批详情并提交业务支撑流程，提供统一的业务处理入口。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-concept 基础题，考业务支撑管理的定位；与既有问题分离，避免重复考审批流程顺序。"
+    },
+    {
+      "question_id": "Q-087",
+      "knowledge_id": "K-018",
+      "knowledge_ids": ["K-018"],
+      "dimension_l1": "C",
+      "dimension_l2": "C2",
+      "question_type": "short_answer",
+      "difficulty": "intermediate",
+      "question": "服务修改审批主要审核哪些类型的变更申请？请列出资料列明的变更类型，并说明该入口的审批范围与开通类审批的区别。",
+      "standard_answer": "服务修改审批用于审核商户参数修改申请，涵盖银行账户、结算规则、手续费、风控参数等变更。其审批范围是存量商户的参数变更；服务开通审批用于审核商户的服务开通申请，走分公司 → 行业 → 风险 → 运营的多级审批流程，面向的是新商户的服务开通。",
+      "rubric": [
+        {"point_id": "P1", "point": "答出服务修改审批涵盖银行账户、结算规则、手续费、风控参数等变更", "points": 50, "must_have": true},
+        {"point_id": "P2", "point": "指出修改审批面向存量商户的参数变更", "points": 30, "must_have": true},
+        {"point_id": "P3", "point": "指出开通审批面向新商户的服务开通申请", "points": 20, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "二、客户管理 › 2.3 服务审批",
+        "block_id": "BLK-SFT-020",
+        "snippet": "服务修改审批用于审核商户参数修改申请，涵盖银行账户、结算规则、手续费、风控参数等变更，支持撤销修改申请与不通过撤销。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-rule 中阶题，考修改审批的覆盖范围与两类审批的对象差异。"
+    },
+    {
+      "question_id": "Q-088",
+      "knowledge_id": "K-018",
+      "knowledge_ids": ["K-018"],
+      "dimension_l1": "C",
+      "dimension_l2": "C2",
+      "question_type": "decision",
+      "difficulty": "intermediate",
+      "question": "有人提出：服务开通审批与服务修改审批的关注重点相同，都是核对商户资料是否齐备。请判断该说法是否符合资料口径，并说明两类审批各自的侧重。",
+      "standard_answer": "不符合。开通类审批侧重资料齐备性与合规审查；修改类审批侧重参数变更的合规与可回退（支持撤销修改申请与不通过撤销）。两类审批共同对应「服务修改审批」这一平台特色机制，并与商户参数修改需审批的规则相互印证。",
+      "rubric": [
+        {"point_id": "P1", "point": "判断为不符合资料口径", "points": 30, "must_have": true},
+        {"point_id": "P2", "point": "说明开通类审批侧重资料齐备性与合规审查", "points": 30, "must_have": true},
+        {"point_id": "P3", "point": "说明修改类审批侧重参数变更的合规与可回退（支持撤销）", "points": 40, "must_have": true, "acceptable_variants": ["修改类关注变更合规且可撤销"]}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "二、客户管理 › 2.3 服务审批",
+        "block_id": "BLK-SFT-020",
+        "snippet": "开通类审批侧重资料齐备性与合规审查；修改类审批侧重参数变更的合规与可回退（支持撤销）；两类审批共同对应「服务修改审批」这一平台特色机制，并与前述参数修改需审批的规则相互印证。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-compare 中阶判断题，考两类审批的侧重差异，属易混口径。"
+    },
+    {
+      "question_id": "Q-089",
+      "knowledge_id": "K-018",
+      "knowledge_ids": ["K-018", "K-017"],
+      "dimension_l1": "C",
+      "dimension_l2": "C2",
+      "question_type": "scenario",
+      "difficulty": "advanced",
+      "context": "某商户提交了结算规则调整申请，运营初审时发现其提交的结算银行账户信息与营业执照主体不一致，属于资料不齐备情形。商户催得很急，同时表示如果能撤回就先撤回重新准备材料。",
+      "question": "请说明运营人员应如何处理这次审批、依据哪些材料做判断，以及商户撤回申请的可行性与平台依据。",
+      "standard_answer": "处理方式：该申请属服务修改审批中涵盖的结算规则调整，运营应依据审批时可见的商户详细信息、产品信息、合同信息、风控参数、受理渠道、关联扣款等资料判断变更的合规性；本次因银行账户信息与营业执照主体不一致，属资料不齐备，应作不通过处理，不应放行。撤回可行性：服务修改审批支持撤销修改申请与不通过撤销，商户可以先撤回再重新准备材料；需注意开通类审批不支持撤销，撤销能力属于修改类审批。处置完成后应向商户说明参数变更需审批通过后才生效。",
+      "rubric": [
+        {"point_id": "P1", "point": "指出按服务修改审批处理，判断依据为审批时可见的商户详细信息、产品信息、合同信息、风控参数、受理渠道、关联扣款等资料", "points": 30, "must_have": true},
+        {"point_id": "P2", "point": "指出资料不齐备应作不通过处理、不得放行", "points": 30, "must_have": true},
+        {"point_id": "P3", "point": "指出服务修改审批支持撤销修改申请与不通过撤销，商户可先撤回再重新提交", "points": 25, "must_have": false},
+        {"point_id": "P4", "point": "指出开通类审批不支持撤销，撤销能力属于修改类审批", "points": 15, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1.5,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "二、客户管理 › 2.3 服务审批",
+        "block_id": "BLK-SFT-020",
+        "snippet": "审批时可查看商户详细信息、产品信息、合同信息、风控参数、受理渠道、关联扣款等资料。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-scenario 高阶题，跨 K-018/K-017；考审批判断依据与撤销能力边界。"
+    }
+  ]
+}

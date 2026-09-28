@@ -1,0 +1,156 @@
+{
+  "shard": "09-新增题目-batch-B3",
+  "batch": "B",
+  "module_scope": "清算管理",
+  "case_lib_version": "2.1.0",
+  "question_id_range": "Q-101 ~ Q-105",
+  "knowledge_covered": ["K-024", "K-025"],
+  "questions": [
+    {
+      "question_id": "Q-101",
+      "knowledge_id": "K-024",
+      "knowledge_ids": ["K-024"],
+      "dimension_l1": "B",
+      "dimension_l2": "B4",
+      "question_type": "short_answer",
+      "difficulty": "basic",
+      "question": "在清算管理的对账管理中，「对账文件管理」承担什么作用？它支持哪些具体操作？",
+      "standard_answer": "对账文件管理用于管理银行/渠道对账文件的下载与导入；支持对账文件查询、下载导入配置，并可添加、修改、删除对账下载导入任务。",
+      "rubric": [
+        {"point_id": "P1", "point": "说明对账文件管理用于管理银行/渠道对账文件的下载与导入", "points": 50, "must_have": true},
+        {"point_id": "P2", "point": "说明支持对账文件查询与下载导入配置", "points": 30, "must_have": false},
+        {"point_id": "P3", "point": "说明可添加、修改、删除对账下载导入任务", "points": 20, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "三、清算管理 › 3.3 对账管理",
+        "block_id": "BLK-SFT-025",
+        "snippet": "对账文件管理用于管理银行/渠道对账文件的下载与导入，支持对账文件查询、下载导入配置，可添加、修改、删除对账下载导入任务。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-operation 基础题，考对账文件管理的作用与操作；以子功能切入，不与链路题重复。"
+    },
+    {
+      "question_id": "Q-102",
+      "knowledge_id": "K-024",
+      "knowledge_ids": ["K-024"],
+      "dimension_l1": "B",
+      "dimension_l2": "B4",
+      "question_type": "decision",
+      "difficulty": "basic",
+      "question": "在对账管理中，运营人员可以对查询到的对账流水执行删除操作，用于清除异常对账流水以确保数据准确性。请判断该说法是否符合资料口径。",
+      "standard_answer": "符合。对账流水用于查询对账流水记录并查看对账匹配结果，支持删除异常对账流水以确保数据准确性。",
+      "rubric": [
+        {"point_id": "P1", "point": "判断为符合资料口径", "points": 45, "must_have": true},
+        {"point_id": "P2", "point": "说明对账流水用于查询对账流水记录并查看对账匹配结果", "points": 30, "must_have": true},
+        {"point_id": "P3", "point": "说明支持删除异常对账流水以确保数据准确性", "points": 25, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "三、清算管理 › 3.3 对账管理",
+        "block_id": "BLK-SFT-025",
+        "snippet": "对账流水用于查询对账流水记录并查看对账匹配结果，支持删除异常对账流水以确保数据准确性。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-rule 基础判断题，考对账流水的匹配与异常处理能力。"
+    },
+    {
+      "question_id": "Q-103",
+      "knowledge_id": "K-024",
+      "knowledge_ids": ["K-024"],
+      "dimension_l1": "B",
+      "dimension_l2": "B4",
+      "question_type": "short_answer",
+      "difficulty": "intermediate",
+      "question": "「对账导入流水」与「对账结果回填」在对账链路中相邻且各有分工。请说明两者分别承担什么处理内容。",
+      "standard_answer": "对账导入流水用于查询对账导入的流水记录、检查对账文件是否存在，支持下载与上传对账文件，是对账操作的数据基础。对账结果回填用于将结果回填至交易记录并更新交易的对账状态，支持查询、新增、编辑、保存与删除。",
+      "rubric": [
+        {"point_id": "P1", "point": "说明对账导入流水用于查询导入流水记录、检查对账文件是否存在，支持下载与上传对账文件", "points": 50, "must_have": true},
+        {"point_id": "P2", "point": "说明对账结果回填用于将结果回填至交易记录并更新交易的对账状态", "points": 50, "must_have": true}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "三、清算管理 › 3.3 对账管理",
+        "block_id": "BLK-SFT-025",
+        "snippet": "对账结果回填用于将结果回填至交易记录并更新交易的对账状态，支持查询、新增、编辑、保存与删除。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-compare 中阶题，考相邻两环节的分工，属易混点。"
+    },
+    {
+      "question_id": "Q-104",
+      "knowledge_id": "K-024",
+      "knowledge_ids": ["K-024", "K-025"],
+      "dimension_l1": "B",
+      "dimension_l2": "B4",
+      "question_type": "scenario",
+      "difficulty": "advanced",
+      "context": "某清算运营人员连续几天因其他事务繁忙，把对账工作中发现的差异记录搁置未处理。一周后发现部分商户的结算金额与银行侧数据出现偏差，且当日对账文件还缺失了一份。",
+      "question": "请说明当前应如何处置：如何补齐缺失的对账文件、如何清理已发现的差异，以及后续应遵循什么执行要求。",
+      "standard_answer": "补齐缺失文件：使用对账文件补推功能，在对账文件缺失或异常时手动补推，支持查询与新增补推任务；若缺失的是电子签章文件，则使用电子签章补推补推缺失签章文件以确保电子凭证完整。清理差异：通过对账流水查看对账匹配结果并删除异常对账流水；通过对账结果回填更新交易的对账状态；对网银渠道的差错交易使用交易差错处理（置差错交易、审核差错交易、批量审核对账明细、撤销网银入账等），涉及记录缺失的用交易批量补账。后续执行要求：对账工作建议每日定时执行以确保账务数据一致性；对账差异应及时处理，避免累积影响结算；网银差错处理需严格审核防止资金损失；补账操作前需充分确认数据准确性。",
+      "rubric": [
+        {"point_id": "P1", "point": "指出用对账文件补推（必要时电子签章补推）补齐缺失文件", "points": 25, "must_have": true},
+        {"point_id": "P2", "point": "指出通过对账流水删除异常流水、通过对账结果回填更新对账状态", "points": 25, "must_have": true},
+        {"point_id": "P3", "point": "指出网银渠道差错用交易差错处理、记录缺失用交易批量补账", "points": 25, "must_have": false},
+        {"point_id": "P4", "point": "给出后续执行要求：每日定时对账、差异及时处理避免累积影响结算、差错处理严格审核、补账前确认数据准确", "points": 25, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1.5,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "三、清算管理 › 3.3 对账管理 / 3.4 网银对账",
+        "block_id": "BLK-SFT-025",
+        "snippet": "对账文件补推用于在对账文件缺失或异常时手动补推，支持查询与新增补推任务，确保对账流程不中断。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-scenario 高阶题，跨 K-024/K-025；考差异累积后的补救与执行纪律。"
+    },
+    {
+      "question_id": "Q-105",
+      "knowledge_id": "K-025",
+      "knowledge_ids": ["K-025"],
+      "dimension_l1": "B",
+      "dimension_l2": "B4",
+      "question_type": "short_answer",
+      "difficulty": "intermediate",
+      "question": "在清算管理的网银对账中，「网银明细对账」包含哪两类查询？「交易差错处理」支持哪些操作？",
+      "standard_answer": "网银明细对账用于对网银交易明细与对账文件进行核对并查看对账结果，包含两类查询：对账文件对账结果查询与系统对账记录查询。交易差错处理支持置差错交易、审核差错交易、批量审核对账明细、撤销网银入账等操作。",
+      "rubric": [
+        {"point_id": "P1", "point": "答出网银明细对账含对账文件对账结果查询与系统对账记录查询两类", "points": 45, "must_have": true},
+        {"point_id": "P2", "point": "答出交易差错处理支持置差错交易与审核差错交易", "points": 35, "must_have": true},
+        {"point_id": "P3", "point": "答出批量审核对账明细与撤销网银入账", "points": 20, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "三、清算管理 › 3.4 网银对账",
+        "block_id": "BLK-SFT-026",
+        "snippet": "网银明细对账用于对网银交易明细与对账文件进行核对并查看对账结果，包含对账文件对账结果查询与系统对账记录查询两类。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-operation 中阶题，考网银明细对账的查询分类与差错处理操作清单。"
+    }
+  ]
+}

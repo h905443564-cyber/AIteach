@@ -1,0 +1,127 @@
+{
+  "shard": "09-新增题目-batch-B1",
+  "batch": "B",
+  "module_scope": "清算管理",
+  "case_lib_version": "2.1.0",
+  "question_id_range": "Q-092 ~ Q-095",
+  "knowledge_covered": ["K-021"],
+  "questions": [
+    {
+      "question_id": "Q-092",
+      "knowledge_id": "K-021",
+      "knowledge_ids": ["K-021"],
+      "dimension_l1": "B",
+      "dimension_l2": "B4",
+      "question_type": "short_answer",
+      "difficulty": "basic",
+      "question": "收付通运营端管理平台的清算管理模块负责哪些事项？它与平台内哪些模块存在关联关系？",
+      "standard_answer": "清算管理是资金流转的核心保障模块，负责交易资金的清算、结算、对账和计费四类事项，涵盖清结算处理、结算参数配置、计费规则管理、对账文件处理、网银对账等功能，通过自动化清算流程与对账机制确保平台与银行、商户之间资金准确无误。关联模块为交易管理、账户账务、渠道管理。",
+      "rubric": [
+        {"point_id": "P1", "point": "答出清算管理负责清算、结算、对账、计费四类事项", "points": 50, "must_have": true, "acceptable_variants": ["清算、结算、对账与计费"]},
+        {"point_id": "P2", "point": "答出关联模块为交易管理、账户账务、渠道管理", "points": 35, "must_have": true},
+        {"point_id": "P3", "point": "补充其作用是确保平台与银行、商户之间资金准确无误", "points": 15, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "三、清算管理 › 模块概述",
+        "block_id": "BLK-SFT-022",
+        "snippet": "清算管理是资金流转的核心保障模块，负责交易资金的清算、结算、对账和计费，涵盖清结算处理、结算参数配置、计费规则管理、对账文件处理、网银对账等功能"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-concept 基础题，考清算管理职责与关联模块；避开既有题已考的链路顺序与角色频率。"
+    },
+    {
+      "question_id": "Q-093",
+      "knowledge_id": "K-021",
+      "knowledge_ids": ["K-021"],
+      "dimension_l1": "B",
+      "dimension_l2": "B4",
+      "question_type": "decision",
+      "difficulty": "basic",
+      "question": "有人提出：在清算结算链路中，手续费计算发生在结算单生成之后，手续费在出款环节才被扣除。请判断该说法是否符合资料口径。",
+      "standard_answer": "不符合。清算结算链路为：交易汇总（按周期归集）→ 手续费计算（费率/套餐）→ 结算单生成（清算计算）→ 资金划拨（银行出款）→ 对账确认（差错处理）。手续费计算位于结算单生成之前，即先算费再生成结算单，出款金额已包含手续费扣除结果。",
+      "rubric": [
+        {"point_id": "P1", "point": "判断为不符合资料口径", "points": 35, "must_have": true},
+        {"point_id": "P2", "point": "给出手续费计算位于结算单生成之前的正确顺序", "points": 45, "must_have": true, "acceptable_variants": ["先算手续费再生成结算单"]},
+        {"point_id": "P3", "point": "完整复述五阶段顺序（交易汇总 → 手续费计算 → 结算单生成 → 资金划拨 → 对账确认）", "points": 20, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "三、清算管理 › 清算结算数据流程图",
+        "block_id": "BLK-SFT-022",
+        "snippet": "清算结算流程节点为：交易汇总（按周期归集）→ 手续费计算（费率/套餐）→ 结算单生成（清算计算）→ 资金划拨（银行出款）→ 对账确认（差错处理）。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-rule 基础判断题，考计费时机，属易错口径。"
+    },
+    {
+      "question_id": "Q-094",
+      "knowledge_id": "K-021",
+      "knowledge_ids": ["K-021"],
+      "dimension_l1": "B",
+      "dimension_l2": "B4",
+      "question_type": "short_answer",
+      "difficulty": "intermediate",
+      "question": "在清算结算链路中，「交易汇总」与「对账确认」分别位于链路两端。请说明这两个环节各自承担什么处理内容。",
+      "standard_answer": "交易汇总位于链路起点，按周期对已完成交易进行归集；对账确认位于链路终点，承担差错处理，用于确认资金结果与账务数据一致。",
+      "rubric": [
+        {"point_id": "P1", "point": "说明交易汇总按周期对交易进行归集", "points": 50, "must_have": true},
+        {"point_id": "P2", "point": "说明对账确认承担差错处理", "points": 50, "must_have": true}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "三、清算管理 › 清算结算数据流程图",
+        "block_id": "BLK-SFT-022",
+        "snippet": "交易汇总（按周期归集）"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-process 中阶题，考链路两端环节的处理内容，不与链路顺序题重复。"
+    },
+    {
+      "question_id": "Q-095",
+      "knowledge_id": "K-021",
+      "knowledge_ids": ["K-021", "K-023", "K-028"],
+      "dimension_l1": "B",
+      "dimension_l2": "B4",
+      "question_type": "scenario",
+      "difficulty": "advanced",
+      "context": "某商户月末核对银行到账金额时发现，实际收到的钱比按交易额自行估算的少了约两千元，商户质疑平台多扣了手续费。运营人员需要按清算链路逐环节核查并给出解释。",
+      "question": "请说明运营人员应按什么顺序逐环节核查，每个环节分别需要核查什么，以及可能造成差额的原因方向。",
+      "standard_answer": "核查顺序与内容：第一步核查交易汇总口径，确认归集周期与纳入的已完成交易范围是否与商户理解一致。第二步核查手续费计算，确认该商户适用的费率或手续费套餐，以及是否发生套餐额度用尽后回落计费的情形；同时可通过手续费查询查看每笔交易的手续费计算结果，通过套餐使用查询查看剩余额度与到期时间。第三步核查结算单生成结果，确认结算单金额与结算明细。第四步核查资金划拨记录，确认银行出款金额与到账情况。第五步结合对账确认结果查看是否有差错记录。此外，可通过手续费差异调整功能处理确认存在的手续费计算差异，差异调整需经审核。资料未规定具体费率数值，实际费率应以平台配置为准。",
+      "rubric": [
+        {"point_id": "P1", "point": "给出按清算链路逐环节核查的顺序（交易汇总 → 手续费计算 → 结算单生成 → 资金划拨 → 对账确认）", "points": 30, "must_have": true},
+        {"point_id": "P2", "point": "指出重点核对手续费计算口径（费率/手续费套餐、套餐额度与到期时间）", "points": 30, "must_have": true},
+        {"point_id": "P3", "point": "指出可通过手续费查询查看每笔交易的手续费计算结果", "points": 20, "must_have": false},
+        {"point_id": "P4", "point": "指出确认存在计算差异时可通过手续费差异调整处理，且差异调整需经审核", "points": 20, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1.5,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "三、清算管理 › 清算结算数据流程图 / 3.2 计费与结算参数",
+        "block_id": "BLK-SFT-022",
+        "snippet": "手续费计算（费率/套餐）"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-scenario 高阶题，跨 K-021/K-023/K-028；考差额归因的逐环节核查思路。"
+    }
+  ]
+}

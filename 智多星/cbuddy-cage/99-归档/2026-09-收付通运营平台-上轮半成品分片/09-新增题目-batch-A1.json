@@ -1,0 +1,130 @@
+{
+  "shard": "09-新增题目-batch-A1",
+  "batch": "A",
+  "module_scope": "概览",
+  "case_lib_version": "2.1.0",
+  "question_id_range": "Q-038 ~ Q-041",
+  "knowledge_covered": ["K-001"],
+  "questions": [
+    {
+      "question_id": "Q-038",
+      "knowledge_id": "K-001",
+      "knowledge_ids": ["K-001"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "short_answer",
+      "difficulty": "basic",
+      "question": "收付通运营端管理平台在文档首页对自身规模做了量化描述。请写出这些整体指标的名称及对应数量。",
+      "standard_answer": "四项整体指标为：核心功能模块 11 个、权限配置项 945 个以上、业务功能点 100 个以上、审批流程 4 级。",
+      "rubric": [
+        {"point_id": "P1", "point": "答出核心功能模块 11 个", "points": 25, "must_have": true},
+        {"point_id": "P2", "point": "答出权限配置项 945 个以上", "points": 25, "must_have": true},
+        {"point_id": "P3", "point": "答出业务功能点 100 个以上", "points": 25, "must_have": false},
+        {"point_id": "P4", "point": "答出审批流程 4 级", "points": 25, "must_have": true}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "概览 › 系统概述 › 平台定位 / 核心价值",
+        "block_id": "BLK-SFT-001",
+        "snippet": "平台自述的四项整体指标为：核心功能模块 11 个、权限配置项 945 个以上、业务功能点 100 个以上、审批流程 4 级。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-concept 基础题，考单点记忆。四项指标为首页宣介性数据，答出名称与数量即可。"
+    },
+    {
+      "question_id": "Q-039",
+      "knowledge_id": "K-001",
+      "knowledge_ids": ["K-001"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "decision",
+      "difficulty": "basic",
+      "question": "有人提出：收付通运营端管理平台的主要使用者是外部商户，商户可自行登录该平台完成交易与资金操作。这一说法是否符合资料口径？请给出判断并说明理由。",
+      "standard_answer": "不符合。该平台是面向第三方支付机构的综合运营管理系统，为支付机构内部的运营人员提供一站式管理工作台；资料未说明外部商户可以直接登录该平台完成交易与资金操作。",
+      "rubric": [
+        {"point_id": "P1", "point": "判断为不符合资料口径", "points": 30, "must_have": true},
+        {"point_id": "P2", "point": "说明平台面向第三方支付机构、使用者是机构内部运营人员，定位为运营人员的一站式管理工作台", "points": 50, "must_have": true, "acceptable_variants": ["使用者是支付机构运营人员", "面向支付机构而非商户的运营管理系统"]},
+        {"point_id": "P3", "point": "补充资料未规定外部商户可自行登录操作", "points": 20, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "概览 › 系统概述 › 平台定位",
+        "block_id": "BLK-SFT-001",
+        "snippet": "收付通运营端管理平台是一套面向第三方支付机构的综合运营管理系统，定位为运营人员的一站式管理工作台。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-role 基础题，以服务对象辨析平台定位；干扰项围绕「外部商户自助」设置。"
+    },
+    {
+      "question_id": "Q-040",
+      "knowledge_id": "K-001",
+      "knowledge_ids": ["K-001"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "short_answer",
+      "difficulty": "intermediate",
+      "question": "收付通运营端管理平台的介绍中同时列出了「核心业务领域」与「核心价值」两组归纳。请分别写出这两组内容，并说明引用这两组归纳时需要注意的口径。",
+      "standard_answer": "核心业务领域为五类：交易全生命周期管理、客户入网与配置、资金清算结算、渠道对接管理、风险控制。核心价值为六项：交易处理、客户管理、清算结算、渠道管理、风险控制、数据分析。引用口径：这两组归纳属文档首页的宣介性表述，其中「945+ 权限配置项」「100+ 业务功能点」与功能详细说明中的功能点计数口径不完全一致，引用具体数字时应以对应功能章节为准。",
+      "rubric": [
+        {"point_id": "P1", "point": "答出五类核心业务领域：交易全生命周期管理、客户入网与配置、资金清算结算、渠道对接管理、风险控制", "points": 35, "must_have": true},
+        {"point_id": "P2", "point": "答出六项核心价值：交易处理、客户管理、清算结算、渠道管理、风险控制、数据分析", "points": 35, "must_have": true},
+        {"point_id": "P3", "point": "指出两组归纳属首页宣介性表述，计数口径与功能详细说明不完全一致，引用时应以具体章节为准", "points": 30, "must_have": false, "acceptable_variants": ["属于宣介性数据，具体数字以功能章节为准"]}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "概览 › 系统概述 › 平台定位 / 核心价值",
+        "block_id": "BLK-SFT-001",
+        "snippet": "平台归纳的六项核心价值为交易处理、客户管理、清算结算、渠道管理、风险控制、数据分析。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-compare 中阶题，考两组归纳的辨析与引用口径。P3 为口径意识项。"
+    },
+    {
+      "question_id": "Q-041",
+      "knowledge_id": "K-001",
+      "knowledge_ids": ["K-001", "K-002"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "scenario",
+      "difficulty": "advanced",
+      "context": "某支付机构准备把交易、商户、资金与风险四块日常运营工作统一到收付通运营端管理平台上，运营负责人需要向管理层提交一份引入说明，其中既要讲清平台的能力范围，也要避免作出资料无法支撑的承诺。",
+      "question": "请为这份说明列出要点：平台定位、覆盖的核心业务领域、可提供的核心价值，并明确指出哪些内容不得作为确定承诺。",
+      "standard_answer": "定位要点：平台是面向第三方支付机构的综合运营管理系统，为运营人员提供一站式管理工作台，并通过多级审批流程确保业务合规运营。覆盖领域：交易全生命周期管理、客户入网与配置、资金清算结算、渠道对接管理、风险控制五类。核心价值：交易处理、客户管理、清算结算、渠道管理、风险控制、数据分析六项。不得作为确定承诺的内容：一是具体限额数值、费率口径与时效数值，资料未规定；二是首页「945+ 权限配置项」「100+ 业务功能点」等宣介性指标，与功能详细说明中的计数口径不完全一致，不能直接作为交付承诺；三是核心功能模块数量存在 11 与 10 的口径差异，资料未说明原因。",
+      "rubric": [
+        {"point_id": "P1", "point": "给出平台定位：面向第三方支付机构的综合运营管理系统、运营人员的一站式管理工作台", "points": 25, "must_have": true},
+        {"point_id": "P2", "point": "列出五类核心业务领域", "points": 25, "must_have": true},
+        {"point_id": "P3", "point": "列出六项核心价值", "points": 20, "must_have": false},
+        {"point_id": "P4", "point": "指出限额、费率、时效等具体数值资料未规定，不得承诺", "points": 15, "must_have": false},
+        {"point_id": "P5", "point": "指出宣介性指标与功能章节计数口径不一致、模块数量存在 11 与 10 的差异，不得直接作为承诺", "points": 15, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1.5,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "概览 › 系统概述 › 平台定位 / 核心价值",
+        "block_id": "BLK-SFT-001",
+        "snippet": "平台涵盖交易全生命周期管理、客户入网与配置、资金清算结算、渠道对接管理、风险控制等核心业务领域，支持多级审批流程，确保业务合规运营。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-scenario 高阶题，跨 K-001/K-002 综合；重点考能力范围与不越界承诺，P4/P5 为区分度点。"
+    }
+  ]
+}

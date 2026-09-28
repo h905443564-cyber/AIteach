@@ -1,0 +1,348 @@
+var ie6	= ($.support.msie && $.support.version < 7);
+var $window	= $(window);
+
+$(document).ready(function(){
+	searchformhaddle();
+	datatablehaddle();
+		/****************************** 输入框提示 **********************************/
+	$("input[type=text][name=pageIndex]").attr('title', '输入页数并按回车即可跳转至指定页');
+	$("input[type=text][name=pageSize]") .attr('title', '输入条数并按回车即可改变每页显示条数');
+	scollFunction();
+});
+
+	function searchformhaddle(){
+		/****************************** 操作框控制功能 **********************************/	
+		var btnText = {
+			'block': '隐藏操作框',
+			'none':  '展开操作框'
+		}
+		var btnImg = {
+			'block': getRootPath2()+'/images/busy.png',
+			'none':  getRootPath2()+'/images/plus.png'
+		}
+		var sf = $(".searchtablecon");
+		if(!sf[0]){
+			return;
+		}
+        var refresh = $("<img src='" + getRootPath2()+"/images/refresh.png' onclick='location.replace(location.href)' title='刷新'/>").width(20).height(20);
+		var img = $("<img/>").width(16).height(16).click(function(){
+            sf.slideToggle('fast', function(){
+                document.cookie = sf.css('display');
+                img.attr('src',btnImg[sf.css('display')]);
+                btnTextSPAN.text(btnText[sf.css('display')]);
+                reSetOffset();
+            });
+        });
+		var btnTextSPAN = $("<span/>");
+		var btn = $("<div class='statusline2' id='statusline2'/>").append(refresh).append('&nbsp;&nbsp;').append(img).append('&nbsp;').append(btnTextSPAN);
+
+		if ($("#statusline2").length == 0) {
+			$(".statusline1").after(btn);
+		}
+		var cookies = document.cookie.split(';');
+		var cookieValue = 'block';
+		$(cookies).each(function(i, cookie){
+			if (/^\s*aipg_searchform=/g.test(cookie)){
+				cookieValue = cookie.substr(cookie.indexOf('=')+1);
+				return false;
+			}
+		});
+		sf.css('display', cookieValue);
+		img.attr('src',btnImg[cookieValue]);
+		btnTextSPAN.text(btnText[cookieValue]);
+	}
+
+function insertTipWithDelay() {
+	// 判断 .divtable 是否存在并且宽度大于 0
+	if ($('.divtable').length && $('.divtable').width() > 0) {
+		$('<div/>')
+			.css('color', '#86c133')
+			.css('width', $('.divtable').css('width'))
+			.css('margin', '0 auto')
+			.css('marginTop', '10px')
+			.css('fontSize', '12px')
+			.css('marginBottom', '10px')
+			.text('温馨提示：双击表头可设置显示的列')
+			.insertBefore($('.divtable'));
+	} else {
+		// 如果 .divtable 不存在或宽度为 0，则延迟 500ms 再次检查
+		setTimeout(insertTipWithDelay, 500);
+	}
+}
+	
+	function datatablehaddle(){
+		if(!$('.divtable')[0]){
+			return;
+		}
+		/****************************** 表格列控制功能 **********************************/
+		var header = $(".tablestyle1 tr:first-child");
+		/* 列显示控制 */
+		insertTipWithDelay();
+		var colSelector = $("<div class='colselectorbody'/>")
+								.width(150)
+								.css('position', 'absolute')
+								.css('display', 'none')
+								.css('zIndex', '3000')
+                                .css('background-color', '#ffffff')
+								.appendTo($("body"));
+		$('<div class="colselectortitle"/>')
+			.width(colSelector.width() - 6)
+			.css('padding', '3px')
+			.css('textAlign', 'center')
+			.css('fontWeight', 'bold')
+			.css('color', '#ffffff')
+			.text('请选择需要显示的列')
+			.appendTo(colSelector);
+		var visibleColsStr = null;
+		var cookies = document.cookie.split(';');
+		// modify 20241120,截取去除timestamp参数
+		var username = getCookie("username_cookies");
+		var cookieKey = 'sftweb_'+username+'_visibleCols_'+window.document.location.href.replace('.', '_').replace('/', '_').replace(/([&?])timestamp=[^&]*/g, (match, p1) => p1 === '?' ? '?' : '').replace(/\?$/, '');
+		$(cookies).each(function(i, cookie){
+			if (new RegExp("^\\s*" + cookieKey + "=", "g").test(cookie)){
+				visibleColsStr = cookie.substr((cookieKey+'=').length);
+				return false;
+			}
+		});
+		var colCount = $('td', header).length;
+		if (!visibleColsStr){
+			visibleColsStr = '_';
+			for (var i = 0; i < colCount; ++i){
+				if($('td:eq('+i+')', header).attr('id')!='dispaly_none'){
+				visibleColsStr += i + '_';
+				}
+			}
+		}
+		var opCol = 0
+		
+		$(".tablestyle1 tr").each(function(i, v){
+
+			$(v).find("td").each(function(ii, vv){
+				if (visibleColsStr.indexOf('_' + ii + '_') == -1){
+					$(vv).hide();
+				}
+			})
+
+		})
+		
+		$("td, th", header).each(function(i, v){
+
+            $(v).find("td").each(function(ii, vv){
+                if (visibleColsStr.indexOf('_' + ii + '_') == -1){
+                    $(vv).hide();
+                }
+            })
+			
+			var id = 'colSelector_check_' + i;
+			var chkbox = $('<input id="' + id + '" type="checkbox" name="colSelector_check"/>')		
+				.css('marginLeft', '5px')		
+				.click(function(){
+					
+					var visibleCols = $('input:checkbox[name=colSelector_check]:checked', colSelector);
+					
+					if (!this.checked && visibleCols.length < 1){
+						alert('最少要保留一列显示');
+						return false;
+					}
+					var cookie = "_";
+					$('input[type=checkbox]', colSelector).each(function(i, v){
+						if (v.checked)
+							cookie += i + '_';
+					});
+					var Days = 30; //此 cookie 将被保存 30 天
+					var exp  = new Date();
+					exp.setTime(exp.getTime() + Days*24*60*60*1000);
+					document.cookie = cookieKey + '=' + cookie + ";expires=" + exp.toGMTString();
+					if (cookie.length > 0)
+						cookie = cookie.substring(1);
+					
+					$(".tablestyle1 tr").each(function(a, v){
+						$(v).find("td:eq("+i+")").toggle();
+					})
+					
+					
+				})
+				.appendTo(colSelector);
+			chkbox[0].checked = visibleColsStr.indexOf('_' + i + '_') != -1;
+			var labelText = /^[^\u4E00-\u9FA5\w]*$/.test($(v).text()) ? ('操作列' + (++opCol)) : $(v).text();
+			$('<label/>')
+				.attr('for', id)
+				.text(labelText)
+				.appendTo(colSelector);
+			$('<br/>')
+				.appendTo(colSelector);
+		});
+		header
+			.attr('title', '')
+			.dblclick(function(e){
+				var mask = $('<div class="docMask"/>')
+								.css("width", "100%")
+								.css("height", (ie6)? $window.scrollTop()+$window.height():"100%")
+								.css("left", "0px")
+								.css("top", "0px")
+								.css("position", (ie6)?"absolute":"fixed")
+								// .css("background", "#000")
+								.css("opacity", "0.0")
+								.css("zIndex", "1000")
+								.click(function(){
+									mask.fadeOut(function(){mask.remove()});
+									shadow.fadeOut(function(){shadow.remove()});
+									colSelector.fadeOut();
+								})
+								.appendTo($("body"))
+								.fadeIn();
+				var shadow = $('<div/>')
+								.width(colSelector.width())
+								.height(colSelector.height())
+								.css('left', e.pageX + 10)
+								.css('top', e.pageY + 10)
+								.css("position", "absolute")
+								// .css("background", "#000000")
+								.css("opacity", "0.2")
+								.css("zIndex", "1100")
+								.appendTo($("body"))
+								.fadeIn();
+				colSelector
+					.css('left', e.pageX)
+					.css('top', e.pageY)
+					.fadeIn();					
+			});	
+	}
+
+	$(window).resize(function(){
+		reSetOffset();
+	});
+
+	function reSetOffset(){
+		var divobj = $(".divtable")[0];
+		if(!divobj)
+			return;
+		var divobjExt = $(divobj);
+		var leftdiv = $("#leftdivID");
+		var rightdiv = $("#rightdivID");
+		if(!leftdiv||!rightdiv)
+			return;
+		try{
+			var offset = divobjExt.offset();
+			var divWidth = 30;
+			var divHeight = 60;
+			leftdiv.css("top",offset.top+100).css("left",offset.left-divWidth+40);
+			rightdiv.css("top",offset.top+100).css("left",offset.left+divobjExt.width());
+		}catch(e){
+		}
+	}
+
+	function scollFunction(){
+
+		var divobj = $(".divtable")[0];
+		if(!divobj)
+			return;
+		var divobjExt = $(divobj);
+		var speed = 200;
+		if(Math.abs(divobjExt.width()-divobj.scrollWidth)>1)
+		{
+			var scrollLeftVal = divobj.scrollWidth-divobjExt.width();
+			var offset = divobjExt.offset();
+			var divWidth = 30;
+			var divHeight = 60;
+			var leftdiv = $('<div id="leftdivID"/>').css("position","fixed")
+									.css("width",'18px')
+									.css("height",'46px')
+									.css("line-height", '46px')
+									.css("top",offset.top+100)
+									.css("left",offset.left-divWidth+30)
+                                    // .css("left", "0")
+                                    // .css("top", "50%")
+                                    // .css("margin-top", "159px")
+									.css("backgroundColor","#f8f8f8")
+									.css("border","1px solid #D8D8D8")
+									.css("opacity","0.5")
+									.css("cursor","pointer")
+									.append($("<img/>").css("float","left").css("height", '45px').css("marginLeft","3px").attr("src",getRootPath2()+"/images/btnleft.png"));
+			var rightdiv = $('<div id="rightdivID"/>').css("position", "fixed")
+									.css("width",'18px')
+									.css("height",'46px')
+									.css("line-height", '46px')
+									.css("top",offset.top+100)
+									.css("left",offset.left+divobjExt.width())
+                                    // .css("right", "0")
+                                    // .css("top", "50%")
+                                    // .css("margin-top", "-159px")
+									.css("backgroundColor","#f8f8f8")
+									.css("border","1px solid #D8D8D8")
+									.css("opacity","0.5")
+									.css("cursor","pointer")
+									.append($("<img/>").css("float","right").css("height",'45px').css("marginRight","3px").attr("src",getRootPath2()+"/images/btnright.png"));
+			$("body").append(leftdiv).append(rightdiv);
+			var moveLock = true;
+			leftdiv.mouseover(function(){
+				leftdiv.css("opacity","1");
+			});
+			leftdiv.mouseout(function(){
+				moveLock = true;
+				leftdiv.css("opacity","0.5");
+			});
+			rightdiv.mouseover(function(){
+				rightdiv.css("opacity","1");
+			});
+			rightdiv.mouseout(function(){
+				moveLock = true;
+				rightdiv.css("opacity","0.5");
+			});
+
+			var moveLeft = function(){
+				if(moveLock)
+					return;
+				var moveWidth = speed;
+				if(divobjExt.scrollLeft()<speed){
+					moveWidth = divobjExt.scrollLeft();
+				}
+				if(moveWidth==0)
+					return;
+				//divobjExt.scrollLeft(divobjExt.scrollLeft()-moveWidth);
+				divobjExt.animate({
+	                scrollLeft : "-="+moveWidth
+	            }, 30);
+				setTimeout(function(){moveLeft();},100);
+			}
+
+			var moveRight = function(){
+				if(moveLock)
+					return;
+				var moveWidth = speed;
+				if((divobj.scrollWidth-divobjExt.width()-divobjExt.scrollLeft())<speed){
+					moveWidth = divobj.scrollWidth-divobjExt.width()-divobjExt.scrollLeft();
+				}
+				if(moveWidth==0)
+					return;
+				//divobjExt.scrollLeft(divobjExt.scrollLeft()+moveWidth);
+				divobjExt.animate({
+	                scrollLeft : "+="+moveWidth
+	            }, 30);
+				setTimeout(function(){moveRight();},100);
+			}
+			rightdiv.mousedown(function(){
+				moveLock = false;
+				moveRight();
+			});
+			rightdiv.mouseup(function(){
+				moveLock = true;
+			});
+			leftdiv.mousedown(function(){
+				moveLock = false;
+				moveLeft();
+			});
+			leftdiv.mouseup(function(){
+				moveLock = true;
+			});
+		}
+	}
+
+	function getRootPath2(){
+		var strFullPath=window.document.location.href;
+		var strPath=window.document.location.pathname;
+		var pos=strFullPath.indexOf(strPath);
+		var prePath=strFullPath.substring(0,pos);
+		var postPath=strPath.substring(0,strPath.substr(1).indexOf('/')+1);
+		return postPath;
+	}

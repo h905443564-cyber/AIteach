@@ -1,0 +1,144 @@
+/**
+ * 生成翻页导航
+ * @param pageCount 总共的页数
+ * @param pageSize 一页的记录数
+ * @param pageIndex 当前的页数
+ * @param itemCount 记录总数
+ * @param validateFunc 当前form表单提交前做的检验函数 规则：检验成功返回true，否则返回false
+ * @return
+ */
+function PageCtrl(pageCount,pageSize,pageIndex,itemCount,validateFunc){
+	
+	var pagestatus = [];
+	pagestatus.push('<input type="hidden" name="pageCount" id="pageparam_pageCount" value="'+pageCount+'" />');
+	if(!ignoreCount){
+		pagestatus.push("共<span id='pageparam_itemCount_span'> "+itemCount+"</span> &nbsp;条记录，共&nbsp;<span id='pageparam_pageCount_span'>"+pageCount+"</span>&nbsp;页&nbsp; ");
+	}
+	if(!isHQjs){
+		pagestatus.push('<select name="pageSize" id="pageparam_pageSize" onchange="submitSearch(this);" onkeypress="onKeyPress(this);" style="text-align: center; width:60px;height:19px;background:#fff;border:1px solid;"><option value="10">10</option><option value="20">20</option><option value="40">40</option><option value="60">60</option><option value="100">100</option><option value="200">200</option></select>');
+	}else{
+		pagestatus.push('<input type="text" name="pageSize" id="pageparam_pageSize" value="'+pageSize+'" style="text-align: center; width:40px;height:19px;background:#fff;border:1px solid;" maxlength="4" onchange="submitSearch(this);" onkeypress="onKeyPress(this);"/>');
+	}
+	pagestatus.push(" 条记录 <font style='font-weight: bolder;'>/</font> 页&nbsp;&nbsp;当前第 ");
+	pagestatus.push('<input type="text" name="pageIndex" id="pageparam_pageIndex" value="'+pageIndex+'" style="text-align: center; width: 40px;height:19px;background:#fff;border:1px solid;" maxlength="7" onchange="submitSearch(this);" onkeypress="onKeyPress(this);"/>');
+	pagestatus.push(" 页  ");
+	pagestatus.push('<input type="button" class="button" value="第一页" onclick="firstPage(this);"/> '
+			+'<input type="button" class="button" value="上一页" onclick="prevPage(this);"/> '
+			+'<input type="button" class="button" value="下一页" onclick="nextPage(this);"/> '
+			+'<input type="button" class="button" value="最后页" onclick="lastPage(this);"/> ');
+	PageCtrl.validate = validateFunc;
+	document.write(pagestatus.join(""));
+	try{
+		document.getElementById("pageparam_pageSize").value=pageSize;
+	}catch(e){}
+}
+
+PageCtrl.validate = null;
+
+function newsearch(obj){
+	$("#pageparam_pageIndex").val(1);
+	submitSearch(obj);
+}
+function firstPage(obj){
+	var pageIndex = parseInt($("#pageparam_pageIndex").val());
+	if(pageIndex > 1){
+		$("#pageparam_pageIndex").val(1);
+		submitSearch(obj);
+	}else{
+		//alert("当前已经是第一页");
+		aipgUtil.popupDiv("<font color='red'>当前已经是第一页</font>",false);
+		setTimeout("aipgUtil.hideDiv()",500);
+	}
+}
+function prevPage(obj){
+	var pageIndex = parseInt($("#pageparam_pageIndex").val());
+	if(pageIndex > 1){
+		$("#pageparam_pageIndex").val(pageIndex - 1);
+		submitSearch(obj);
+	}else{
+		//alert("当前已经是第一页");
+		aipgUtil.popupDiv("<font color='red'>当前已经是第一页</font>",false);
+		setTimeout("aipgUtil.hideDiv()",500);
+	}
+}
+function nextPage(obj){
+	var pageIndex = parseInt($("#pageparam_pageIndex").val());
+	var pageCount = parseInt($("#pageparam_pageCount").val());
+	if(pageIndex < pageCount){
+		$("#pageparam_pageIndex").val(pageIndex + 1)
+		submitSearch(obj);
+	}else{
+		//alert("当前已是最后一页");
+		aipgUtil.popupDiv("<font color='red'>当前已是最后一页</font>",false);
+		setTimeout("aipgUtil.hideDiv()",500);
+	}
+}
+function lastPage(obj){
+	var pageIndex = parseInt($("#pageparam_pageIndex").val());
+	var pageCount = parseInt($("#pageparam_pageCount").val());
+	if(pageIndex < pageCount){
+		$("#pageparam_pageIndex").val(pageCount)
+		submitSearch(obj);
+	}else{
+		//alert("当前已经是最后一页");
+		aipgUtil.popupDiv("<font color='red'>当前已是最后一页</font>",false);
+		setTimeout("aipgUtil.hideDiv()",500);
+	}
+}
+function submitSearch(obj){
+	if($("#pageparam_pageIndex")[0]){
+		if(searchDataModified){
+			$("#pageparam_pageIndex").val(1);
+		}
+	
+		var pageIndex = parseInt($("#pageparam_pageIndex").val());
+		if(isNaN(pageIndex) || pageIndex<=0){
+			//alert("页码非法");
+			aipgUtil.popupDiv("<font color='red'>页码非法</font>",false);
+			setTimeout("aipgUtil.hideDiv()",500);
+			$("#pageparam_pageIndex").focus();
+			return;
+		}
+	}
+	if($("#pageparam_pageSize")[0]){
+		var pageSize = parseInt($("#pageparam_pageSize")[0].value);
+		if(isNaN(pageSize) || pageSize<=0){
+			//alert("页大小非法");
+			aipgUtil.popupDiv("<font color='red'>页大小非法</font>",false);
+			setTimeout("aipgUtil.hideDiv()",500);
+			$("#pageparam_pageSize").focus();
+			return;
+		}
+	}
+	if(PageCtrl.validate){
+		if(PageCtrl.validate()){
+			var subbtn = $(obj.form).find("input[type='submit']");
+			if(subbtn[0]){
+				subbtn[0].click();
+			}else{
+				var submitbtn = $("<input type='submit'/>").css("display","none").appendTo($(obj.form));
+				submitbtn.click();
+			}
+		}
+	}else{
+		var subbtn = $(obj.form).find("input[type='submit']");
+		if(subbtn[0]){
+			subbtn[0].click();
+		}else{
+			var submitbtn = $("<input type='submit'/>").css("display","none").appendTo($(obj.form));
+			submitbtn.click();
+		}
+	}
+		
+}
+		
+var searchDataModified = false;
+function onSearchDataModified(){
+	searchDataModified = true;
+}
+
+function onKeyPress(obj){
+	if(window.event.keyCode==13){
+		submitSearch(obj);
+	}
+}

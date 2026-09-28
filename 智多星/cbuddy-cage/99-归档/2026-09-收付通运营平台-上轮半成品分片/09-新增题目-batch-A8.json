@@ -1,0 +1,129 @@
+{
+  "shard": "09-新增题目-batch-A8",
+  "batch": "A",
+  "module_scope": "交易管理",
+  "case_lib_version": "2.1.0",
+  "question_id_range": "Q-068 ~ Q-071",
+  "knowledge_covered": ["K-012"],
+  "questions": [
+    {
+      "question_id": "Q-068",
+      "knowledge_id": "K-012",
+      "knowledge_ids": ["K-012"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "short_answer",
+      "difficulty": "basic",
+      "question": "收付通运营端管理平台的交易处理功能承担哪些运营动作？请列出这些动作及其面向的对象。",
+      "standard_answer": "四类动作：交易审核，面向批量交易文件；待重发交易，面向因网络超时、渠道异常等原因需重发的交易；异常交易，面向处理状态不明、处理超时等异常情形；关注交易，面向大额交易、可疑交易或客户投诉涉及的交易。",
+      "rubric": [
+        {"point_id": "P1", "point": "答出交易审核及其面向批量交易文件", "points": 25, "must_have": true},
+        {"point_id": "P2", "point": "答出待重发交易及其面向网络超时、渠道异常需重发的交易", "points": 25, "must_have": true},
+        {"point_id": "P3", "point": "答出异常交易及其面向处理状态不明、处理超时的情形", "points": 25, "must_have": false},
+        {"point_id": "P4", "point": "答出关注交易及其面向大额、可疑或投诉涉及交易", "points": 25, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "一、交易管理 › 1.3 交易处理",
+        "block_id": "BLK-SFT-011",
+        "snippet": "交易处理组承担待确认与异常交易的运营动作。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-concept 基础题，考四类动作清单及其对象；与处置方案类高阶题分层设置。"
+    },
+    {
+      "question_id": "Q-069",
+      "knowledge_id": "K-012",
+      "knowledge_ids": ["K-012"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "short_answer",
+      "difficulty": "intermediate",
+      "question": "收付通运营端管理平台的交易审核功能面向批量交易文件时，采用什么样的审核机制？审核人员可以查看到哪些信息、可以执行哪些操作？",
+      "standard_answer": "交易审核采用多级机制，支持商户经办人员一级复核、主管审核、财务审核；审核时可查看交易明细与资金分流情况；操作上支持批量通过或批量拒绝。",
+      "rubric": [
+        {"point_id": "P1", "point": "答出多级审核机制包含商户经办人员一级复核、主管审核、财务审核", "points": 45, "must_have": true},
+        {"point_id": "P2", "point": "答出审核时可查看交易明细与资金分流情况", "points": 30, "must_have": true},
+        {"point_id": "P3", "point": "答出支持批量通过或批量拒绝", "points": 25, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "一、交易管理 › 1.3 交易处理",
+        "block_id": "BLK-SFT-011",
+        "snippet": "交易审核面向批量交易文件，支持商户经办人员一级复核、主管审核、财务审核的多级机制，可查看交易明细与资金分流情况，支持批量通过或拒绝。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-rule 中阶题，考交易审核的多级机制与审核动作。"
+    },
+    {
+      "question_id": "Q-070",
+      "knowledge_id": "K-012",
+      "knowledge_ids": ["K-012"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "decision",
+      "difficulty": "intermediate",
+      "question": "有人提出：「待重发交易」与「异常交易」是同一类对象的两种叫法，都指交易失败需要重新提交。请判断该说法是否符合资料口径，并说明两者的区别。",
+      "standard_answer": "不符合。待重发交易指因网络超时、渠道异常等原因需要重发的交易，运营人员对这类交易查询后可批量手动重发，以使其最终成功处理。异常交易指处理状态不明、处理超时等异常情形，需要结合交易诊断结果进行人工干预，而非单纯重发。两者面向的对象与处置动作不同。",
+      "rubric": [
+        {"point_id": "P1", "point": "判断为不符合资料口径", "points": 30, "must_have": true},
+        {"point_id": "P2", "point": "说明待重发交易针对网络超时、渠道异常等原因，处置动作为批量手动重发", "points": 35, "must_have": true},
+        {"point_id": "P3", "point": "说明异常交易针对状态不明、处理超时，需结合交易诊断人工干预", "points": 35, "must_have": true}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "一、交易管理 › 1.3 交易处理",
+        "block_id": "BLK-SFT-011",
+        "snippet": "待重发交易用于查询并批量手动重发因网络超时、渠道异常等原因需重发的交易，确保交易最终成功处理。异常交易记录处理状态不明、处理超时等异常情形，运营人员需结合交易诊断结果进行人工干预处理。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-compare 中阶判断题，考两个易混动作的区分。"
+    },
+    {
+      "question_id": "Q-071",
+      "knowledge_id": "K-012",
+      "knowledge_ids": ["K-012", "K-042"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "scenario",
+      "difficulty": "advanced",
+      "context": "某商户当天的交易中出现一笔金额明显高于其日常水平的付款，同时该商户在前一日收到过用户投诉，投诉内容涉及一笔待核实的扣款。风控同事要求运营侧先把这两笔交易盯住，再决定是否升级处理。",
+      "question": "请说明运营侧应使用交易处理的哪项动作、该动作的适用情形，以及后续应如何跟踪与衔接风险处置。",
+      "standard_answer": "应使用「关注交易」动作：该动作适用于需要对交易做标记与跟踪的情形，典型包括大额交易、可疑交易或客户投诉涉及的交易，支持查询并跟踪处理结果。两笔交易分别是典型的大额交易与投诉涉及交易，符合标记条件。后续跟踪与衔接：对被标记的交易持续跟踪处理结果；若涉及风控判定或风险反馈，需与风控管理的风险处理与监控衔接，由风控侧对风险反馈及时处理，避免影响正常商户；如交易本身存在状态异常，还需结合交易诊断结果做人工干预。",
+      "rubric": [
+        {"point_id": "P1", "point": "指出应使用关注交易，并说明其适用于大额交易、可疑交易或客户投诉涉及的交易", "points": 40, "must_have": true},
+        {"point_id": "P2", "point": "说明关注交易支持查询并跟踪处理结果", "points": 25, "must_have": true},
+        {"point_id": "P3", "point": "提出与风控管理的风险处理与监控衔接，风险反馈应及时处理", "points": 20, "must_have": false},
+        {"point_id": "P4", "point": "提出若存在状态异常需结合交易诊断做人工干预", "points": 15, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1.5,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "一、交易管理 › 1.3 交易处理",
+        "block_id": "BLK-SFT-011",
+        "snippet": "关注交易用于对需要特别关注的交易做标记与跟踪，通常适用于大额交易、可疑交易或客户投诉涉及的交易，支持查询并跟踪处理结果。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-scenario 高阶题，跨 K-012 与 K-042；考关注交易的识别与风险衔接。"
+    }
+  ]
+}

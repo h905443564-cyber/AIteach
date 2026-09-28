@@ -1,0 +1,65 @@
+/*选项卡导航*/
+function tabNav(){}
+
+var topWindow=$(window.parent.document);
+tabNav.creatPage = function(href,titleName) {
+    var bStop=false;
+    var bStopIndex=0;
+    var show_navtab = topWindow.find("#iframeTab .item");
+    show_navtab.each(function() {
+        if($(this).attr("data-tab") == JSUtil.MD5(href))
+        {
+            bStop = true;
+            bStopIndex = show_navtab.index($(this));
+            return false;
+        }
+    });
+    var iframe_box = topWindow.find("#iframeBox");
+    if(!bStop){
+        tabNav.creatNewPage(href, titleName)
+    } else{
+        show_navtab.removeClass("item-active").eq(bStopIndex).addClass("item-active");
+        iframe_box.find(".show-iframe").hide().eq(bStopIndex).show();
+    }
+}
+
+tabNav.creatNewPage = function(href,titleName) {
+    titleName = (titleName == undefined || titleName == '') ? "新页面" : titleName;
+		var timestamp = new Date().getTime();
+    var show_navtab = topWindow.find("#iframeTab");
+    var iframe_box = topWindow.find("#iframeBox");
+    var newTabNode = $('<div class="item item-active" data-tab="' + timestamp + '"><span class="txt">' + titleName + '</span><span class="close"></span></div>');
+    var url = href + (href.indexOf('?') > 0 ? '&' : '?') + 'timestamp=' + timestamp;
+    var newPage = $('<div class="show-iframe" data-tab="' + timestamp + '"><div class="loading"></div><iframe class="" scrolling="yes" frameborder="0" src="' + url + '"></iframe></div>');
+    show_navtab.find(".item").removeClass('item-active');
+    show_navtab.append(newTabNode);
+    iframe_box.find(".show-iframe").hide()
+    iframe_box.append(newPage);
+}
+
+tabNav.createFormPage = function(url, params, titleName) {
+    titleName = (titleName == undefined || titleName == '') ? "新页面" : titleName;
+    var show_navtab = topWindow.find("#iframeTab");
+    var iframe_box = topWindow.find("#iframeBox");
+    var tab=new Date().getTime();
+
+    var newTabNode = $('<div class="item item-active" data-tab="' + tab + '"><span class="txt">' + titleName + '</span><span class="close"></span></div>');
+    var newPage = $('<div class="show-iframe" data-tab="' + tab + '"><div class="loading"></div><iframe scrolling="yes" frameborder="0" name="' + tab + '"></iframe></div>');    show_navtab.find(".item").removeClass('item-active');
+    show_navtab.append(newTabNode);
+    iframe_box.find(".show-iframe").hide()
+    iframe_box.append(newPage);
+
+    var form = $('<form method="post" target="' + tab + '"></form>');
+    var input;
+    form.attr({"action":url});
+    $.each(params,function (key,value) {
+        input = $("<input type='hidden'>");
+        input.attr({"name":key});
+        input.val(value);
+        form.append(input);
+    });
+    iframe_box.append(form);
+
+    form.submit();
+    form.remove();
+}

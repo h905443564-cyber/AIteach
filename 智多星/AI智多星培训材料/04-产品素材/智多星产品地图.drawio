@@ -1,0 +1,97 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/27.0.9 Chrome/134.0.6998.205 Electron/35.4.0 Safari/537.36" version="27.0.9">
+  <diagram name="AI质检核心流程" id="vdhzIMajKR0V5kVCsKgr">
+    <mxGraphModel dx="983" dy="580" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="feavSvUVspl4P1XFtCo4-10" value="原始记录入库" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="110" y="880" width="600" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-11" value="AI自动标注" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="110" y="810" width="410" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-12" value="手动标注" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="540" y="810" width="170" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-13" value="&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;&quot;&gt;初筛&lt;/span&gt;" style="text;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="820" width="40" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-15" value="&lt;div style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;指派&lt;/span&gt;&lt;/div&gt;" style="text;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="710" width="40" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-17" value="高频" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="110" y="775" width="90" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-18" value="&lt;div style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;受理&lt;/span&gt;&lt;/div&gt;" style="text;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="620" width="40" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-19" value="&lt;div style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;归档&lt;/span&gt;&lt;/div&gt;" style="text;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="530" width="40" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-21" value="AI评分" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="775" width="90" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-22" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="110" y="700" width="600" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-23" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="110" y="610" width="600" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-24" value="回归测试用" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="110" y="520" width="100" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-25" value="缺少知识" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="220" y="775" width="90" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-26" value="幻觉" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="324" y="775" width="90" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-27" value="关联分类" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="150" y="700" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-28" value="跟踪会话ID" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="294" y="700" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-29" value="形成待办工单" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="700" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-30" value="登记受理信息" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="140" y="615" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-31" value="受理完成快照" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="313" y="615" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-35" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="feavSvUVspl4P1XFtCo4-33" target="feavSvUVspl4P1XFtCo4-34">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-33" value="AI初筛" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="50" y="300" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-37" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="feavSvUVspl4P1XFtCo4-34" target="feavSvUVspl4P1XFtCo4-36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-41" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" edge="1" parent="1" source="feavSvUVspl4P1XFtCo4-34" target="feavSvUVspl4P1XFtCo4-40">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-34" value="质检中心" style="whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="190" y="310" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-36" value="自动标注" style="whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="310" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-40" value="标注员" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="405" y="210" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-46" value="管理员" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="580" y="210" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-47" value="受理工单" style="whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="530" y="310" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="feavSvUVspl4P1XFtCo4-48" value="回归测试" style="whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="690" y="310" width="120" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

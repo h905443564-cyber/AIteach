@@ -1,0 +1,157 @@
+{
+  "shard": "09-新增题目-batch-B4",
+  "batch": "B",
+  "module_scope": "账户账务",
+  "case_lib_version": "2.1.0",
+  "question_id_range": "Q-106 ~ Q-110",
+  "knowledge_covered": ["K-026", "K-027"],
+  "questions": [
+    {
+      "question_id": "Q-106",
+      "knowledge_id": "K-026",
+      "knowledge_ids": ["K-026"],
+      "dimension_l1": "B",
+      "dimension_l2": "B3",
+      "question_type": "short_answer",
+      "difficulty": "basic",
+      "question": "收付通运营端管理平台的账户账务模块定位是什么？它的适用角色有哪些？",
+      "standard_answer": "账户账务模块管理平台内部的所有账户和资金变动，包含余额查询、账务明细、手续费管理、内部转账和调账等功能，是财务管理和资金监控的基础模块，为清算结算提供账务数据支撑。适用角色为财务人员与运营人员。",
+      "rubric": [
+        {"point_id": "P1", "point": "说明账户账务管理平台内部所有账户和资金变动，是财务管理和资金监控的基础模块", "points": 55, "must_have": true},
+        {"point_id": "P2", "point": "答出适用角色为财务人员与运营人员", "points": 30, "must_have": true},
+        {"point_id": "P3", "point": "补充其为清算结算提供账务数据支撑", "points": 15, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "四、账户账务 › 模块概述",
+        "block_id": "BLK-SFT-027",
+        "snippet": "账户账务模块管理平台内部的所有账户和资金变动，包含余额查询、账务明细、手续费管理、内部转账和调账等功能，是财务管理和资金监控的基础模块，为清算结算提供账务数据支撑。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-concept 基础题，考模块定位与适用角色。"
+    },
+    {
+      "question_id": "Q-107",
+      "knowledge_id": "K-026",
+      "knowledge_ids": ["K-026"],
+      "dimension_l1": "B",
+      "dimension_l2": "B3",
+      "question_type": "decision",
+      "difficulty": "basic",
+      "question": "关于余额查询，有人提出两点看法：其一，余额查询支持实时查询；其二，其数据来源于平台自建的账务库，与核心账务系统无关。请判断这两点是否符合资料口径。",
+      "standard_answer": "第一点符合：余额查询支持实时查询。第二点不符合：余额查询的数据来源于核心账务系统，而非与核心账务系统无关。",
+      "rubric": [
+        {"point_id": "P1", "point": "判断第一点符合，余额查询支持实时查询", "points": 40, "must_have": true},
+        {"point_id": "P2", "point": "判断第二点不符合，并指出余额数据来源于核心账务系统", "points": 60, "must_have": true, "acceptable_variants": ["数据来源是核心账务系统"]}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "四、账户账务 › 4.3 使用提示",
+        "block_id": "BLK-SFT-030",
+        "snippet": "余额查询支持实时查询，数据来源于核心账务系统"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-rule 基础双点判断题，考余额查询的时效与数据来源。"
+    },
+    {
+      "question_id": "Q-108",
+      "knowledge_id": "K-026",
+      "knowledge_ids": ["K-026"],
+      "dimension_l1": "B",
+      "dimension_l2": "B3",
+      "question_type": "short_answer",
+      "difficulty": "intermediate",
+      "question": "账户账务模块与平台内哪些模块存在关联关系？请结合其记账链路说明它为清算结算提供了什么样的支撑。",
+      "standard_answer": "关联模块为清算管理、客户管理、交易管理。支撑方式：账户账务的账务处理链路为交易记账（入账凭证）→ 账务登记（分录记录）→ 余额变动（可用/冻结）→ 对账核实（总分核对）→ 调账处理（差异调整），该链路把交易结果转化为账务记录与余额状态，因此为清算结算环节提供账务数据支撑。",
+      "rubric": [
+        {"point_id": "P1", "point": "答出关联模块为清算管理、客户管理、交易管理", "points": 35, "must_have": true},
+        {"point_id": "P2", "point": "答出账务处理链路五环节（交易记账 → 账务登记 → 余额变动 → 对账核实 → 调账处理）", "points": 40, "must_have": true},
+        {"point_id": "P3", "point": "说明该链路为清算结算提供账务数据支撑", "points": 25, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "四、账户账务 › 模块概述",
+        "block_id": "BLK-SFT-027",
+        "snippet": "账务处理流程节点为：交易记账（入账凭证）→ 账务登记（分录记录）→ 余额变动（可用/冻结）→ 对账核实（总分核对）→ 调账处理（差异调整）。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-process 中阶题，考关联模块与账务链路对清算的支撑作用。"
+    },
+    {
+      "question_id": "Q-109",
+      "knowledge_id": "K-026",
+      "knowledge_ids": ["K-026", "K-029"],
+      "dimension_l1": "B",
+      "dimension_l2": "B3",
+      "question_type": "scenario",
+      "difficulty": "advanced",
+      "context": "某商户查询自己账户时发现：可用余额显示为 0，冻结余额不为 0，还有一笔资金处于在途状态。商户很紧张，认为资金被平台扣住了，要求立刻解冻并转出。",
+      "question": "请说明应如何向商户解释这三种余额状态的含义，以及在什么情况下可以执行资金变动操作、需要满足什么约束。",
+      "standard_answer": "状态解释：账户余额在资料中被区分为可用余额、冻结余额与在途资金三种状态——可用余额是当前可动用的部分，冻结余额是处于冻结状态、不可直接动用的部分，在途资金指已发起但尚未到账的资金。因此可用余额为 0 而冻结余额不为 0、且有在途资金，属正常的资金状态划分，并不等于资金被扣。可执行的资金变动与约束：如需在平台内部账户之间调拨，应使用内部转账的转账录入发起并提交审核，转账查询与审核通过后资金划拨方可执行；如需纠正账务差错，应使用账户调账，调账需经审核，且属高风险操作需双人审核确认；如因系统异常导致账务缺失，应使用单笔交易补账并严格审核。资料未规定冻结的具体解冻条件与触发规则，不得对商户承诺解冻时点。",
+      "rubric": [
+        {"point_id": "P1", "point": "解释三种余额状态：可用余额、冻结余额、在途资金，并说明在途资金指已发起但尚未到账的资金", "points": 30, "must_have": true},
+        {"point_id": "P2", "point": "指出可用余额为 0 且存在冻结/在途属状态划分，不等于资金被扣", "points": 25, "must_have": true},
+        {"point_id": "P3", "point": "说明资金变动需经审核：内部转账提交审核后通过方可划拨；调账需审核且属高风险操作需双人审核确认", "points": 30, "must_have": false},
+        {"point_id": "P4", "point": "指出资料未规定冻结的解冻条件与触发规则，不得承诺解冻时点", "points": 15, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1.5,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "四、账户账务 › 模块概述 / 4.3 使用提示",
+        "block_id": "BLK-SFT-027",
+        "snippet": "由此可得规则：账户余额在资料中被区分为可用、冻结、在途三种状态。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-scenario 高阶题，跨 K-026/K-029；考余额状态解释与资金变动审核约束，P4 考不越界承诺。"
+    },
+    {
+      "question_id": "Q-110",
+      "knowledge_id": "K-027",
+      "knowledge_ids": ["K-027"],
+      "dimension_l1": "B",
+      "dimension_l2": "B3",
+      "question_type": "short_answer",
+      "difficulty": "intermediate",
+      "question": "账户账务的账务查询由四类查询视图构成。请分别说明每类查询对应什么视图、查询对象是什么，以及它们合起来构成怎样的资金视图。",
+      "standard_answer": "余额查询对应「当前快照」，查询商户收款结算户余额，可查看当前余额、可用余额、冻结余额；历史余额查询对应「时序变动」，按日期范围查询每日余额变动并支持导出，查询对象分为商户级与内部账户两类；账户明细查询对应「逐笔流水」，包含入账、出账、手续费扣除明细并支持导出；在途资金查询对应「未达款项」，查询已发起但尚未到账的资金，支持添加特定商户的在途资金监控。四者合起来构成完整的资金视图。",
+      "rubric": [
+        {"point_id": "P1", "point": "说明余额查询对应当前快照，查询收款结算户余额（当前余额、可用余额、冻结余额）", "points": 25, "must_have": true},
+        {"point_id": "P2", "point": "说明历史余额查询对应时序变动，按日期范围查询每日余额变动，对象分商户级与内部账户两类", "points": 25, "must_have": true},
+        {"point_id": "P3", "point": "说明账户明细查询对应逐笔流水，含入账、出账、手续费扣除明细", "points": 25, "must_have": false},
+        {"point_id": "P4", "point": "说明在途资金查询对应未达款项，并可添加特定商户监控；四者构成完整资金视图", "points": 25, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "四、账户账务 › 4.1 账务查询",
+        "block_id": "BLK-SFT-028",
+        "snippet": "余额类查询复核「当前快照」，历史余额复核「时序变动」，明细复核「逐笔流水」，在途资金复核「未达款项」，四者构成完整的资金视图。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-compare 中阶题，考四类查询视图的分工矩阵，属结构化辨析。"
+    }
+  ]
+}

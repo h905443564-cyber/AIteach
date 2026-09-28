@@ -1,0 +1,127 @@
+{
+  "shard": "09-新增题目-batch-A5",
+  "batch": "A",
+  "module_scope": "概览",
+  "case_lib_version": "2.1.0",
+  "question_id_range": "Q-055 ~ Q-058",
+  "knowledge_covered": ["K-007", "K-008"],
+  "questions": [
+    {
+      "question_id": "Q-055",
+      "knowledge_id": "K-007",
+      "knowledge_ids": ["K-007"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "short_answer",
+      "difficulty": "basic",
+      "question": "收付通运营端管理平台在末章归纳了若干项平台特色能力。请列出这些特色功能及其含义。",
+      "standard_answer": "五项平台特色：多级审批，即商户入网的四级审核机制；ABC 模式，即针对特定银行渠道的专属配置；批量操作，即面向各类业务的高效数据处理能力；补推机制，即出现异常时的自动/手工恢复能力；个性化配置，即面向差异化业务场景的灵活适配能力。",
+      "rubric": [
+        {"point_id": "P1", "point": "答出多级审批与 ABC 模式两项", "points": 40, "must_have": true},
+        {"point_id": "P2", "point": "答出批量操作与个性化配置两项", "points": 30, "must_have": true},
+        {"point_id": "P3", "point": "答出补推机制（异常自动/手工恢复）", "points": 30, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "平台特色功能",
+        "block_id": "BLK-SFT-052",
+        "snippet": "资料在末章归纳了五项平台特色功能：多级审批，即商户入网的四级审核机制；ABC 模式，即针对特定银行渠道的专属配置；批量操作，即面向各类业务的高效数据处理能力；补推机制，即出现异常时的自动/手工恢复能力；个性化配置，即面向差异化业务场景的灵活适配能力。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-concept 基础题，考五项特色清单；以名称加含义的形式作答。"
+    },
+    {
+      "question_id": "Q-056",
+      "knowledge_id": "K-007",
+      "knowledge_ids": ["K-007"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "short_answer",
+      "difficulty": "intermediate",
+      "question": "收付通运营端管理平台的「补推机制」与「批量操作」两项特色能力，在具体功能上分别落在哪些入口？请各举出资料列明的落点。",
+      "standard_answer": "补推机制具体落在对账文件补推、电子签章补推、回盘重推、批量补账、单笔交易补账等功能上。批量操作覆盖批量代收／代付／协议支付／分润付款、批量审核、批量变更参数、批量导入、批量导出等能力。",
+      "rubric": [
+        {"point_id": "P1", "point": "答出补推机制的落点：对账文件补推、电子签章补推、回盘重推、批量补账、单笔交易补账（至少三项）", "points": 50, "must_have": true},
+        {"point_id": "P2", "point": "答出批量操作的落点：批量代收/代付/协议支付/分润付款、批量审核、批量变更参数、批量导入导出（至少三项）", "points": 50, "must_have": true}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "平台特色功能",
+        "block_id": "BLK-SFT-052",
+        "snippet": "补推机制具体落在对账文件补推、电子签章补推、回盘重推、批量补账等功能上；批量操作覆盖批量代收/代付/协议支付/分润付款、批量审核、批量变更参数、批量导入等能力"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-compare 中阶题，考特色能力的功能落点，属清单类中阶题。"
+    },
+    {
+      "question_id": "Q-057",
+      "knowledge_id": "K-008",
+      "knowledge_ids": ["K-008"],
+      "dimension_l1": "D",
+      "dimension_l2": "D3",
+      "question_type": "short_answer",
+      "difficulty": "intermediate",
+      "question": "同一份资料中，模块数量出现两种不一致的标注。请说明这两种标注分别出现在哪里，并写出面对该情形时应遵循的应答规则。",
+      "standard_answer": "不一致处在于：首页指标标注「核心功能模块 11」「模块总览 11」，而「功能详细说明」实际列出十个模块章节。应答规则：不臆造第十一个模块的名称，按「资料未规定」处理，并以实际列出的十个模块章节为准；不得据此出「第十一个模块是什么」类命题。",
+      "rubric": [
+        {"point_id": "P1", "point": "指出首页标注 11 与功能详细说明实际列出 10 个模块章节不一致", "points": 40, "must_have": true},
+        {"point_id": "P2", "point": "给出应答规则：按「资料未规定」处理、以实际列出的章节为准", "points": 40, "must_have": true, "acceptable_variants": ["不臆造，回答资料未规定"]},
+        {"point_id": "P3", "point": "补充不得臆造第十一个模块的名称", "points": 20, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "概览 › 功能模块详情",
+        "block_id": "BLK-SFT-007",
+        "snippet": "- 待确认：首页「核心功能模块 11」「模块总览 11」与上述 10 个模块章节不一致。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-rule 中阶题，考口径矛盾的处理规则；与既有判断题分设题型以避免重复。"
+    },
+    {
+      "question_id": "Q-058",
+      "knowledge_id": "K-008",
+      "knowledge_ids": ["K-008", "K-002"],
+      "dimension_l1": "D",
+      "dimension_l2": "D3",
+      "question_type": "scenario",
+      "difficulty": "advanced",
+      "context": "一位商户在培训群里提问：你们对外材料写的是「11 个核心功能模块」，但我在功能详细说明里只数出 10 个模块章节；另外概览里的角色清单和各模块标注的适用角色也对不上。运营人员需要在群里作答。",
+      "question": "请给出答复要点：两处口径分别是什么情况、应当如何解释，以及哪些内容不能给出确定结论。",
+      "standard_answer": "答复要点：第一，核心功能模块数量在资料内部不一致——首页标注 11、功能详细说明实际列出 10 个模块章节，资料未说明差异原因，属待确认项，应以实际列出的十个模块为准，不能编造第十一个模块的名称。第二，概览给出的五类用户层角色与各模块标注的「适用角色」表述不完全一致，资料未给出二者的对映关系；解释时应以角色承担的职责为准，而不是去推导角色与模块的一一对应数量。第三，上述两项均不得给出确定结论或对外承诺，需转交文档维护方核实。",
+      "rubric": [
+        {"point_id": "P1", "point": "说明模块数量不一致：首页 11 与详细章节 10，资料未说明原因，以实际章节为准", "points": 30, "must_have": true},
+        {"point_id": "P2", "point": "说明角色清单与模块适用角色表述不一致、资料未给出对映关系，应以职责为准", "points": 30, "must_have": true},
+        {"point_id": "P3", "point": "明确两项均不得臆造结论，需转交文档维护方核实", "points": 25, "must_have": false},
+        {"point_id": "P4", "point": "说明计数型差异不影响已列明模块的实际功能使用", "points": 15, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1.5,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "概览 › 功能模块详情",
+        "block_id": "BLK-SFT-007",
+        "snippet": "同一份资料中，首页指标标注「核心功能模块 11」「模块总览 11」，而「功能详细说明」实际列出十个模块章节（交易管理、客户管理、清算管理、账户账务、签约管理、渠道管理、行号管理、风控管理、系统管理、报表管理）。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-exception 高阶场景题，考不确定情形的对客应答边界；P3/P4 为区分度点。"
+    }
+  ]
+}

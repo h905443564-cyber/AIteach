@@ -1,0 +1,347 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- saved from url=(0048)https://sft-test.allinpay.com/sftweb/welcome.dsr -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><link href="./smartmenu.css" type="text/css" rel="stylesheet">
+    
+    
+
+<link rel="shortcut icon" href="https://sft-test.allinpay.com/sftweb/images/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" type="text/css" href="./stylesub.css">
+
+<script type="text/javascript" src="./jquery-3.6.0.min.js.下载"></script>
+<script type="text/javascript" src="./jquery.form.js.下载"></script>
+<script type="text/javascript" src="./layer.js.下载"></script><link rel="stylesheet" href="./layer.css" id="layuicss-layer">
+<script type="text/javascript" src="./function.js.下载"></script>
+<script type="text/javascript" src="./PageCtrl.js.下载"></script>
+<script type="text/javascript" src="./common.js.下载"></script>
+<script type="text/javascript" src="./dialog.js.下载"></script>
+<script type="text/javascript" src="./aipgUtil.js.下载"></script>
+<script type="text/javascript" src="./PageComboURL.js.下载"></script>
+<script type="text/javascript" src="./PageCombo.js.下载"></script>
+<script type="text/javascript" src="./MultiCombo.js.下载"></script>
+<script type="text/javascript" src="./MultiComboURL.js.下载"></script>
+<script type="text/javascript" src="./MultiComboEx.js.下载"></script>
+<script type="text/javascript" src="./map.js.下载"></script>
+<script type="text/javascript" src="./vtip.js.下载"></script>
+<script type="text/javascript" src="./WdatePicker.js.下载"></script><link href="./WdatePicker.css" rel="stylesheet" type="text/css">
+<script type="text/javascript" src="./global.js.下载"></script>
+<script type="text/javascript" src="./tabNav.js.下载"></script>
+<script type="text/javascript" src="./jquery.artDialog.js.下载"></script>
+<script type="text/javascript" src="./iframeTools.js.下载"></script>
+<link rel="stylesheet" type="text/css" href="./default.css">
+<link rel="stylesheet" type="text/css" href="./font-awesome.min.css">
+
+
+<link rel="stylesheet" type="text/css" href="./zTreeStyle.css">
+<script type="application/javascript" src="./jquery.ztree.all.min.js.下载"></script>
+<link rel="stylesheet" type="text/css" href="./css.css">
+<link rel="stylesheet" type="text/css" href="./reset.css">
+<link rel="stylesheet" type="text/css" href="./layout.css">
+<link rel="stylesheet" type="text/css" href="./common.css">
+<link rel="stylesheet" type="text/css" href="./home.css">
+
+<script type="text/javascript">
+    function postURL(form, url) {
+        form.action = url;
+        form.submit();
+    }
+
+    function slideToggleOperatingTip(divid) {
+        //"#operatingTip"
+        $(divid).slideToggle(200);
+    }
+
+    var isHQjs = true;
+    var ignoreCount = '';
+    var webPath = '/sftweb';
+
+    $(document).ready(function () {
+        var l = 0;
+        $('.nTab .TabTitle ul').before('<div class="before"><<</div>');
+        $('.nTab .TabTitle ul').after('<div class="after">>></div>');
+        $('.nTab .TabTitle .after').click(function () {
+            var length1 = $('.nTab .TabTitle ul').children().length * 105 + 105;
+            var length2 = $('.nTab .TabTitle ul').width();
+            //console.log(length1 + " " +length2)
+            if (length2 < length1 + l) {
+                l = l - 60;
+                $('.nTab .TabTitle ul').css("left", l + "px");
+            }
+        });
+        $('.nTab .TabTitle .before').click(function () {
+            if (l < 0) {
+                l = l + 60;
+                $('.nTab .TabTitle ul').css("left", l + "px");
+            }
+        });
+    });
+
+</script>
+
+
+
+
+
+
+
+    <style type="text/css">
+        #scroll_div {
+            height: 30px;
+            overflow: hidden;
+            white-space: nowrap;
+            width: 100%;
+            margin: 1rem 0rem;
+            text-align: center;
+        }
+
+        #scroll_begin, #scroll_end {
+            display: inline;
+        }
+
+        .ai-widget-container {
+            position: fixed;
+            bottom: 123px;
+            right: 10px;
+            height: auto;
+            cursor: pointer;
+            z-index: 0;
+            display: flex;
+            flex-direction: row-reverse;  /* 保持从右向左排列 */
+            align-items: flex-end;  /* 底部对齐 */
+            justify-content: flex-end;  /* 从右向左排列 */
+        }
+
+        .widget-avatar {
+            width: 50px;  /* Adjust to your image size */
+            height: 50px;
+            margin: 30px 3px;
+            position: relative;
+            display: inline-block;
+
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: auto;
+            border-radius: 50%; /* Circle shape */
+            /* Drop shadow to separate from background */
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+            /* Add background image properties */
+            background-image: url(/sftweb/images/fazaiavatar.png);
+            background-size: 100%;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .widget-avatar:hover {
+            transform: scale(1.1) rotate(-5deg); /* Playful hover effect */
+        }
+
+        .widget-bubble {
+            width: 193px;
+            height: 95px;
+            /* Animation: Fade in and float up */
+            transform: translateY(5px) scale(0.9);
+            transform-origin: bottom right;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none; /* Ignore clicks when invisible */
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+
+            /* Add background image properties */
+            background-image: url(/sftweb/images/fazaiasker.png);
+            background-size: 100%;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .ai-widget-container:hover .widget-bubble {
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+            display: block;
+        }
+
+        .close-widget-btn {
+            position: absolute;
+            right: 55px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            border-radius: 50%;
+            font-family: sans-serif;
+            font-size: 16px;
+            line-height: 18px; /* Center vertical */
+            text-align: center;
+            cursor: pointer;
+            display: none; /* 改为display: none来完全隐藏 */
+            z-index: 10001;
+            transition: transform 0.2s;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .close-widget-btn:hover {
+            background: rgba(239, 68, 68, 0.9); /* Red on hover */
+            transform: scale(1.1);
+        }
+
+    </style>
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            scrollImgLeft();
+
+            // 组件容器
+            var $container = $('#widget-container');
+
+            // 1、点击对话框触发弹窗
+            $('#ai-bubble').on('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var avatarRect = $('#ai-avatar')[0].getBoundingClientRect();
+                var aiWindowWidth = 600; // AI窗口的宽度
+                var leftPos = avatarRect.left - aiWindowWidth - 20; // 头像左边减去窗口宽度和间距
+                window.top.aipgUtil.toggleAIWindowCommon({
+                    params: {
+                        pageType: 'welcome',
+                        questionKey: 'welcome'
+                    },
+
+                    position: { left: leftPos, top: 100 }
+                });
+
+            });
+
+            // 2、关闭按钮关闭对话框
+            $('#hide-widget-btn').on('click', function(e) {
+                e.stopPropagation();
+                $('.close-widget-btn').css('display', 'none'); // 改为display: none
+                // Hide the bubble
+                $('.widget-bubble').css('display', 'none');
+            });
+
+            // 3. 修改容器hover逻辑：弹窗打开时不显示关闭按钮
+            $container.hover(
+                function() {
+                    $('.close-widget-btn,.widget-bubble').css('display', 'block'); // 改为display: block
+                },
+                function() {
+                    $('.close-widget-btn').css('display', 'none'); // 改为display: none
+                }
+            );
+        });
+
+        function showNoticeMsg(id) {
+            $("#notice_list").hide();
+            $("#notice_msg").show();
+            $("#notice_info_" + id).show();
+
+        }
+
+        function showNoticeList() {
+            $("#notice_msg").hide();
+            $("#notice_list").show();
+            //将notice_info 都设置为hide
+            $('div[id^=notice_info_]').each(function (i, obj) {
+                $(this).hide();
+            });
+
+        }
+
+        function scrollImgLeft() {
+            var speed = 20;//初始化速度
+            var scroll_begin = document.getElementById("scroll_begin");//获取滚动的开头id
+            var scroll_end = document.getElementById("scroll_end");//获取滚动的结束id
+            var scroll_div = document.getElementById("scroll_div");//获取整体的开头id
+            scroll_end.innerHTML = scroll_begin.innerHTML;
+
+            //定义一个方法
+            function Marquee() {
+                if (scroll_end.offsetWidth - scroll_div.scrollLeft <= 0)
+                    scroll_div.scrollLeft -= scroll_begin.offsetWidth;
+                else
+                    scroll_div.scrollLeft++;
+            }
+
+            var MyMar = setInterval(Marquee, speed);//给上面的方法设置时间  setInterval
+            //鼠标经过，提示栏暂停,显示全部信息
+            scroll_div.onmouseover = function () {
+                clearInterval(MyMar);
+            }
+            scroll_div.onmouseout = function () {
+                MyMar = setInterval(Marquee, speed);
+            }
+            scroll_div.onclick = function () {
+                var contentHtml = $("#scroll_begin").html();
+                $("body").ShowDialog({
+                    Title: "温馨提示",
+                    Contents: contentHtml
+                });
+            }
+        }
+
+        function showNoticeDetail(content) {
+            layer.open({
+                type: 1,
+                title: ['公告详情','color:#fff;background-color:#1283d1;'],
+                area: ['750px', '400px'],
+                content: '<div class="row" style="font-size:large;color:#000;text-align: left; margin-top:10px;font-size: 14px;">'
+                          + content +'</div>',
+                zIndex: layer.zIndex, //重点1
+                success: function(layero){
+                    layer.setTop(layero); //重点2
+                }
+            });
+
+        }
+    </script>
+</head>
+<body><div class="" style="display: none; position: absolute;"><div class="aui_outer"><table class="aui_border"><tbody><tr><td class="aui_nw"></td><td class="aui_n"></td><td class="aui_ne"></td></tr><tr><td class="aui_w"></td><td class="aui_c"><div class="aui_inner"><table class="aui_dialog"><tbody><tr><td colspan="2" class="aui_header"><div class="aui_titleBar"><div class="aui_title" style="cursor: move;"></div><a class="aui_close" href="javascript:/*artDialog*/;">×</a></div></td></tr><tr><td class="aui_icon" style="display: none;"><div class="aui_iconBg" style="background: none;"></div></td><td class="aui_main" style="width: auto; height: auto;"><div class="aui_content" style="padding: 20px 25px;"></div></td></tr><tr><td colspan="2" class="aui_footer"><div class="aui_buttons" style="display: none;"></div></td></tr></tbody></table></div></td><td class="aui_e"></td></tr><tr><td class="aui_sw"></td><td class="aui_s"></td><td class="aui_se" style="cursor: se-resize;"></td></tr></tbody></table></div></div>
+<div class="content-box">
+    <div class="logininfouser">
+        <div class="loginuserinfo">用户名称：zhouyh1 <br> 用户姓名：周宇航</div>
+        
+            <div class="logindownbtndiv"><a href="https://sft-test.allinpay.com/sftweb/other/download.dsr?file=UserGuide.pdf" id="UserGuideDownload" style="color: #0B5A9D; text-decoration: none;font-size:14px;">
+            <div class="logindownbtn"></div>
+            </a></div>
+        
+
+    </div>
+    <div class="logininfonotice">
+        <div class="logininfonoticehead"><img src="./logininfonoticehead.gif"></div>
+        <div class="logininfonoticecontent" style="word-break:break-all;overflow:auto;" id="notice_tips">
+            <div id="scroll_div">
+                <div id="scroll_begin">
+                    通联支付温馨提示：请您依法依规使用本人（单位）账户，严禁出租、出借、出售、购买账户。在支付交易过程中，请您提高警惕和安全意识，严防电信网络新型违法犯罪活动，保护财产安全。&nbsp;&nbsp;&nbsp;
+                </div>
+                <div id="scroll_end">
+                    通联支付温馨提示：请您依法依规使用本人（单位）账户，严禁出租、出借、出售、购买账户。在支付交易过程中，请您提高警惕和安全意识，严防电信网络新型违法犯罪活动，保护财产安全。&nbsp;&nbsp;&nbsp;
+                </div>
+            </div>
+        </div>
+        <div class="logininfonoticecontent" style="word-break:break-all;overflow:auto;" id="notice_list">
+            
+            
+                
+                    
+                        
+                    
+                
+                
+            
+        </div>
+
+        
+            <!-- Bottom Right AI Widget -->
+            <div class="ai-widget-container" id="widget-container">
+
+                <div class="close-widget-btn" id="hide-widget-btn">×</div>
+
+                <div class="widget-avatar" id="ai-avatar"></div>
+
+                <div class="widget-bubble" id="ai-bubble"></div>
+
+            </div>
+        
+
+        <div class="logininfonoticebottom"><img src="./logininfonoticebottom.gif"></div>
+    </div>
+</div>
+
+
+<div style="display: none; position: fixed; left: 0px; top: 0px; width: 100%; height: 100%; cursor: move; opacity: 0; background: rgb(255, 255, 255);"></div></body></html>

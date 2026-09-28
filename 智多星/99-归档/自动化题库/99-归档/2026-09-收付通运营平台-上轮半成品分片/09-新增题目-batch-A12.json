@@ -1,0 +1,129 @@
+{
+  "shard": "09-新增题目-batch-A12",
+  "batch": "A",
+  "module_scope": "客户管理",
+  "case_lib_version": "2.1.0",
+  "question_id_range": "Q-082 ~ Q-085",
+  "knowledge_covered": ["K-017"],
+  "questions": [
+    {
+      "question_id": "Q-082",
+      "knowledge_id": "K-017",
+      "knowledge_ids": ["K-017"],
+      "dimension_l1": "C",
+      "dimension_l2": "C5",
+      "question_type": "short_answer",
+      "difficulty": "basic",
+      "question": "在收付通运营端管理平台的客户管理中，哪些商户侧配置变更需要经过审批后才能生效？请举出资料列明的类别。",
+      "standard_answer": "需要审批后生效的类别包括：业务控制参数、银行账户信息、手续费参数、分润参数、内部计价、直清模式、MCC 参数、协议验证参数、划款自动入账、智扣规则等；模块使用提示明确「商户参数修改大部分需要经过审批流程才能生效」。",
+      "rubric": [
+        {"point_id": "P1", "point": "答出银行账户信息与业务控制参数需审批", "points": 30, "must_have": true},
+        {"point_id": "P2", "point": "答出手续费参数、分润参数、内部计价需审批", "points": 30, "must_have": true},
+        {"point_id": "P3", "point": "答出直清模式、MCC 参数、协议验证参数、划款自动入账、智扣规则需审批（至少两项）", "points": 25, "must_have": false},
+        {"point_id": "P4", "point": "指出商户参数修改大部分需经审批流程才能生效", "points": 15, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "二、客户管理 › 2.4 其他客户功能 / 使用提示",
+        "block_id": "BLK-SFT-021",
+        "snippet": "模块使用提示为五条：多数商户参数修改需经审批流程才能生效"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-rule 基础题，考需审批的配置类别清单；属合规意识类基础题。"
+    },
+    {
+      "question_id": "Q-083",
+      "knowledge_id": "K-017",
+      "knowledge_ids": ["K-017"],
+      "dimension_l1": "C",
+      "dimension_l2": "C5",
+      "question_type": "decision",
+      "difficulty": "basic",
+      "question": "有人认为：只要在系统里提交了参数修改，即使审批还没走完，该修改也应作为已生效口径对外答复商户。请判断该说法是否符合资料口径，并说明理由。",
+      "standard_answer": "不符合。商户侧多项配置变更均需经审批后方可生效，模块使用提示明确商户参数修改大部分需要经过审批流程才能生效；未经审核确认的参数修改不得作为已生效口径。",
+      "rubric": [
+        {"point_id": "P1", "point": "判断为不符合资料口径", "points": 35, "must_have": true},
+        {"point_id": "P2", "point": "说明配置变更需经审批后方可生效", "points": 45, "must_have": true, "acceptable_variants": ["审批通过后才生效"]},
+        {"point_id": "P3", "point": "明确未经审核确认的修改不得作为已生效口径", "points": 20, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "二、客户管理 › 2.2 客户参数配置",
+        "block_id": "BLK-SFT-021",
+        "snippet": "未经审核确认的参数修改不得作为已生效口径。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-rule 基础判断题，考生效口径的合规边界，防止越权承诺。"
+    },
+    {
+      "question_id": "Q-084",
+      "knowledge_id": "K-017",
+      "knowledge_ids": ["K-017"],
+      "dimension_l1": "C",
+      "dimension_l2": "C5",
+      "question_type": "short_answer",
+      "difficulty": "intermediate",
+      "question": "接口配置与受理渠道配置在审批处理上有何特点？请说明运营人员可以对这两类配置执行的查看与审核动作。",
+      "standard_answer": "接口配置用于配置商户的 API 通信地址、加密方式、密钥信息等，支持查看待审核配置并执行审核操作；受理渠道配置用于确定商户可受理的支付渠道与支付方式，支持查看与编辑受理渠道列表。两项均属接入与渠道簇，其调整需按审批流程确认后才作为生效口径。",
+      "rubric": [
+        {"point_id": "P1", "point": "说明接口配置支持查看待审核配置并执行审核操作", "points": 40, "must_have": true},
+        {"point_id": "P2", "point": "说明受理渠道配置支持查看与编辑受理渠道列表", "points": 35, "must_have": true},
+        {"point_id": "P3", "point": "指出两项调整需经审批确认后才作为生效口径", "points": 25, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "二、客户管理 › 2.2 客户参数配置",
+        "block_id": "BLK-SFT-018",
+        "snippet": "接口配置用于配置商户的 API 通信地址、加密方式、密钥信息等，支持查看待审核配置并执行审核操作。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-operation 中阶题，考接入类配置的审核动作特点。"
+    },
+    {
+      "question_id": "Q-085",
+      "knowledge_id": "K-017",
+      "knowledge_ids": ["K-017", "K-018"],
+      "dimension_l1": "C",
+      "dimension_l2": "C5",
+      "question_type": "scenario",
+      "difficulty": "advanced",
+      "context": "某商户的结算银行账户昨天提交了修改申请，运营人员今天接到商户催问，要求「立刻把钱打到新账户」。运营人员查看后发现这笔修改申请还在审批流程中，尚未审批通过。",
+      "question": "请说明运营人员应如何答复与处置：该修改当前处于什么状态、能否按新账户出款、以及正确的处理路径是什么。",
+      "standard_answer": "状态判断：银行账户信息属需审批后生效的配置类别，该修改申请尚在服务修改审批流程中，未审批通过前不生效，因此当前不得按新账户出款，资金仍按原生效账户处理。处置路径：向商户说明商户参数修改大部分需要经过审批流程才能生效，未经审核确认不得作为已生效口径；如需推进可跟进服务修改审批的流转，该入口用于审核参数修改申请，涵盖银行账户、结算规则、手续费、风控参数等变更；若商户希望撤回本次申请，服务修改审批支持撤销修改申请与不通过撤销。",
+      "rubric": [
+        {"point_id": "P1", "point": "判断当前修改未生效，不能按新账户出款，资金按原生效账户处理", "points": 30, "must_have": true},
+        {"point_id": "P2", "point": "说明银行账户变更属需审批后生效的类别，未经审核确认不得作为已生效口径", "points": 30, "must_have": true},
+        {"point_id": "P3", "point": "指出应走服务修改审批入口跟进，该入口涵盖银行账户等变更", "points": 25, "must_have": false},
+        {"point_id": "P4", "point": "指出服务修改审批支持撤销修改申请与不通过撤销", "points": 15, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1.5,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "二、客户管理 › 2.2 客户参数配置 / 2.3 服务审批",
+        "block_id": "BLK-SFT-021",
+        "snippet": "未经审核确认的参数修改不得作为已生效口径。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-scenario 高阶题，跨 K-017/K-018；考「不越权承诺 + 给出正确路径」的合规处置。"
+    }
+  ]
+}

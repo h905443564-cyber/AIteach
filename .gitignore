@@ -1,0 +1,38 @@
+# ===== AI 工具生成目录 =====
+.codebuddy/
+.qoder/
+versions/
+outputs/
+
+# ===== 语言运行时 =====
+__pycache__/
+*.pyc
+*.pyo
+node_modules/
+
+# ===== 操作系统 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== 大文件 / 二进制媒体 =====
+*.mp4
+*.mp3
+*.pptx
+*.rp
+*.exe
+*.zip
+*.rar
+*.7z
+*.avi
+*.mov
+*.wmv
+*.flv
+*.mkv
+
+# ===== 编辑器 =====
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

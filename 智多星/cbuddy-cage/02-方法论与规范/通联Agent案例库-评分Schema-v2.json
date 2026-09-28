@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "allinpay-agent-eval-schema-v2",
+  "title": "通联专属 Agent 专业度评价体系 · 标准答案案例库 Schema v2",
+  "description": "三层组织：meta(评价体系与基准集配置) + knowledge[](覆盖映射) + questions[](标准答案+采分点+评分归属)。用于跨版本模型质量评价。",
+  "type": "object",
+  "required": ["meta", "knowledge", "questions"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["case_lib_id", "case_lib_name", "version", "domain", "evaluation_system", "benchmark", "source_docs", "created_at"],
+      "properties": {
+        "case_lib_id": { "type": "string" },
+        "case_lib_name": { "type": "string" },
+        "version": { "type": "string", "description": "案例库版本，如 2.0.0" },
+        "domain": { "const": "third_party_payment" },
+        "evaluation_system": {
+          "type": "object",
+          "description": "评价体系定义：维度、权重、分数线、红线策略",
+          "required": ["system_version", "dimensions", "grade_scale", "red_line_policy"],
+          "properties": {
+            "system_version": { "type": "string" },
+            "dimensions": {
+              "type": "array",
+              "description": "评价维度定义（一级 + 二级 + 权重）",
+              "items": {
+                "type": "object",
+                "required": ["code", "name", "level"],
+                "properties": {
+                  "code": { "type": "string", "description": "维度编码，如 A / A1 / B1 / C5" },
+                  "name": { "type": "string" },
+                  "level": { "enum": ["l1", "l2"] },
+                  "parent": { "type": "string", "description": "二级维度的父维度编码" },
+                  "weight": { "type": ["number", "null"], "default": null, "description": "权重；阶段一后置为 null（待题库成型后确定）。一级维度权重和应为 1，二级为组内权重" }
+                }
+              }
+            },
+            "grade_scale": {
+              "type": "object",
+              "description": "等级分档",
+              "properties": {
+                "excellent": { "type": "number", "default": 90 },
+                "good": { "type": "number", "default": 80 },
+                "pass": { "type": "number", "default": 70 }
+              }
+            },
+            "red_line_policy": {
+              "type": "object",
+              "description": "红线策略；当前暂不启用，字段与机制预留",
+              "properties": {
+                "enabled": { "type": "boolean", "default": false, "description": "是否启用红线判定；当前为 false，待合规资料到位后开启" },
+                "zero_score_on_hit": { "type": "boolean", "default": true },
+                "veto_total_score": { "type": "boolean", "default": false, "description": "严重红线是否一票否决总分" }
+              }
+            },
+            "aggregation": {
+              "type": "object",
+              "description": "总分聚合口径；阶段一权重后置，仅按等权出参考总分",
+              "properties": {
+                "stage": { "enum": ["dimension_only", "equal_weight", "weighted"], "default": "equal_weight", "description": "阶段一为 equal_weight；权重确定后切 weighted" },
+                "weight_status": { "enum": ["pending", "confirmed"], "default": "pending" },
+                "note": { "type": "string", "default": "阶段一以各维度质检得分为主，总分仅作等权参考并标注权重待定" }
+              }
+            },
+            "judge": {
+              "type": "object",
+              "properties": {
+                "mode": { "enum": ["llm_judge", "human", "hybrid"], "default": "hybrid" },
+                "human_sample_rate": { "type": "number", "default": 0.15 },
+                "max_score_gap": { "type": "number", "default": 10, "description": "judge 与人工可接受分差" }
+              }
+            }
+          }
+        },
+        "benchmark": {
+          "type": "object",
+          "description": "基准集配置，保证跨版本可比",
+          "required": ["frozen_set_version", "holdout_ratio"],
+          "properties": {
+            "frozen_set_version": { "type": "string", "description": "冻结基准集版本" },
+            "holdout_ratio": { "type": "number", "description": "隐藏集占比，如 0.2" },
+            "frozen_rule": { "type": "string", "description": "冻结规则说明，如 老题不得删改" }
+          }
+        },
+        "source_docs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["doc_id", "title", "version", "trust_level"],
+            "properties": {
+              "doc_id": { "type": "string" },
+              "title": { "type": "string" },
+              "version": { "type": "string" },
+              "trust_level": { "enum": ["authoritative", "review_draft", "meeting_note"] }
+            }
+          }
+        },
+        "pipeline": { "type": "string" },
+        "created_at": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "knowledge": {
+      "type": "array",
+      "description": "知识层：支撑题库覆盖映射与出题分布校验",
+      "items": { "$ref": "#/$defs/knowledge" }
+    },
+    "questions": {
+      "type": "array",
+      "description": "题目层：标准答案 + 采分点 + 维度归属 + 基准集归属",
+      "items": { "$ref": "#/$defs/question" }
+    }
+  },
+  "$defs": {
+    "sourceRef": {
+      "type": "object",
+      "required": ["doc_id", "chapter", "block_id", "snippet"],
+      "properties": {
+        "doc_id": { "type": "string" },
+        "chapter": { "type": "string" },
+        "block_id": { "type": "string" },
+        "snippet": { "type": "string" }
+      }
+    },
+    "knowledge": {
+      "type": "object",
+      "required": ["knowledge_id", "title", "type", "level", "content", "dimension_l1", "dimension_l2", "source"],
+      "properties": {
+        "knowledge_id": { "type": "string", "pattern": "^K-[0-9]{3,}$" },
+        "title": { "type": "string" },
+        "type": { "enum": ["concept", "role", "rule", "process", "pricing", "operation", "exception", "interface", "risk"] },
+        "level": { "enum": ["core", "regular", "edge"] },
+        "content": { "type": "string" },
+        "boundary": { "type": "string" },
+        "dimension_l1": { "type": "string", "description": "一级评价维度编码，如 A/B/C/D" },
+        "dimension_l2": { "type": "string", "description": "二级评价维度编码，如 B1/C2" },
+        "keywords": { "type": "array", "items": { "type": "string" } },
+        "aliases": { "type": "array", "items": { "type": "string" } },
+        "source": { "$ref": "#/$defs/sourceRef" }
+      }
+    },
+    "rubricItem": {
+      "type": "object",
+      "description": "采分点：命中即得分；must_have 为必答点",
+      "required": ["point_id", "point", "points"],
+      "properties": {
+        "point_id": { "type": "string" },
+        "point": { "type": "string", "description": "采分点内容（判定依据）" },
+        "points": { "type": "number", "description": "该点分值" },
+        "must_have": { "type": "boolean", "default": false, "description": "必答点，缺失则本题封顶" },
+        "acceptable_variants": { "type": "array", "items": { "type": "string" }, "description": "可接受的等价表述" }
+      }
+    },
+    "question": {
+      "type": "object",
+      "required": ["question_id", "knowledge_id", "dimension_l1", "dimension_l2", "question_type", "difficulty", "question", "standard_answer", "rubric", "scoring", "set_membership", "answer_source"],
+      "properties": {
+        "question_id": { "type": "string", "pattern": "^Q-[0-9]{3,}$" },
+        "knowledge_id": { "type": "string", "description": "主知识；多知识点题用 knowledge_ids" },
+        "knowledge_ids": { "type": "array", "items": { "type": "string" } },
+        "dimension_l1": { "type": "string", "description": "一级评价维度编码" },
+        "dimension_l2": { "type": "string", "description": "二级评价维度编码" },
+        "question_type": { "enum": ["short_answer", "scenario", "decision", "choice"], "description": "简答/场景分析为主" },
+        "difficulty": { "enum": ["basic", "intermediate", "advanced"] },
+        "context": { "type": "string", "description": "可选场景铺垫（限通联/第三方支付语境）" },
+        "question": { "type": "string" },
+        "standard_answer": { "type": "string", "description": "标准答案（权威口径，以通联资料为准）" },
+        "rubric": { "type": "array", "items": { "$ref": "#/$defs/rubricItem" }, "description": "采分点，合计 100 分" },
+        "scoring": {
+          "type": "object",
+          "required": ["scale", "method"],
+          "properties": {
+            "scale": { "const": "points_100" },
+            "method": { "const": "rubric_hit" },
+            "partial_credit": { "type": "boolean", "default": true },
+            "must_have_cap": { "type": "number", "default": 60, "description": "缺失必答点时本题得分上限" }
+          }
+        },
+        "red_line": { "type": "boolean", "default": false, "description": "合规红线题" },
+        "red_line_note": { "type": "string", "description": "红线说明（触发后果）" },
+        "set_membership": { "enum": ["frozen", "holdout", "dev"], "description": "基准集归属" },
+        "version_introduced": { "type": "string", "description": "首次引入的案例库版本" },
+        "question_weight": { "type": "number", "default": 1, "description": "该题在所属二级维度内的权重" },
+        "answer_source": { "$ref": "#/$defs/sourceRef" },
+        "review_status": { "enum": ["draft", "machine_passed", "human_passed", "revised", "rejected"], "default": "draft" },
+        "notes_for_reviewer": { "type": "string" }
+      }
+    }
+  }
+}

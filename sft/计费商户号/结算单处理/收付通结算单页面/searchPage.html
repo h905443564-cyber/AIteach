@@ -1,0 +1,1339 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- saved from url=(0059)https://sft-test.allinpay.com/sftweb/clearrecord/search.dsr -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><link href="./smartmenu.css" type="text/css" rel="stylesheet">
+    
+    
+
+<link rel="shortcut icon" href="https://sft-test.allinpay.com/sftweb/images/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" type="text/css" href="./stylesub.css">
+
+<script type="text/javascript" src="./jquery-3.6.0.min.js.下载"></script>
+<script type="text/javascript" src="./jquery.form.js.下载"></script>
+<script type="text/javascript" src="./layer.js.下载"></script><link rel="stylesheet" href="./layer.css" id="layuicss-layer">
+<script type="text/javascript" src="./function.js.下载"></script>
+<script type="text/javascript" src="./PageCtrl.js.下载"></script>
+<script type="text/javascript" src="./common.js.下载"></script>
+<script type="text/javascript" src="./dialog.js.下载"></script>
+<script type="text/javascript" src="./aipgUtil.js.下载"></script>
+<script type="text/javascript" src="./PageComboURL.js.下载"></script>
+<script type="text/javascript" src="./PageCombo.js.下载"></script>
+<script type="text/javascript" src="./MultiCombo.js.下载"></script>
+<script type="text/javascript" src="./MultiComboURL.js.下载"></script>
+<script type="text/javascript" src="./MultiComboEx.js.下载"></script>
+<script type="text/javascript" src="./map.js.下载"></script>
+<script type="text/javascript" src="./vtip.js.下载"></script>
+<script type="text/javascript" src="./WdatePicker.js.下载"></script><link href="./WdatePicker.css" rel="stylesheet" type="text/css">
+<script type="text/javascript" src="./global.js.下载"></script>
+<script type="text/javascript" src="./tabNav.js.下载"></script>
+<script type="text/javascript" src="./jquery.artDialog.js.下载"></script>
+<script type="text/javascript" src="./iframeTools.js.下载"></script>
+<link rel="stylesheet" type="text/css" href="./default.css">
+<link rel="stylesheet" type="text/css" href="./font-awesome.min.css">
+
+
+<link rel="stylesheet" type="text/css" href="./zTreeStyle.css">
+<script type="application/javascript" src="./jquery.ztree.all.min.js.下载"></script>
+<link rel="stylesheet" type="text/css" href="./css.css">
+<link rel="stylesheet" type="text/css" href="./reset.css">
+<link rel="stylesheet" type="text/css" href="./layout.css">
+<link rel="stylesheet" type="text/css" href="./common.css">
+<link rel="stylesheet" type="text/css" href="./home.css">
+
+<script type="text/javascript">
+    function postURL(form, url) {
+        form.action = url;
+        form.submit();
+    }
+
+    function slideToggleOperatingTip(divid) {
+        //"#operatingTip"
+        $(divid).slideToggle(200);
+    }
+
+    var isHQjs = true;
+    var ignoreCount = '';
+    var webPath = '/sftweb';
+
+    $(document).ready(function () {
+        var l = 0;
+        $('.nTab .TabTitle ul').before('<div class="before"><<</div>');
+        $('.nTab .TabTitle ul').after('<div class="after">>></div>');
+        $('.nTab .TabTitle .after').click(function () {
+            var length1 = $('.nTab .TabTitle ul').children().length * 105 + 105;
+            var length2 = $('.nTab .TabTitle ul').width();
+            //console.log(length1 + " " +length2)
+            if (length2 < length1 + l) {
+                l = l - 60;
+                $('.nTab .TabTitle ul').css("left", l + "px");
+            }
+        });
+        $('.nTab .TabTitle .before').click(function () {
+            if (l < 0) {
+                l = l + 60;
+                $('.nTab .TabTitle ul').css("left", l + "px");
+            }
+        });
+    });
+
+</script> 
+
+
+
+
+
+
+
+
+	<title>结算单查询</title>
+	<script type="text/javascript" src="./searchctrl.js.下载"></script>
+	<script type="text/javascript">
+		$(document).ready(function(){
+			$("#cusid").PageComboURL("/sftweb/unauth/queryAllcusinfo.dsr");
+        });
+		
+		function updateSettchnl(id,paychnl){
+			var content = 
+				'<div style="text-align: center;font-size:13px;margin-top:10px; width:300px;padding-left:0px;" class="divform">'+
+				'<table class="form1" style="border-bottom: 0px;width:300px;margin:auto;">'+
+				'<tr>'+
+				'<td class="info-th">结算渠道：</td>'+
+				'<td class="info-td">'+
+				'<select id="paychnlTemp">'+
+				
+				'<option value="999955" >ITS快捷</option>'+
+				
+				'<option value="999914" >ITS消费渠道</option>'+
+				
+				'<option value="881080" >TRX-PROXY-CU-PUB</option>'+
+				
+				'<option value="881086" >TRX-TOKEN-CU-FULL-API-FJ</option>'+
+				
+				'<option value="881085" >TRX-TOKEN-CU-FULL-API-XM</option>'+
+				
+				'<option value="881096" >UCP-BATTRX-CUFULL-JS</option>'+
+				
+				'<option value="881077" >UCP-CASH-CMB</option>'+
+				
+				'<option value="881083" >UCP-CONSUME-CUFULL-HN-CRE-NEW</option>'+
+				
+				'<option value="881082" >UCP-CONSUME-CUFULL-NM-XYK-NEW</option>'+
+				
+				'<option value="881069" >UCP-GAT-CU-CARDID-SZ</option>'+
+				
+				'<option value="881073" >UCP-GAT-CUFULL-PROXY-BJ-BAT</option>'+
+				
+				'<option value="881006" >UCP-GAT-CUFULL-PROXY-SC-JR</option>'+
+				
+				'<option value="881101" >UCP-GAT-MXF-TEST</option>'+
+				
+				'<option value="881079" >UCP-GAT-NEW-CUFULL-JL</option>'+
+				
+				'<option value="881028" >UCP-GAT-TRANSFER-ABC</option>'+
+				
+				'<option value="881074" >UCP-GAT-TRANSFER-CCB</option>'+
+				
+				'<option value="881093" >UCP-GAT-TRANSFER-CCB-ZX</option>'+
+				
+				'<option value="999866" >UCP-GAT-TRANSFER-ICBC</option>'+
+				
+				'<option value="999881" >UCP-GAT-TRANSFER-ICBC</option>'+
+				
+				'<option value="881003" >UCP-NUCC-GAT-PROTOCOL</option>'+
+				
+				'<option value="881075" >ucp-nucc-pay</option>'+
+				
+				'<option value="881032" >UCP-PAY-CU</option>'+
+				
+				'<option value="881076" >UCP-PAY-CU-SETTLE</option>'+
+				
+				'<option value="881031" >UCP-PAY-NUCC</option>'+
+				
+				'<option value="881001" >UCP-PROTOCOL-CU</option>'+
+				
+				'<option value="881002" >UCP-PROTOCOL-NUCC</option>'+
+				
+				'<option value="881035" >UCP-PROXY-NUCC</option>'+
+				
+				'<option value="881008" >UCP-PROXY-WG-NUCC</option>'+
+				
+				'<option value="881094" >UCP-TOKEN-CUFULL-API</option>'+
+				
+				'<option value="881087" >UCP-TOKEN-CUFULL-API-JL</option>'+
+				
+				'<option value="881088" >UCP-TOKEN-CUFULL-CB-BJ</option>'+
+				
+				'<option value="881095" >UCP-TRANSFER-CREDIT-ABC-NEW</option>'+
+				
+				'<option value="999802" >北京银行</option>'+
+				
+				'<option value="999811" >便捷付</option>'+
+				
+				'<option value="999803" >便捷付-湖北银联</option>'+
+				
+				'<option value="999901" >便捷付-湖北银联</option>'+
+				
+				'<option value="881036" >测试</option>'+
+				
+				'<option value="000122222" >测试1</option>'+
+				
+				'<option value="010203" >工行单笔新</option>'+
+				
+				'<option value="03135810" >广东南粤银行</option>'+
+				
+				'<option value="030601" >广发杭州手工</option>'+
+				
+				'<option value="999801" >广银联单笔</option>'+
+				
+				'<option value="0414521001" >汉口银行转账</option>'+
+				
+				'<option value="040301" >湖南邮储手工</option>'+
+				
+				'<option value="030404" >华夏E商宝</option>'+
+				
+				'<option value="030402" >华夏信用卡</option>'+
+				
+				'<option value="030401" >华夏银行</option>'+
+				
+				'<option value="010513" >建行重庆-大额</option>'+
+				
+				'<option value="010511" >建行重庆-单</option>'+
+				
+				'<option value="010503" >建行-大额</option>'+
+				
+				'<option value="010501" >建行-单1</option>'+
+				
+				'<option value="010521" >建行(东山)</option>'+
+				
+				'<option value="010502" >建行-跨行</option>'+
+				
+				'<option value="010522" >建行跨行(东山)88</option>'+
+				
+				'<option value="010504" >建行-批</option>'+
+				
+				'<option value="010523" >建行批(东山)</option>'+
+				
+				'<option value="999805" >江西代付手工</option>'+
+				
+				'<option value="030101" >交通银行</option>'+
+				
+				'<option value="030102" >交通银行(杭州)</option>'+
+				
+				'<option value="999915" >快捷支付测试模拟渠道1</option>'+
+				
+				'<option value="030501" >民生银行(银企)</option>'+
+				
+				'<option value="04021000" >农信银(北京)</option>'+
+				
+				'<option value="010301" >农行单笔</option>'+
+				
+				'<option value="010302" >农行批量</option>'+
+				
+				'<option value="010305" >农行银行(深圳)</option>'+
+				
+				'<option value="010303" >农总行</option>'+
+				
+				'<option value="010304" >农总行批量付</option>'+
+				
+				'<option value="031002" >浦发杭州代付手工</option>'+
+				
+				'<option value="031001" >浦发银行</option>'+
+				
+				'<option value="999804" >深银联(民生兴业平安深发)</option>'+
+				
+				'<option value="999992" >手工网银</option>'+
+				
+				'<option value="181818" >通联VIP</option>'+
+				
+				'<option value="030901" >兴业银行</option>'+
+				
+				'<option value="881939" >虚拟线上还款</option>'+
+				
+				'<option value="04021770" >尧都农信社</option>'+
+				
+				'<option value="999808" >银联无卡快捷支付</option>'+
+				
+				'<option value="999807" >银联无卡快捷支付(实名)</option>'+
+				
+				'<option value="030801" >招商银行</option>'+
+				
+				'<option value="030802" >招行-跨行</option>'+
+				
+				'<option value="999917" >直接支付模拟渠道2</option>'+
+				
+				'<option value="010202" >中国农业银行</option>'+
+				
+				'<option value="030201" >中信银行</option>'+
+				
+				'<option value="010402" >中行落地</option>'+
+				
+				'<option value="010401" >中行批量</option>'+
+				
+				'</select>'+
+				'</td>'+
+				'</tr>'+
+				'<tr>'+
+				'<td class="info-td"></td>'+
+				'<td class="info-td">'+
+				'<input type="button" class="button" value="确定" onclick="changepaychnl(\''+id+'\')" />'+
+				'</td>'+
+				'</tr>'+
+				'</table>'+
+				'</div>';
+			$("body").ShowDialog({
+				Title:		"修改结算单结算渠道",
+				Contents:	content,
+				Width:		320,
+				Height:		200
+			});
+			$("#paychnlTemp")[0].value=paychnl;
+		}
+
+		function changepaychnl(id){
+			var paychnl = $("#paychnlTemp")[0].value;
+			if(paychnl==''){
+				alert("请选择渠道");
+				return false;
+			}
+			var url = "/sftweb/clearrecord/updateSettchnl.dsr";
+			var param = {id:id,paychnl:paychnl};
+			$.post(url,param,function(data){
+				try{
+					data = eval('('+data +')');
+					if(data.code==0){
+						document.forms[0].submit();
+					}else{
+						alert(data.message);
+					} 
+				}catch(e){
+					alert("操作失败");
+				}
+			});
+		}
+
+		function updateAcctnumber(id,cusid){
+			$.post('/sftweb/unauth/getcusbankact.dsr',{cusid:cusid},function(data){
+				try{
+					data = eval('('+data+')');
+					updateAcctnumberdialog(id,data);
+				}catch(e){
+					alert("获取商户账户失败");
+				}
+			});
+		}
+
+		function updateAcctnumberdialog(id,data){
+			var content = 
+				'<div style="text-align: center;font-size:13px;margin-top:10px; width:300px;padding-left:0px;" class="divform">'+
+				'<table class="form1" style="border-bottom: 0px;width:300px;margin:auto;">'+
+				'<tr>'+
+				'<td class="info-th">结算账户：</td>'+
+				'<td class="info-td">'+
+				'<select id="acctnumberTemp">'+
+				'</select>'+
+				'</td>'+
+				'</tr>'+
+				'<tr>'+
+				'<td class="info-td"></td>'+
+				'<td class="info-td">'+
+				'<input type="button" class="button" value="确定" onclick="changeAcctnumber(\''+id+'\')" />'+
+				'</td>'+
+				'</tr>'+
+				'</table>'+
+				'</div>';
+			$("body").ShowDialog({
+				Title:		"修改结算账户",
+				Contents:	content,
+				Width:		500,
+				Height:		200
+			});
+			for(var i = 0;i<data.length;i++){
+				var obj = data[i];
+				$("#acctnumberTemp")[0].options.add(new Option(obj.name,obj.code));
+			}
+		}
+
+		function changeAcctnumber(id){
+			var acctnumber = $("#acctnumberTemp")[0].value;
+			if(acctnumber==''){
+				alert("请选择结算账户");
+				return false;
+			}
+			var url = "/sftweb/clearrecord/updateSettchnl.dsr";
+			var param = {id:id,acctnumber:acctnumber};
+			$.post(url,param,function(data){
+				try{
+					data = eval('('+data +')');
+					if(data.code==0){
+						$("#acctnumber_"+id).text(acctnumber);
+						alert("修改成功");
+						$.fn.HideDialog();
+					}else{
+						alert(data.message);
+					} 
+				}catch(e){
+					alert("操作失败");
+				}
+			});
+		}
+		
+		function errorRecover(id){
+			var url = "/sftweb/clearrecord/errorRecover.dsr";
+			var param = {id:id};
+			$.post(url,param,function(data){
+				try{
+					data = eval('('+data +')');
+					if(data.code==0){
+						$("#errorRecover-"+id).text("正确");
+					}else{
+						alert(data.message);
+					} 
+				}catch(e){
+					alert("操作失败");
+				}
+			});
+		}
+
+		
+
+        function clearTradeManualBatch(){
+            var ids = [];
+            $('.row_selector').each(function(i, v){
+                if (v.checked){
+                    ids.push($(v).val());
+                }
+            });
+            if(ids.length==0){
+                alert("请选择结算单");
+                return;
+            }
+            clearTradeManual(ids.join(","));
+        }
+
+		function clearTradeManual(id) {
+            if(!confirm('是否发起结算交易:'+id+'?')){
+                return;
+            }
+
+            var url = "/sftweb/clearrecord/clearTradeManual.dsr";
+            var param = {id:id};
+            $.post(url,param,function(data){
+                try{
+                    data = eval('('+data +')');
+                    if(data.message){
+                        alert(data.message);
+                    }
+                }catch(e){
+                    alert("操作失败");
+                }
+            });
+        }
+
+		
+
+
+		
+		function updateClearrecordState(id,state,curState){
+			if(state=='10'){
+				if(!confirm('是否设置结算单:'+id+'为其他结算方式?')){
+					return;
+				}
+			}else{
+				if(!confirm('是否设置结算单:'+id+'为正常结算?')){
+					return;
+				}
+			}
+
+			var url = "/sftweb/clearrecord/updateClearrecordState.dsr";
+			var param = {id:id,state:state,curState:curState};
+			$.post(url,param,function(data){
+				try{
+					data = eval('('+data +')');
+					if(data.message){
+						alert(data.message);
+					}else{
+						var idarray = id.split(",");
+						for(var i = 0;i<idarray.length;i++){
+							$("#iscleared_td_"+idarray[i]).text(state=='10'?"其他结算方式":"正常结算");
+							$("#updateClearrecordState_botton_"+idarray[i]).remove();
+							if($("#updateSettchnl_botton_"+idarray[i])[0]){
+								$("#updateSettchnl_botton_"+idarray[i]).remove();
+							}
+							if($("#clearTradeManual_botton_"+idarray[i])[0]){
+								$("#clearTradeManual_botton_"+idarray[i]).remove();
+							}
+							if($("#row_selector_input_"+idarray[i])[0]){
+								$("#row_selector_input_"+idarray[i]).remove();
+							}
+						}
+					} 
+				}catch(e){
+					alert("操作失败");
+				}
+			});
+		}
+		
+
+        function viewFreezeRecord(cusid) {
+
+            var contentHtml =
+                '<form id="acctFreezeRecord">' +
+                '<input type="hidden" value="' + cusid + '" name="cusid"/>' +
+                '<div id="content"></div>' +
+                '</form>';
+            $("body").ShowDialog({
+                Title: '资金冻结信息',
+                Contents: contentHtml,
+                Width: 1000,
+                Height: 400
+            });
+
+            var url = '/sftweb/clearrecord/viewFreezeRecord.dsr';
+            queryAjaxFun(url, 'acctFreezeRecord', false);
+        }
+	</script>
+</head>
+<body><div class="" style="display: none; position: absolute;"><div class="aui_outer"><table class="aui_border"><tbody><tr><td class="aui_nw"></td><td class="aui_n"></td><td class="aui_ne"></td></tr><tr><td class="aui_w"></td><td class="aui_c"><div class="aui_inner"><table class="aui_dialog"><tbody><tr><td colspan="2" class="aui_header"><div class="aui_titleBar"><div class="aui_title" style="cursor: move;"></div><a class="aui_close" href="javascript:/*artDialog*/;">×</a></div></td></tr><tr><td class="aui_icon" style="display: none;"><div class="aui_iconBg" style="background: none;"></div></td><td class="aui_main" style="width: auto; height: auto;"><div class="aui_content" style="padding: 20px 25px;"></div></td></tr><tr><td colspan="2" class="aui_footer"><div class="aui_buttons" style="display: none;"></div></td></tr></tbody></table></div></td><td class="aui_e"></td></tr><tr><td class="aui_sw"></td><td class="aui_s"></td><td class="aui_se" style="cursor: se-resize;"></td></tr></tbody></table></div></div>
+		<div class="main-area">
+			<div class="main">
+				<div class="content-wrap">
+					<div class="detail3">
+						<div class="form-container">
+							<form action="https://sft-test.allinpay.com/sftweb/clearrecord/search.dsr" method="post">
+							<div id="searchform" class="searchform">
+								<div class="statusline1">欢迎你，[<span id="bold">zhouyh1</span>] 当前位置：结算单查询</div><div class="statusline2" id="statusline2"><img src="./refresh.png" onclick="location.replace(location.href)" title="刷新" style="width: 20px; height: 20px;">&nbsp;&nbsp;<img src="./busy.png" style="width: 16px; height: 16px;">&nbsp;<span>隐藏操作框</span></div>
+									<div class="searchtablecon" style="display: block;">
+										<div class="status2search"></div>
+										<table class="searchtable" border="0" cellspacing="5" cellpadding="0">
+											<tbody><tr>
+												<td>客&nbsp;户：</td>
+												<td><input name="cusid" id="cusid" style="width:150px" value="" onchange="onSearchDataModified()"></td>
+												<td>结算类型：</td>
+												<td>
+													<select name="cleartype" id="cleartype" onchange="onSearchDataModified()">
+														<option value="">全部</option>
+														
+														<option value="100031">代收划款</option>
+														
+														<option value="100041">代付失败退款</option>
+														
+														<option value="100042">代付退票退款</option>
+														
+														<option value="100051">分润划款</option>
+														
+														<option value="100061">分账结算</option>
+														
+													</select>
+													<script type="text/javascript">
+														$("#cleartype")[0].value='';
+													</script>
+												</td>
+												<td>结算单状态：</td>
+												<td>
+													<select name="isclear" id="isclear" onchange="onSearchDataModified()">
+															<option value="">全部</option>
+															
+															<option value="01">未结算</option>
+															
+															<option value="05">正在结算</option>
+															
+															<option value="08">结算失败</option>
+															
+															<option value="09">已结算</option>
+															
+															<option value="10">其他结算方式</option>
+															
+															<option value="11">冻结不结算</option>
+															
+															<option value="12">已被合并</option>
+															
+													</select>
+												</td>
+											</tr>
+											<tr>
+												<td>结算批次：</td>
+												<td><input name="clearbatch" id="clearbatch" value="" onchange="onSearchDataModified()"></td>
+												<td>是否需要结算：</td>
+												<td>
+													<select name="needsett" id="needsett" onchange="onSearchDataModified()">
+															<option value="">全部</option>
+															<option value="1">是</option>
+															<option value="0">否</option>
+													</select>
+												</td>
+											</tr>
+											
+											<tr>
+												<td>交易日期：</td>
+												<td>
+													<input name="startDate" style="width:98px;" onclick="WdatePicker({onpicked:function(){ $dp.$(&#39;endDate&#39;).value=$dp.cal.getDateStr() }})" value="2026-09-27" onchange="onSearchDataModified()">
+													至
+													<input name="endDate" id="endDate" style="width:105px" onclick="WdatePicker()" value="2026-09-27" onchange="onSearchDataModified()">
+												</td>
+												<td>结算处理时段</td>
+												<td>
+													<input name="dealhour" style="width:30px;" onclick="WdatePicker({dateFmt:&#39;HH&#39;})" value="" onchange="onSearchDataModified()">
+
+												</td>
+												<td>错误类型：</td>
+												<td>
+													<select name="errorflag" id="errorflag" onchange="onSearchDataModified()">
+															<option value="">全部</option>
+															
+															<option value="1">客户银行账户参数设置错误</option>
+															
+															<option value="3">清算金额为负数</option>
+															
+															<option value="4">找不到清算路由</option>
+															
+													</select>
+												</td>
+											</tr>
+											<tr>
+												<td></td>
+												<td></td>
+												<td></td>
+												<td></td>
+												<td></td>
+												<td><input type="submit" value="查询" class="button" style="width: 50px;"></td>
+											</tr>
+										</tbody></table>
+											<script type="text/javascript">
+													$("#isclear")[0].value='';
+													$("#needsett")[0].value='';
+													$("#errorflag")[0].value='';
+											</script>
+									</div>
+									<div class="statuscontainbottom"></div>
+							</div>
+								
+									<div style="color: rgb(134, 193, 51); width: 1934.44px; margin: 10px auto; font-size: 12px;">温馨提示：双击表头可设置显示的列</div><div class="divtable" style="" onmouseover="">
+										<table cellspacing="0" cellpadding="0" class="tablestyle1">
+											<tbody><tr title="">
+												
+												<td class="data-th">
+													结算<input type="checkbox" id="table_select_all" onclick="$(&#39;.row_selector&#39;).attr(&#39;checked&#39;, this.checked);">
+												</td>
+												
+												<td class="data-th">
+													编号
+												</td>
+												<td class="data-th">
+													结算批次号
+												</td>
+												<td class="data-th">
+													客户号
+												</td>
+												<td class="data-th">
+													客户名称
+												</td>
+												<td class="data-th">
+													客户目标账户
+												</td>
+												<td class="data-th" id="dispaly_none" style="display: none;">
+													账户名称
+												</td>
+												<td class="data-th" id="dispaly_none" style="display: none;">
+													开户行
+												</td>
+												<td class="data-th">
+													结算类型
+												</td>
+												<td class="data-th">
+													结算单生成时间
+												</td>
+												<td class="data-th" id="dispaly_none" style="display: none;">
+													统计时间
+												</td>
+												<td class="data-th" id="dispaly_none" style="display: none;">
+													交易所属银行
+												</td>
+												<td class="data-th">
+													交易日期
+												</td>
+												<td class="data-th">
+													结算交易
+												</td>
+												<td class="data-th" id="dispaly_none" style="display: none;">
+													被统计交易批次
+												</td>
+												<td class="data-th">
+													金额
+												</td>
+												<td class="data-th">
+													手续费
+												</td>
+												<td class="data-th">
+													结算金额
+												</td>
+												<td class="data-th">
+													笔数
+												</td>
+												<td class="data-th">
+													结算单状态
+												</td>
+												
+												<td class="data-th">
+													是否需要结算
+												</td>
+												
+													<td class="data-th">
+														结算渠道
+													</td>
+												
+												<td class="data-th">
+													错误信息
+												</td>
+												<td class="data-th">
+													合并至结算单号
+												</td>
+												<td class="data-th">
+													操作
+												</td>
+											</tr>
+											
+											
+											
+											
+											
+												
+												
+												
+												
+												<tr>
+													
+													<td>
+														
+													</td>
+													
+													<td>
+														2260407
+													</td>
+													<td>
+														2821848
+													</td>
+													<td>
+														200000000007485
+													</td>
+													<td>
+														MS10收款类回归
+													</td>
+													<td>
+														<span id="acctnumber_2260407">622484848393030244</span>
+														
+													</td>
+													<td style="display: none;">
+														体育西
+													</td>
+													<td style="display: none;">
+														中国建设银行广州萝岗支行
+													</td>
+													<td>
+														代收划款
+													</td>
+													<td>
+														2026-09-28 02:05:41
+													</td>
+													<td style="display: none;">
+														20260927000000-20260928000000
+													</td>
+													<td style="display: none;">
+														
+														
+															
+															
+														
+														<span style="cursor: pointer;" title=" 招商银行">查看</span>
+													</td>
+													<td>
+														2026-09-27
+													</td>
+													<td>
+														
+														
+														<a href="javascript:tabNav.creatPage(&#39;/sftweb/tranxfile/searchNew.dsr?init=true&amp;idFilter=8010720827146552&#39;, &#39;交易查询&#39;)">8010720827146552</a>
+														
+
+													</td>
+													<td style="display: none;">
+														--
+													</td>
+													<td style="text-align: right;">
+														2,500.50
+													</td>
+													<td style="text-align: right;">
+														1.00
+													</td>
+													<td style="text-align: right;">
+														2,499.50
+													</td>
+													<td>
+														1
+													</td>
+													<td id="iscleared_td_2260407">
+														已结算
+													</td>
+													
+													<td>
+														是
+													</td>
+													
+														<td>
+															
+															
+																银联渠道
+															
+														</td>
+													
+
+													<td id="errorRecover-2260407">
+														正确
+														
+													</td>
+													<td>0</td>
+													<td>
+														
+														
+														
+														
+													</td>
+												</tr>
+											
+												
+												
+												
+												
+												<tr>
+													
+													<td>
+														
+															<input type="checkbox" class="row_selector" id="row_selector_input_2260408" value="2260408">
+														
+													</td>
+													
+													<td>
+														2260408
+													</td>
+													<td>
+														2821848
+													</td>
+													<td>
+														200000000007486
+													</td>
+													<td>
+														MS11付款类回归
+													</td>
+													<td>
+														<span id="acctnumber_2260408">622484848393030244</span>
+														
+															<input type="button" class="button" value="修改" onclick="updateAcctnumber(&#39;2260408&#39;,&#39;200000000007486&#39;)">
+														
+													</td>
+													<td style="display: none;">
+														体育西
+													</td>
+													<td style="display: none;">
+														中国建设银行广州萝岗支行
+													</td>
+													<td>
+														代付失败退款
+													</td>
+													<td>
+														2026-09-28 02:05:41
+													</td>
+													<td style="display: none;">
+														20260927000000-20260928000000
+													</td>
+													<td style="display: none;">
+														
+														
+															
+															
+														
+														<span style="cursor: pointer;" title=" 招商银行">查看</span>
+													</td>
+													<td>
+														2026-09-27
+													</td>
+													<td>
+														
+														
+														
+														--
+														
+														
+														
+
+													</td>
+													<td style="display: none;">
+														--
+													</td>
+													<td style="text-align: right;">
+														3,999.00
+													</td>
+													<td style="text-align: right;">
+														0.00
+													</td>
+													<td style="text-align: right;">
+														3,999.00
+													</td>
+													<td>
+														1
+													</td>
+													<td id="iscleared_td_2260408">
+														未结算
+													</td>
+													
+													<td>
+														是
+													</td>
+													
+														<td>
+															
+															
+																银联渠道
+															
+														</td>
+													
+
+													<td id="errorRecover-2260408">
+														正确
+														
+													</td>
+													<td>0</td>
+													<td>
+														
+														<input type="button" class="button" value="结算" id="clearTradeManual_botton_2260408" onclick="clearTradeManual(&#39;2260408&#39;)">
+														
+														
+														<input type="button" class="button" value="其他方式结算" id="updateClearrecordState_botton_2260408" onclick="updateClearrecordState(&#39;2260408&#39;,&#39;10&#39;,&#39;01&#39;)">
+														
+														
+														
+													</td>
+												</tr>
+											
+												
+												
+												
+												
+												<tr>
+													
+													<td>
+														
+													</td>
+													
+													<td>
+														2260405
+													</td>
+													<td>
+														2821814
+													</td>
+													<td>
+														200000000007863
+													</td>
+													<td>
+														MS27T0结算手续费
+													</td>
+													<td>
+														<span id="acctnumber_2260405">622484848393030244</span>
+														
+													</td>
+													<td style="display: none;">
+														体育西
+													</td>
+													<td style="display: none;">
+														中国建设银行广州萝岗支行
+													</td>
+													<td>
+														代收划款
+													</td>
+													<td>
+														2026-09-27 15:22:11
+													</td>
+													<td style="display: none;">
+														20260926152000-20260927152000
+													</td>
+													<td style="display: none;">
+														
+														
+															
+															
+														
+														<span style="cursor: pointer;" title=" 招商银行">查看</span>
+													</td>
+													<td>
+														2026-09-27
+													</td>
+													<td>
+														
+														
+														<a href="javascript:tabNav.creatPage(&#39;/sftweb/tranxfile/searchNew.dsr?init=true&amp;idFilter=8010536948859182&#39;, &#39;交易查询&#39;)">8010536948859182</a>
+														
+
+													</td>
+													<td style="display: none;">
+														--
+													</td>
+													<td style="text-align: right;">
+														1,000.00
+													</td>
+													<td style="text-align: right;">
+														0.00
+													</td>
+													<td style="text-align: right;">
+														1,000.00
+													</td>
+													<td>
+														1
+													</td>
+													<td id="iscleared_td_2260405">
+														已结算
+													</td>
+													
+													<td>
+														是
+													</td>
+													
+														<td>
+															
+															
+																银联渠道
+															
+														</td>
+													
+
+													<td id="errorRecover-2260405">
+														正确
+														
+													</td>
+													<td>0</td>
+													<td>
+														
+														
+														
+														
+													</td>
+												</tr>
+											
+												
+												
+												
+												
+												<tr>
+													
+													<td>
+														
+															<input type="checkbox" class="row_selector" id="row_selector_input_2260409" value="2260409">
+														
+													</td>
+													
+													<td>
+														2260409
+													</td>
+													<td>
+														2821848
+													</td>
+													<td>
+														200000000008643
+													</td>
+													<td>
+														浙商测试1
+													</td>
+													<td>
+														<span id="acctnumber_2260409">1400100029</span>
+														
+															<input type="button" class="button" value="修改" onclick="updateAcctnumber(&#39;2260409&#39;,&#39;200000000008643&#39;)">
+														
+													</td>
+													<td style="display: none;">
+														测试账户
+													</td>
+													<td style="display: none;">
+														中国邮政储蓄银行有限责任公司甘肃省嘉峪关市新华南路支行
+													</td>
+													<td>
+														代收划款
+													</td>
+													<td>
+														2026-09-28 02:05:41
+													</td>
+													<td style="display: none;">
+														20260927000000-20260928000000
+													</td>
+													<td style="display: none;">
+														
+														
+															
+															
+														
+															
+															
+														
+														<span style="cursor: pointer;" title=" 中国建设银行,浙商银行">查看</span>
+													</td>
+													<td>
+														2026-09-27
+													</td>
+													<td>
+														
+														
+														
+														--
+														
+														
+														
+
+													</td>
+													<td style="display: none;">
+														--
+													</td>
+													<td style="text-align: right;">
+														138,901.14
+													</td>
+													<td style="text-align: right;">
+														0.00
+													</td>
+													<td style="text-align: right;">
+														138,901.14
+													</td>
+													<td>
+														1
+													</td>
+													<td id="iscleared_td_2260409">
+														未结算
+													</td>
+													
+													<td>
+														是
+													</td>
+													
+														<td>
+															
+															
+																银联渠道
+															
+														</td>
+													
+
+													<td id="errorRecover-2260409">
+														正确
+														
+													</td>
+													<td>0</td>
+													<td>
+														
+														<input type="button" class="button" value="结算" id="clearTradeManual_botton_2260409" onclick="clearTradeManual(&#39;2260409&#39;)">
+														
+														
+														<input type="button" class="button" value="其他方式结算" id="updateClearrecordState_botton_2260409" onclick="updateClearrecordState(&#39;2260409&#39;,&#39;10&#39;,&#39;01&#39;)">
+														
+														
+														
+													</td>
+												</tr>
+											
+												
+												
+												
+												
+												<tr>
+													
+													<td>
+														
+															<input type="checkbox" class="row_selector" id="row_selector_input_2260406" value="2260406">
+														
+													</td>
+													
+													<td>
+														2260406
+													</td>
+													<td>
+														2821836
+													</td>
+													<td>
+														200604000002340
+													</td>
+													<td>
+														贵州分公司测试商户号
+													</td>
+													<td>
+														<span id="acctnumber_2260406">1400100029</span>
+														
+															<input type="button" class="button" value="修改" onclick="updateAcctnumber(&#39;2260406&#39;,&#39;200604000002340&#39;)">
+														
+													</td>
+													<td style="display: none;">
+														测试账户
+													</td>
+													<td style="display: none;">
+														中国邮政储蓄银行有限责任公司甘肃省嘉峪关市新华南路支行
+													</td>
+													<td>
+														代收划款
+													</td>
+													<td>
+														2026-09-27 18:22:16
+													</td>
+													<td style="display: none;">
+														20260926201000-20260927182000
+													</td>
+													<td style="display: none;">
+														
+														
+															
+															
+														
+														<span style="cursor: pointer;" title=" 通联支付（全部银行）">查看</span>
+													</td>
+													<td>
+														2026-09-27
+													</td>
+													<td>
+														
+														
+														
+														--
+														
+														
+														
+
+													</td>
+													<td style="display: none;">
+														--
+													</td>
+													<td style="text-align: right;">
+														19,085.00
+													</td>
+													<td style="text-align: right;">
+														0.00
+													</td>
+													<td style="text-align: right;">
+														19,085.00
+													</td>
+													<td>
+														1
+													</td>
+													<td id="iscleared_td_2260406">
+														未结算
+													</td>
+													
+													<td>
+														是
+													</td>
+													
+														<td>
+															
+															
+																银联渠道
+															
+														</td>
+													
+
+													<td id="errorRecover-2260406">
+														正确
+														
+													</td>
+													<td>0</td>
+													<td>
+														
+														<input type="button" class="button" value="结算" id="clearTradeManual_botton_2260406" onclick="clearTradeManual(&#39;2260406&#39;)">
+														
+														
+														<input type="button" class="button" value="其他方式结算" id="updateClearrecordState_botton_2260406" onclick="updateClearrecordState(&#39;2260406&#39;,&#39;10&#39;,&#39;01&#39;)">
+														
+														
+														
+													</td>
+												</tr>
+											
+										</tbody></table>
+									</div>
+									
+									<div class="divtable2btn">
+										<input type="button" value="批量结算" class="button" onclick="clearTradeManualBatch();">
+									</div>
+									
+									<div class="divtable2btn">
+									<table class="form2" id="form2">
+											<tbody><tr style="border-bottom: 1px #7777aa dotted; font-weight: bold;">
+												<td class="info-th" colspan="8">页内交易结果汇总</td>
+											</tr>
+											<tr>
+												<td class="info-th2">笔数合计:</td>
+												<td class="info-td">5</td>
+												<td class="info-th2">金额合计:</td>
+												<td class="info-td">165,485.64</td>
+												<td class="info-th2">手续费合计:</td>
+												<td class="info-td">1.00</td>
+												<td class="info-th2">结算金额合计:</td>
+												<td class="info-td">165,484.64</td>
+											</tr>
+										</tbody></table>
+									</div>
+									<div class="pagebar">
+    
+        <script type="text/javascript">
+            PageCtrl(1, 10, 1, 5, null);
+        </script><input type="hidden" name="pageCount" id="pageparam_pageCount" value="1">共<span id="pageparam_itemCount_span"> 5</span> &nbsp;条记录，共&nbsp;<span id="pageparam_pageCount_span">1</span>&nbsp;页&nbsp; <input type="text" name="pageSize" id="pageparam_pageSize" value="10" style="text-align: center; width:40px;height:19px;background:#fff;border:1px solid;" maxlength="4" onchange="submitSearch(this);" onkeypress="onKeyPress(this);" title="输入条数并按回车即可改变每页显示条数"> 条记录 <font style="font-weight: bolder;">/</font> 页&nbsp;&nbsp;当前第 <input type="text" name="pageIndex" id="pageparam_pageIndex" value="1" style="text-align: center; width: 40px;height:19px;background:#fff;border:1px solid;" maxlength="7" onchange="submitSearch(this);" onkeypress="onKeyPress(this);" title="输入页数并按回车即可跳转至指定页"> 页  <input type="button" class="button" value="第一页" onclick="firstPage(this);"> <input type="button" class="button" value="上一页" onclick="prevPage(this);"> <input type="button" class="button" value="下一页" onclick="nextPage(this);"> <input type="button" class="button" value="最后页" onclick="lastPage(this);"> 
+    
+</div>
+								
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+<div style="display: none; position: fixed; left: 0px; top: 0px; width: 100%; height: 100%; cursor: move; opacity: 0; background: rgb(255, 255, 255);"></div><div class="colselectorbody" style="width: 150px; position: absolute; display: none; z-index: 3000; background-color: rgb(255, 255, 255);"><div class="colselectortitle" style="width: 144px; padding: 3px; text-align: center; font-weight: bold; color: rgb(255, 255, 255);">请选择需要显示的列</div><input id="colSelector_check_0" type="checkbox" name="colSelector_check" style="margin-left: 5px;"><label for="colSelector_check_0">
+													结算
+												</label><br><input id="colSelector_check_1" type="checkbox" name="colSelector_check" style="margin-left: 5px;"><label for="colSelector_check_1">
+													编号
+												</label><br><input id="colSelector_check_2" type="checkbox" name="colSelector_check" style="margin-left: 5px;"><label for="colSelector_check_2">
+													结算批次号
+												</label><br><input id="colSelector_check_3" type="checkbox" name="colSelector_check" style="margin-left: 5px;"><label for="colSelector_check_3">
+													客户号
+												</label><br><input id="colSelector_check_4" type="checkbox" name="colSelector_check" style="margin-left: 5px;"><label for="colSelector_check_4">
+													客户名称
+												</label><br><input id="colSelector_check_5" type="checkbox" name="colSelector_check" style="margin-left: 5px;"><label for="colSelector_check_5">
+													客户目标账户
+												</label><br><input id="colSelector_check_6" type="checkbox" name="colSelector_check" style="margin-left: 5px;"><label for="colSelector_check_6">
+													账户名称
+												</label><br><input id="colSelector_check_7" type="checkbox" name="colSelector_check" style="margin-left: 5px;"><label for="colSelector_check_7">
+													开户行
+												</label><br><input id="colSelector_check_8" type="checkbox" name="colSelector_check" style="margin-left: 5px;"><label for="colSelector_check_8">
+													结算类型
+												</label><br><input id="colSelector_check_9" type="checkbox" name="colSelector_check" style="margin-left: 5px;"><label for="colSelector_check_9">
+													结算单生成时间
+												</label><br><input id="colSelector_check_10" type="checkbox" name="colSelector_check" style="margin-left: 5px;"><label for="colSelector_check_10">
+													统计时间
+												</label><br><input id="colSelector_check_11" type="checkbox" name="colSelector_check" style="margin-left: 5px;"><label for="colSelector_check_11">
+													交易所属银行
+												</label><br><input id="colSelector_check_12" type="checkbox" name="colSelector_check" style="margin-left: 5px;"><label for="colSelector_check_12">
+													交易日期
+												</label><br><input id="colSelector_check_13" type="checkbox" name="colSelector_check" style="margin-left: 5px;"><label for="colSelector_check_13">
+													结算交易
+												</label><br><input id="colSelector_check_14" type="checkbox" name="colSelector_check" style="margin-left: 5px;"><label for="colSelector_check_14">
+													被统计交易批次
+												</label><br><input id="colSelector_check_15" type="checkbox" name="colSelector_check" style="margin-left: 5px;"><label for="colSelector_check_15">
+													金额
+												</label><br><input id="colSelector_check_16" type="checkbox" name="colSelector_check" style="margin-left: 5px;"><label for="colSelector_check_16">
+													手续费
+												</label><br><input id="colSelector_check_17" type="checkbox" name="colSelector_check" style="margin-left: 5px;"><label for="colSelector_check_17">
+													结算金额
+												</label><br><input id="colSelector_check_18" type="checkbox" name="colSelector_check" style="margin-left: 5px;"><label for="colSelector_check_18">
+													笔数
+												</label><br><input id="colSelector_check_19" type="checkbox" name="colSelector_check" style="margin-left: 5px;"><label for="colSelector_check_19">
+													结算单状态
+												</label><br><input id="colSelector_check_20" type="checkbox" name="colSelector_check" style="margin-left: 5px;"><label for="colSelector_check_20">
+													是否需要结算
+												</label><br><input id="colSelector_check_21" type="checkbox" name="colSelector_check" style="margin-left: 5px;"><label for="colSelector_check_21">
+														结算渠道
+													</label><br><input id="colSelector_check_22" type="checkbox" name="colSelector_check" style="margin-left: 5px;"><label for="colSelector_check_22">
+													错误信息
+												</label><br><input id="colSelector_check_23" type="checkbox" name="colSelector_check" style="margin-left: 5px;"><label for="colSelector_check_23">
+													合并至结算单号
+												</label><br><input id="colSelector_check_24" type="checkbox" name="colSelector_check" style="margin-left: 5px;"><label for="colSelector_check_24">
+													操作
+												</label><br></div><div id="leftdivID" style="position: fixed; width: 18px; height: 46px; line-height: 46px; top: 361.927px; left: 20px; background-color: rgb(248, 248, 248); border: 1px solid rgb(216, 216, 216); opacity: 0.5; cursor: pointer;"><img src="./btnleft.png" style="float: left; height: 45px; margin-left: 3px;"></div><div id="rightdivID" style="position: fixed; width: 18px; height: 46px; line-height: 46px; top: 361.927px; left: 1934.44px; background-color: rgb(248, 248, 248); border: 1px solid rgb(216, 216, 216); opacity: 0.5; cursor: pointer;"><img src="./btnright.png" style="float: right; height: 45px; margin-right: 3px;"></div></body></html>

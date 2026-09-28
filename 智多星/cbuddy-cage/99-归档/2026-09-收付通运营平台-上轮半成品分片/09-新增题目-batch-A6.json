@@ -1,0 +1,129 @@
+{
+  "shard": "09-新增题目-batch-A6",
+  "batch": "A",
+  "module_scope": "交易管理",
+  "case_lib_version": "2.1.0",
+  "question_id_range": "Q-059 ~ Q-062",
+  "knowledge_covered": ["K-009"],
+  "questions": [
+    {
+      "question_id": "Q-059",
+      "knowledge_id": "K-009",
+      "knowledge_ids": ["K-009"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "short_answer",
+      "difficulty": "basic",
+      "question": "在收付通运营端管理平台的交易管理模块内部，一笔交易从提交到结果返回要依次经过哪些数据流程节点？每个节点大致承担什么动作？",
+      "standard_answer": "六个节点依次为：商户/运营提交交易 → 受理（校验参数与签名）→ 风控校验（规则与黑名单）→ 渠道路由（选择渠道）→ 渠道处理（对接银行/银联）→ 结果回调（入账与清算）。",
+      "rubric": [
+        {"point_id": "P1", "point": "答出提交交易与受理（校验参数/签名）两个起始节点", "points": 30, "must_have": true},
+        {"point_id": "P2", "point": "答出风控校验（规则/黑名单）与渠道路由（选择渠道）", "points": 30, "must_have": true},
+        {"point_id": "P3", "point": "答出渠道处理（银行/银联）与结果回调（入账/清算）", "points": 30, "must_have": true},
+        {"point_id": "P4", "point": "整体顺序正确，未颠倒环节", "points": 10, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "一、交易管理 › 模块概述",
+        "block_id": "BLK-SFT-008",
+        "snippet": "模块数据流程节点为：商户/运营提交交易 → 受理（校验参数/签名）→ 风控校验（规则/黑名单）→ 渠道路由（选择渠道）→ 渠道处理（银行/银联）→ 结果回调（入账/清算）。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-process 基础题，考模块内部数据流程节点；与主流程题区分（本模块内部节点更细）。"
+    },
+    {
+      "question_id": "Q-060",
+      "knowledge_id": "K-009",
+      "knowledge_ids": ["K-009"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "decision",
+      "difficulty": "basic",
+      "question": "在交易管理模块的数据流程中，「受理」与「风控校验」是两个相邻但职责不同的节点：前者校验参数与签名，后者依据规则与黑名单做判定。请判断该说法是否符合资料口径。",
+      "standard_answer": "符合。受理节点负责校验参数与签名，风控校验节点依据风控规则与黑名单进行判定，两者在流程中前后相邻但校验对象不同。",
+      "rubric": [
+        {"point_id": "P1", "point": "判断为符合资料口径", "points": 40, "must_have": true},
+        {"point_id": "P2", "point": "说明受理节点校验参数与签名", "points": 30, "must_have": true},
+        {"point_id": "P3", "point": "说明风控校验节点依据规则与黑名单判定", "points": 30, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "一、交易管理 › 模块概述",
+        "block_id": "BLK-SFT-008",
+        "snippet": "受理（校验参数/签名）→ 风控校验（规则/黑名单）"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-rule 基础判断题，考两个相邻节点的校验对象差异。"
+    },
+    {
+      "question_id": "Q-061",
+      "knowledge_id": "K-009",
+      "knowledge_ids": ["K-009"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "short_answer",
+      "difficulty": "intermediate",
+      "question": "在交易管理模块的处理流程中，「渠道处理」之后会进入「结果回调」。请说明渠道处理对接的对象是什么，结果回落在哪些后续动作上，以及该模块与清算、账户账务等模块在此处如何衔接。",
+      "standard_answer": "渠道处理对接的对象是银行/银联等外部渠道；渠道处理完成后进入结果回调节点，回调结果落到入账与清算两个后续动作上。交易管理模块的关联模块为客户管理、清算管理、风控管理、账户账务，因此结果回调后交易结果分别进入清算管理与账户账务，形成资金动作。",
+      "rubric": [
+        {"point_id": "P1", "point": "指出渠道处理对接银行/银联等外部渠道", "points": 30, "must_have": true},
+        {"point_id": "P2", "point": "指出结果回调落到入账与清算两个动作上", "points": 35, "must_have": true},
+        {"point_id": "P3", "point": "指出交易管理的关联模块为客户管理、清算管理、风控管理、账户账务，回调后衔接清算与账务", "points": 35, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "一、交易管理 › 模块概述",
+        "block_id": "BLK-SFT-008",
+        "snippet": "关联模块为客户管理、清算管理、风控管理、账户账务。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-process 中阶题，考流程末端与相邻模块的衔接关系。"
+    },
+    {
+      "question_id": "Q-062",
+      "knowledge_id": "K-009",
+      "knowledge_ids": ["K-009", "K-012", "K-043"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "scenario",
+      "difficulty": "advanced",
+      "context": "运营人员发现一笔代付交易在系统中长时间停留在「处理中」状态，商户来电催问。该笔交易既没有失败返回，也没有成功入账。",
+      "question": "请说明该笔交易可能停留在交易管理数据流程的哪些节点，并给出排查与处置思路。",
+      "standard_answer": "可能停留的节点：一是渠道路由之后、渠道处理尚未返回结果的阶段，属渠道侧无应答或超时；二是渠道已处理但结果回调未成功落地，导致平台侧状态未更新。排查与处置思路：先通过交易明细查询查看交易详情与协议状态，确认当前状态与失败原因；对因网络超时或渠道异常需重发的交易，在待重发交易中批量手动重发；对处理状态不明或处理超时的，进入异常交易并结合交易诊断功能综合分析原因后人工干预；为便于跟踪，可将该笔交易加入关注交易标记，处理结果需持续跟踪；同时提示商户结果以清算结算与对账确认后的状态为准。",
+      "rubric": [
+        {"point_id": "P1", "point": "指出可能卡在渠道处理未返回或结果回调未落地两类节点", "points": 30, "must_have": true},
+        {"point_id": "P2", "point": "提出用交易明细查询确认状态与原因，对需重发交易使用待重发交易功能重发", "points": 30, "must_have": true},
+        {"point_id": "P3", "point": "提出处理状态不明/超时进入异常交易并借助交易诊断分析后人工干预", "points": 25, "must_have": false},
+        {"point_id": "P4", "point": "提出用关注交易标记跟踪处理结果，并向商户说明以清算对账后的状态为准", "points": 15, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1.5,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "一、交易管理 › 模块概述 / 1.3 交易处理",
+        "block_id": "BLK-SFT-008",
+        "snippet": "结果回调（入账/清算）"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-scenario 高阶题，跨 K-009/K-012/K-043；重点考「定位到节点 + 匹配处置动作」的排障思路。"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "shard": "09-新增题目-batch-A2",
+  "batch": "A",
+  "module_scope": "概览",
+  "case_lib_version": "2.1.0",
+  "question_id_range": "Q-042 ~ Q-045",
+  "knowledge_covered": ["K-002"],
+  "questions": [
+    {
+      "question_id": "Q-042",
+      "knowledge_id": "K-002",
+      "knowledge_ids": ["K-002"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "short_answer",
+      "difficulty": "basic",
+      "question": "收付通运营端管理平台的分层架构中，支撑层为其他层提供公共能力。请列出支撑层包含的能力项。",
+      "standard_answer": "支撑层包含六项公共能力：用户权限、报表统计、消息通知、操作日志、字典配置、定时任务。",
+      "rubric": [
+        {"point_id": "P1", "point": "答出用户权限与操作日志两项", "points": 40, "must_have": true},
+        {"point_id": "P2", "point": "答出报表统计与消息通知两项", "points": 30, "must_have": false},
+        {"point_id": "P3", "point": "答出字典配置与定时任务两项", "points": 30, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "概览 › 系统架构 › 平台分层架构",
+        "block_id": "BLK-SFT-004",
+        "snippet": "支撑层提供公共能力，含六项：用户权限、报表统计、消息通知、操作日志、字典配置、定时任务。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-concept 基础题，考支撑层构成，与其他层内容分离。"
+    },
+    {
+      "question_id": "Q-043",
+      "knowledge_id": "K-002",
+      "knowledge_ids": ["K-002"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "decision",
+      "difficulty": "basic",
+      "question": "在收付通运营端管理平台的分层架构中，银行渠道、支付渠道、银联/网联与核心系统属于基础层。请判断该说法是否符合资料口径，并说明基础层的定位。",
+      "standard_answer": "符合。基础层是外部对接与运行底座，包含银行渠道、支付渠道、银联/网联与核心系统；上层业务能力通过支撑层与基础层衔接。",
+      "rubric": [
+        {"point_id": "P1", "point": "判断为符合资料口径", "points": 40, "must_have": true},
+        {"point_id": "P2", "point": "说明基础层是外部对接与运行底座，含银行渠道、支付渠道、银联/网联、核心系统", "points": 40, "must_have": true},
+        {"point_id": "P3", "point": "补充业务层不直接依赖基础层细节、经由支撑层衔接", "points": 20, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "概览 › 系统架构 › 平台分层架构",
+        "block_id": "BLK-SFT-004",
+        "snippet": "基础层为外部对接与运行底座，含银行渠道、支付渠道、银联/网联、核心系统。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-rule 基础题，考基础层构成与分层依赖关系。"
+    },
+    {
+      "question_id": "Q-044",
+      "knowledge_id": "K-002",
+      "knowledge_ids": ["K-002"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "short_answer",
+      "difficulty": "intermediate",
+      "question": "请列出收付通运营端管理平台业务层包含的功能模块。此外，从能力属性看，业务层中的系统管理与报表管理应如何理解？",
+      "standard_answer": "业务层包含十个功能模块：交易管理、客户管理、清算管理、账户账务、签约管理、渠道管理、行号管理、风控管理、系统管理、报表管理。从能力属性看，系统管理与报表管理虽然在功能目录中归属业务层，但其能力属性属于支撑层。",
+      "rubric": [
+        {"point_id": "P1", "point": "列出十个业务层模块：交易管理、客户管理、清算管理、账户账务、签约管理、渠道管理、行号管理、风控管理、系统管理、报表管理", "points": 60, "must_have": true, "acceptable_variants": ["答出至少八个模块名称并说明总数为十"]},
+        {"point_id": "P2", "point": "指出系统管理与报表管理在功能目录中归属业务层，但能力属性属支撑层", "points": 40, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "概览 › 系统架构 › 平台分层架构",
+        "block_id": "BLK-SFT-004",
+        "snippet": "业务层为十个功能模块：交易管理、客户管理、清算管理、账户账务、签约管理、渠道管理、行号管理、风控管理、系统管理、报表管理。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-compare 中阶题，考模块清单与「归属业务层 / 属性属支撑层」的辨析。"
+    },
+    {
+      "question_id": "Q-045",
+      "knowledge_id": "K-002",
+      "knowledge_ids": ["K-002"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "scenario",
+      "difficulty": "advanced",
+      "context": "某支付机构的运维团队在梳理收付通运营端管理平台的技术架构，需要向架构评审会说明平台四层各自的职责，以及业务层与基础层之间为什么不直接耦合。",
+      "question": "请说明该平台四层架构各自的组成与职责，并解释业务层与基础层之间的衔接方式及其含义。",
+      "standard_answer": "四层架构及职责：用户层承载五类使用者——运营人员、客服人员、风控人员、财务人员、系统管理员；业务层为十个功能模块，承载具体业务能力；支撑层提供六项公共能力——用户权限、报表统计、消息通知、操作日志、字典配置、定时任务；基础层为外部对接与运行底座，含银行渠道、支付渠道、银联/网联、核心系统。衔接方式：业务层模块不直接依赖基础层细节，经由支撑层与基础层衔接；用户层角色决定了后续各模块的权限边界。",
+      "rubric": [
+        {"point_id": "P1", "point": "说明用户层五类使用者与业务层十个模块的组成", "points": 30, "must_have": true},
+        {"point_id": "P2", "point": "说明支撑层六项公共能力与基础层的外部对接构成", "points": 30, "must_have": true},
+        {"point_id": "P3", "point": "指出业务层不直接依赖基础层细节，经由支撑层衔接", "points": 25, "must_have": false},
+        {"point_id": "P4", "point": "指出用户层角色决定各模块的权限边界", "points": 15, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1.5,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "概览 › 系统架构 › 平台分层架构",
+        "block_id": "BLK-SFT-004",
+        "snippet": "由该分层可得三条规则：业务层模块不直接依赖基础层细节，经由支撑层与基础层衔接；系统管理与报表管理在功能目录中归属业务层，但其能力属性属支撑层；用户层角色决定了后续各模块的权限边界。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-process 高阶场景题，考四层职责与分层依赖规则的综合表述。"
+    }
+  ]
+}

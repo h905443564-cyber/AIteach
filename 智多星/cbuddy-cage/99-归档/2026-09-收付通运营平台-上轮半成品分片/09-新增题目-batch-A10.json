@@ -1,0 +1,130 @@
+{
+  "shard": "09-新增题目-batch-A10",
+  "batch": "A",
+  "module_scope": "客户管理",
+  "case_lib_version": "2.1.0",
+  "question_id_range": "Q-074 ~ Q-077",
+  "knowledge_covered": ["K-015"],
+  "questions": [
+    {
+      "question_id": "Q-074",
+      "knowledge_id": "K-015",
+      "knowledge_ids": ["K-015"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "short_answer",
+      "difficulty": "basic",
+      "question": "收付通运营端管理平台的客户管理模块覆盖商户全生命周期的哪些业务环节？",
+      "standard_answer": "覆盖商户入网、信息配置、服务审批、终端管理等全流程环节。",
+      "rubric": [
+        {"point_id": "P1", "point": "答出商户入网", "points": 25, "must_have": true},
+        {"point_id": "P2", "point": "答出信息配置", "points": 25, "must_have": true},
+        {"point_id": "P3", "point": "答出服务审批", "points": 25, "must_have": false},
+        {"point_id": "P4", "point": "答出终端管理", "points": 25, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "二、客户管理 › 模块概述",
+        "block_id": "BLK-SFT-015",
+        "snippet": "客户管理是商户全生命周期管理的核心模块，覆盖商户入网、信息配置、服务审批、终端管理等全流程。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-concept 基础题，考客户管理覆盖的业务环节；避开既有题已考的模块定位与角色。"
+    },
+    {
+      "question_id": "Q-075",
+      "knowledge_id": "K-015",
+      "knowledge_ids": ["K-015"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "decision",
+      "difficulty": "basic",
+      "question": "客户管理模块的 ABC 专属模式，其作用是满足特定银行渠道的独立管理需求。请判断该说法是否符合资料口径，并说明该模式在客户管理中的使用范围。",
+      "standard_answer": "符合。客户管理模块支持 ABC 专属模式，用于满足特定银行渠道的独立管理需求；该模式在客户信息管理的业务控制参数中支持 ABC 模式专属配置。",
+      "rubric": [
+        {"point_id": "P1", "point": "判断为符合资料口径", "points": 40, "must_have": true},
+        {"point_id": "P2", "point": "说明 ABC 专属模式用于满足特定银行渠道的独立管理需求", "points": 40, "must_have": true},
+        {"point_id": "P3", "point": "补充该模式在业务控制参数中支持专属配置", "points": 20, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "二、客户管理 › 模块概述",
+        "block_id": "BLK-SFT-015",
+        "snippet": "模块支持 ABC 专属模式，满足特定银行渠道的独立管理需求。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-rule 基础判断题，考 ABC 专属模式在客户管理中的作用与落点。"
+    },
+    {
+      "question_id": "Q-076",
+      "knowledge_id": "K-015",
+      "knowledge_ids": ["K-015", "K-009"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "short_answer",
+      "difficulty": "intermediate",
+      "question": "客户管理与交易管理都是收付通运营端管理平台的核心模块。请说明两者在职责上的分工，并指出它们之间的关联关系。",
+      "standard_answer": "职责分工：客户管理负责商户全生命周期管理，覆盖商户入网、信息配置、服务审批、终端管理等环节，管的对象是商户及其配置；交易管理负责交易的全生命周期管理，覆盖交易提交、风控校验、路由选择、渠道处理到结果返回的完整过程，管的对象是交易本身。关联关系：交易管理模块的关联模块包括客户管理、清算管理、风控管理、账户账务；客户管理模块的关联模块为交易管理、签约管理、风控管理、渠道管理，两者互为关联模块，商户侧的前置配置决定交易能否发生。",
+      "rubric": [
+        {"point_id": "P1", "point": "说明客户管理负责商户全生命周期管理（入网、信息配置、服务审批、终端管理）", "points": 30, "must_have": true},
+        {"point_id": "P2", "point": "说明交易管理负责交易全生命周期管理（提交、风控校验、路由选择、渠道处理、结果返回）", "points": 30, "must_have": true},
+        {"point_id": "P3", "point": "指出两者互为关联模块", "points": 20, "must_have": false},
+        {"point_id": "P4", "point": "指出商户侧配置决定交易能否发生，属交易的前置条件", "points": 20, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "二、客户管理 › 模块概述",
+        "block_id": "BLK-SFT-015",
+        "snippet": "关联模块为交易管理、签约管理、风控管理、渠道管理。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-compare 中阶题，考两核心模块的职责边界与互相关联，属跨模块辨析。"
+    },
+    {
+      "question_id": "Q-077",
+      "knowledge_id": "K-015",
+      "knowledge_ids": ["K-015", "K-019"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "scenario",
+      "difficulty": "advanced",
+      "context": "某支付机构新增一家合作银行渠道，该银行要求其名下商户走独立的配置与管理安排，并且要求商户在入网时补充结算银行账户、业务类型与 MCC 行业信息。运营负责人需要把这项要求落到平台的操作路径上。",
+      "question": "请说明该要求应由哪个模块承接、需要完成哪些环节，并指出哪些内容资料未作规定因而不能承诺。",
+      "standard_answer": "承接模块：客户管理模块，它覆盖商户入网、信息配置、服务审批、终端管理等全流程，并支持满足特定银行渠道独立管理需求的 ABC 专属模式。需要完成的环节：商户入网走「资料录入 → 分公司审核 → 行业审核 → 风控审核 → 运营开通」；入网资料中包含资质材料、结算银行账户信息、业务类型与产品合同及 MCC 行业信息、结算规则与费率风控参数；开通后可继续完成信息配置与服务审批；ABC 专属模式用于满足该银行的独立管理需求，相关审批可走独立流程。资料未规定的内容：各级审核的具体判断标准与材料清单的细粒度要求；ABC 模式的开启条件与适用范围边界；相关时效承诺。",
+      "rubric": [
+        {"point_id": "P1", "point": "指出由客户管理模块承接，并说明其覆盖入网、信息配置、服务审批、终端管理", "points": 25, "must_have": true},
+        {"point_id": "P2", "point": "给出入网环节：资料录入 → 分公司审核 → 行业审核 → 风控审核 → 运营开通", "points": 25, "must_have": true},
+        {"point_id": "P3", "point": "指出 ABC 专属模式可用于满足特定银行渠道的独立管理需求", "points": 25, "must_have": false},
+        {"point_id": "P4", "point": "指出各级审核判断标准、ABC 模式适用范围与时效等资料未规定，不得承诺", "points": 25, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1.5,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "二、客户管理 › 模块概述",
+        "block_id": "BLK-SFT-015",
+        "snippet": "主要输入含商户资质材料（营业执照、法人证件）、结算银行账户信息、业务类型与产品合同与 MCC 行业信息、结算规则与费率及风控参数。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-scenario 高阶题，跨 K-015/K-019；考落地路径规划与边界说明。"
+    }
+  ]
+}

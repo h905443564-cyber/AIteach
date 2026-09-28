@@ -1,0 +1,106 @@
+.smartmenu {
+    background:url(../images/bg.jpg);
+	height:41px;
+	line-height:30px;
+    margin: 0px;
+    padding: 0px;
+    overflow: hidden;
+}
+
+.smartmenufloaty {
+    background:url(../images/bg.jpg);
+	height:20px;
+	line-height:20px;
+    margin: 0px;
+    padding: 0px;
+    overflow: hidden;
+}
+
+.smartmenuie6 {
+    height: 41px;
+}
+
+.smartmenu a, 
+.smartmenufloaty a {
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    color: #FFF;
+    border-right: 1px dotted #FFF;
+    padding: 0px 10px;
+}
+.smartmenu a{padding:0px 5px;}
+
+.smartmenu a:hover {
+    color: #11426F;
+}
+
+.smartmenu ul, .smartmenufloaty ul {
+    margin: 0px;
+    padding: 0px;
+    list-style: none;
+}
+
+.smartmenu ul li, .smartmenufloaty li {
+    padding: 5px 10px 5px 10px;
+    float: left;
+}
+
+.smartmenu li ul {
+    display: none;
+}
+
+.smartmenufloaty {
+    background: transparent;
+    position: absolute;
+    border: none;
+    width: auto;
+    height: auto;
+    left: 0px;
+    top: 0px;
+
+}
+
+.smartmenufloaty .tip {
+    background: url(../images/floatytip.png) no-repeat;
+    font-size: 0px; 
+	width:14px;
+	height:0px;
+    margin: 0px;
+    overflow: hidden;
+    display: block;
+}
+
+.smartmenufloaty .tipIE6 { 
+    background: url(../images/floatytip.gif);
+}
+
+.smartmenufloaty .padder {
+    background: url(../images/floatybg.png);
+    padding: 0px 8px; 
+}
+
+.smartmenufloaty .padderIE6 {
+    background: url(../images/floatybg.gif);
+}
+
+.smartmenufloaty li {
+    float: none ;
+    border-bottom: 1px dotted #FFF;
+    padding: 5px 8px; 
+}
+ 
+.smartmenufloaty li.last {
+    border: none;
+}
+
+.smartmenufloaty a {
+    border: none;
+    padding: 0px;
+	font-size:12px;
+	color:#FFF;
+}
+
+.smartmenufloaty a:hover {
+    color: #CCC;
+}

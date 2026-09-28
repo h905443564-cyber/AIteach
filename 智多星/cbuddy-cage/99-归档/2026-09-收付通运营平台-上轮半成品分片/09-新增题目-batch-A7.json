@@ -1,0 +1,157 @@
+{
+  "shard": "09-新增题目-batch-A7",
+  "batch": "A",
+  "module_scope": "交易管理",
+  "case_lib_version": "2.1.0",
+  "question_id_range": "Q-063 ~ Q-067",
+  "knowledge_covered": ["K-010", "K-011"],
+  "questions": [
+    {
+      "question_id": "Q-063",
+      "knowledge_id": "K-010",
+      "knowledge_ids": ["K-010"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "scenario",
+      "difficulty": "intermediate",
+      "context": "运营人员接到两件待办：一是某笔分账交易中有一个收款方反馈没有收到款；二是业务方准备开展跨境结算，需要确认平台侧能否维护多币种汇率数据。",
+      "question": "请分别说明这两件待办应使用交易查询中的哪个功能、该功能能看到什么、可执行什么动作。",
+      "standard_answer": "分账收款问题使用分账收款明细功能：用于查询分账交易中各收款方的收款明细，可查看失败记录并执行重发。跨境多币种问题使用汇率查询功能：用于管理汇率信息，支持添加、修改与审核，适用于跨境交易或多币种结算场景。",
+      "rubric": [
+        {"point_id": "P1", "point": "指出分账收款问题应使用分账收款明细功能，可查看各收款方明细与失败记录并重发", "points": 50, "must_have": true},
+        {"point_id": "P2", "point": "指出汇率问题应使用汇率查询功能，支持汇率信息的添加、修改与审核，适用于跨境或多币种结算", "points": 50, "must_have": true}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1.5,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "一、交易管理 › 1.1 交易查询",
+        "block_id": "BLK-SFT-009",
+        "snippet": "分账收款明细用于查询分账交易中各收款方的收款明细，支持查看失败记录并重发。汇率查询用于管理汇率信息，支持添加、修改与审核，适用于跨境交易或多币种结算。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-scenario 中阶题，双向场景匹配功能，避开既有题目已覆盖的渠道流水与账单查询角度。"
+    },
+    {
+      "question_id": "Q-064",
+      "knowledge_id": "K-011",
+      "knowledge_ids": ["K-011"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "short_answer",
+      "difficulty": "basic",
+      "question": "收付通运营端管理平台的交易提交功能提供了几类交易发起方式？请列出这些方式的名称。",
+      "standard_answer": "共五类：单笔实时收付款、批量代收、批量代付、批量协议支付、批量分润付款。",
+      "rubric": [
+        {"point_id": "P1", "point": "答出单笔实时收付款", "points": 20, "must_have": true},
+        {"point_id": "P2", "point": "答出批量代收与批量代付", "points": 30, "must_have": true},
+        {"point_id": "P3", "point": "答出批量协议支付", "points": 25, "must_have": false},
+        {"point_id": "P4", "point": "答出批量分润付款", "points": 25, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "一、交易管理 › 1.2 交易提交",
+        "block_id": "BLK-SFT-010",
+        "snippet": "交易提交组提供五类交易发起方式。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-concept 基础题，考提交方式清单；与既有选择题型区分，不以场景切入。"
+    },
+    {
+      "question_id": "Q-065",
+      "knowledge_id": "K-011",
+      "knowledge_ids": ["K-011"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "short_answer",
+      "difficulty": "basic",
+      "question": "批量代收与批量代付在适用业务场景上有何不同？请分别举出资料列明的典型场景，并说明两者在提交校验与审核支持上的差异。",
+      "standard_answer": "批量代收适用于定期扣款、保险收费等场景，通过上传批量文件发起，支持文件格式校验与明细校验，提交后进入审核流程。批量代付适用于工资发放、佣金结算、保险理赔等场景，同样通过上传文件发起，支持批量审核与优先级调整。",
+      "rubric": [
+        {"point_id": "P1", "point": "答出批量代收适用定期扣款、保险收费等场景，支持文件格式校验与明细校验，提交后进入审核流程", "points": 50, "must_have": true},
+        {"point_id": "P2", "point": "答出批量代付适用工资发放、佣金结算、保险理赔等场景，支持批量审核与优先级调整", "points": 50, "must_have": true}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "一、交易管理 › 1.2 交易提交",
+        "block_id": "BLK-SFT-010",
+        "snippet": "批量代收通过上传批量文件发起，适用于定期扣款、保险收费等场景，支持文件格式校验与明细校验，提交后进入审核流程。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-compare 基础题，考两类批量方式的场景与校验差异。"
+    },
+    {
+      "question_id": "Q-066",
+      "knowledge_id": "K-011",
+      "knowledge_ids": ["K-011"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "decision",
+      "difficulty": "intermediate",
+      "question": "关于交易提交后的审核要求，有人提出两点看法：其一，单笔实时收付款因由运营人员手动录入要素后实时提交，无需经审核环节；其二，四种批量方式是否需要审核，取决于业务人员自行判断。请分别判断这两点是否符合资料口径。",
+      "standard_answer": "第一点符合：单笔实时收付款由运营人员手动录入付款方、收款方、金额、业务类型等要素后实时提交银行/渠道，适用于紧急或特殊交易，资料未设置审核环节。第二点不符合：资料明示除单笔实时交易外，其余四种批量方式均需经审核环节——批量代收提交后进入审核流程，批量代付支持批量审核，批量分润付款须经审核后方可执行。",
+      "rubric": [
+        {"point_id": "P1", "point": "判断第一点符合，并说明单笔实时收付款由运营人员手动录入要素后实时提交、用于紧急或特殊交易", "points": 35, "must_have": true},
+        {"point_id": "P2", "point": "判断第二点不符合，并说明除单笔实时交易外其余四种批量方式均需经审核环节", "points": 45, "must_have": true, "acceptable_variants": ["批量方式均需审核，不由业务人员自行判断"]},
+        {"point_id": "P3", "point": "举出至少两种批量方式的审核要求作为依据（如批量代收提交后进入审核流程、批量分润付款须审核后方可执行）", "points": 20, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "一、交易管理 › 1.2 交易提交",
+        "block_id": "BLK-SFT-010",
+        "snippet": "由此可得规则：除单笔实时交易外，其余四种批量方式均需经审核环节。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-rule 中阶双点判断题，考审核前置要求；第二点为易错口径，是本题区分点。"
+    },
+    {
+      "question_id": "Q-067",
+      "knowledge_id": "K-011",
+      "knowledge_ids": ["K-011", "K-012"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "scenario",
+      "difficulty": "advanced",
+      "context": "某支付机构需要在同一天完成三笔批量付款业务：给三千名员工发放工资、给两百个代理商支付分润、给一家合作方支付一笔金额较大的佣金。运营主管要求保证大额佣金优先处理，并要求所有付款在当日完成审核。",
+      "question": "请说明三类付款分别应选用哪种交易提交方式，并说明为实现「大额优先」和「当日审核完成」可以使用的功能能力。",
+      "standard_answer": "提交方式选择：员工工资发放与代理商分润均属批量代付的场景（工资发放、佣金结算），通过上传批量文件发起；如分润付款按分润规则发起，也可采用批量分润付款方式，但该方式须经审核后方可执行。大额佣金同样属批量代付场景。实现要求：批量代付支持优先级调整，可据此把大额佣金排在优先位置；批量代付支持批量审核，可一次完成当日多批文件的审核；批量代收等提交后进入审核流程的方式，审核通过后方可发送至银行处理。",
+      "rubric": [
+        {"point_id": "P1", "point": "指出工资发放与佣金结算属批量代付的适用场景，通过上传批量文件发起", "points": 30, "must_have": true},
+        {"point_id": "P2", "point": "指出按分润规则发起的付款可采用批量分润付款，须审核后方可执行", "points": 25, "must_have": true},
+        {"point_id": "P3", "point": "使用批量代付的优先级调整实现大额优先", "points": 25, "must_have": false},
+        {"point_id": "P4", "point": "使用批量审核能力完成当日多批文件的审核，并说明审核通过后方可发送至银行处理", "points": 20, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1.5,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "一、交易管理 › 1.2 交易提交",
+        "block_id": "BLK-SFT-010",
+        "snippet": "批量代付同样通过上传文件发起，适用于工资发放、佣金结算、保险理赔，支持批量审核与优先级调整。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-scenario 高阶题，考方式选择与能力组合；P3/P4 需将功能能力落到具体需求上。"
+    }
+  ]
+}

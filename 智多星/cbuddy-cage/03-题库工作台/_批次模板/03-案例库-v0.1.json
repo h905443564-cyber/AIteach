@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "case_lib_id": "allinpay-eval-YYYYMMDD-001",
+    "case_lib_name": "<主题>-案例库",
+    "version": "2.0.0",
+    "domain": "third_party_payment",
+    "evaluation_system": {
+      "system_version": "allinpay-agent-eval-v2",
+      "dimensions": [
+        { "code": "A", "name": "公司基础认知", "level": "l1", "weight": null },
+        { "code": "B", "name": "业务系统认知", "level": "l1", "weight": null },
+        { "code": "C", "name": "合规安全认知", "level": "l1", "weight": null },
+        { "code": "D", "name": "服务与交互专业度", "level": "l1", "weight": null },
+        { "code": "A1", "name": "公司概况与资质", "level": "l2", "parent": "A", "weight": null },
+        { "code": "A2", "name": "组织与服务体系", "level": "l2", "parent": "A", "weight": null },
+        { "code": "A3", "name": "产品矩阵", "level": "l2", "parent": "A", "weight": null },
+        { "code": "A4", "name": "商务与费率政策", "level": "l2", "parent": "A", "weight": null },
+        { "code": "B1", "name": "收付通（SFT）", "level": "l2", "parent": "B", "weight": null },
+        { "code": "B2", "name": "收银宝（SYB）", "level": "l2", "parent": "B", "weight": null },
+        { "code": "B3", "name": "账户与资金", "level": "l2", "parent": "B", "weight": null },
+        { "code": "B4", "name": "交易与清结算", "level": "l2", "parent": "B", "weight": null },
+        { "code": "B5", "name": "接口与联调", "level": "l2", "parent": "B", "weight": null },
+        { "code": "B6", "name": "其他业务系统", "level": "l2", "parent": "B", "weight": null },
+        { "code": "C1", "name": "监管与牌照", "level": "l2", "parent": "C", "weight": null },
+        { "code": "C2", "name": "反洗钱与商户准入", "level": "l2", "parent": "C", "weight": null },
+        { "code": "C3", "name": "风控与限额", "level": "l2", "parent": "C", "weight": null },
+        { "code": "C4", "name": "数据与信息安全", "level": "l2", "parent": "C", "weight": null },
+        { "code": "C5", "name": "业务合规红线", "level": "l2", "parent": "C", "weight": null },
+        { "code": "D1", "name": "问题诊断与排障", "level": "l2", "parent": "D", "weight": null },
+        { "code": "D2", "name": "服务规范", "level": "l2", "parent": "D", "weight": null },
+        { "code": "D3", "name": "边界与不确定性处理", "level": "l2", "parent": "D", "weight": null }
+      ],
+      "grade_scale": { "excellent": 90, "good": 80, "pass": 70 },
+      "aggregation": {
+        "stage": "equal_weight",
+        "weight_status": "pending",
+        "note": "阶段一以各维度质检得分为主，总分仅作等权参考并标注权重待定"
+      },
+      "red_line_policy": { "enabled": false, "zero_score_on_hit": true, "veto_total_score": false },
+      "judge": { "mode": "hybrid", "human_sample_rate": 0.15, "max_score_gap": 10 }
+    },
+    "benchmark": {
+      "frozen_set_version": "bench-1.0",
+      "holdout_ratio": 0.2,
+      "frozen_rule": "冻结集老题不得删改；需修订时另立版本并双跑对比"
+    },
+    "source_docs": [
+      { "doc_id": "DOC-01", "title": "<来源资料标题>", "version": "<版本>", "trust_level": "authoritative" }
+    ],
+    "pipeline": "allinpay-question-bank",
+    "created_at": "<ISO8601>",
+    "note": "<备注：抽样复核比例、演示用途等>"
+  },
+  "knowledge": [],
+  "questions": []
+}

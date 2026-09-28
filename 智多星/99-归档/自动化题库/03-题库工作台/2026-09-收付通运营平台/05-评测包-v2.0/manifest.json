@@ -1,0 +1,39 @@
+{
+  "case_lib_id": "allinpay-eval-20260916-sft-ops",
+  "case_lib_version": "2.0.0",
+  "exported_at": "2026-09-16T12:38:07+08:00",
+  "source_docs": [
+    "DOC-SFT-OPS-V5"
+  ],
+  "knowledge_count": 47,
+  "question_count": 37,
+  "set_membership": {
+    "holdout": 37
+  },
+  "difficulty": {
+    "basic": 10,
+    "intermediate": 21,
+    "advanced": 6
+  },
+  "files": {
+    "eval_questions.jsonl": {
+      "sha256": "a52fba790541970dbe4f18c5ff71f464b80248ed3b4c3a2e46d5e433f7b8f224",
+      "rows": 37
+    },
+    "eval_answer_key.jsonl": {
+      "sha256": "ac512203116b8ceb33c91fd9e65aaa6649621bb003a7863f6c6437f9be895354",
+      "rows": 37
+    }
+  },
+  "red_line_policy": {
+    "enabled": false,
+    "zero_score_on_hit": true,
+    "veto_total_score": false
+  },
+  "aggregation": {
+    "stage": "equal_weight",
+    "weight_status": "pending",
+    "note": "阶段一权重后置：各二级维度独立出分（0-100），总分仅作等权参考并标注权重待定"
+  },
+  "leak_check": "passed"
+}

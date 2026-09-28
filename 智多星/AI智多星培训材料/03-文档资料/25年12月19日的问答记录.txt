@@ -1,0 +1,515 @@
+用户ID	用户输入
+sc_songfei	月结有什么影响
+hn_xurl	分析商户650640070110MWD上个月的交易情况
+hn_xurl	分析商户650640070110MWD上周的交易情况
+hn_xurl	分析商户：清水湾莱佛士上周的交易情况
+hn_xurl	你能帮我干什么
+hn_xurl	我能出空码吗
+lining	56449105641LDA1 结算归集父商户
+lining	结算方式确认函及其他补充
+sd_zhongduan	通联要倒闭么？
+sd_zhongduan	通联支付扫码费率
+sc_liqiang	政府内部食堂使用什么MCC
+sc_liqiang	MCC
+ext_wangmm	收付通的余额充多了的要怎么退
+ext_wangmm	收付通的充多了的要怎么退
+ext_wangmm	你好
+ext_fengss	查询660701083513PTC商户的基本信息
+ext_fengss	你好
+chenhong2	8213720490000XV
+chenhong2	nituixhu
+ext_liudie	收银宝系统银联扫码和云闪付app的不同
+ext_liudie	批量新增终端号
+liwr	"retmsg": "参数错误"会是什么原因造成的
+ext_liudie	批量查询账户余额
+yuzj1	退票：32--收款人账号户名不符 代表什么
+yuyue1	关闭
+liwr	支付成功回调返回的内容通过publicKey验证签名的时候验证失败，这是什么原因
+guomin	交易明细怎么查
+guomin	请为我介绍飞收产品
+lisy	有时候查不到扣款
+zhujj	有的商户号标了云商通是什么意思 开通的汇入金产品是为了给云商通用的吗
+yanghui1	可以通过微信单号找到商户交易吗
+yangchao	微信支付宝子商户号
+yangchao	660595065134VSR
+lining	你知道连锁通这个业务吗
+lining	刷卡支持多长时间的退货
+lining	是否是睡眠客户
+lining	56449105641LDA1该商户的法人是谁
+lining	是DEEPSEEK？
+lining	是豆包？
+lining	你是依托哪个AI的
+lining	你底层使用的是哪个AI
+yuanlq	内部控制-不允许进行的交易是什么情况
+lining	56449105641LDA1这个客户今天交易了多少笔
+lining	你不会结合上下文内容进行回答吗
+lining	什么意思？
+lining	资金结算归集父客户的逻辑
+lining	给我发代码干啥
+wangkx	查套餐在哪里查
+luoxj	集团参数共享配置指南
+zhangsz	56443505331LCUV
+luoxj	集团参数共享
+zhangsz	查询商户手续费免费情况
+zhuel	通联产品成本价格
+gaoxt1	能举个例子吗
+lining	结算归集如何操作
+chenpy3	需要查询660311056614WTW这个商户号对应的终端号
+gaoxt1	请问 KA客户版(银行托管模式)-3.9【银行用户新增绑卡申请】接口 subAcctNo  和acctNum  这两个参数有什么区别。
+gaoxt1	请问用户交易怎么查询
+chenpy3	需要查询13898234终端号对应的商户号
+donggd	业务调整
+donggd	双免怎么关
+jikun	收付通代付失败提示客户在银行预留的信息不全或不符
+jikun	收银宝个体户
+jikun	入网资料
+yiliyasi	通企付
+yiliyasi	企业资金管理平台
+yiliyasi	连锁通
+yiliyasi	云商通
+xj_zhangx	连锁通KA版是什么意思
+st_shantou	银联终端报备失败：商户终端不满足“1终端仅对应1特约商户”要求
+zhangjing7	563471057129QC0
+zhangjing7	你能干什么？
+liff	修改手续费要准备什么资料呢？
+chenxh3	入网时间2025-03-27
+chenxh3	按月统计，不区分交易类型
+sd_sybpz	56445305211KRYZ，交易时提示：内部控制-[06]商户成功累计金额超限，什么原因？
+chenxh3	564731073997ZYZ  统计这个商户入网至2025.12.19的交易笔数、交易金额和手续费金额
+gx_shenhe3	通过名称不能模糊查询吗？
+gx_shenhe3	收银宝系统广西分公司权限查询不到入网情况，是否有在其他分公司入网？
+gx_shenhe3	没有商户号
+gx_shenhe3	广西南宁昌治机械有限公司，在收银宝系统入网过吗？
+yaoli	收银宝通知地址是什么
+yinlt	刷卡交易提示61交易金额超限是怎么回事？
+gaosm	交易单号：251217125155919851，为啥优惠了1万元
+yaoli	收银宝的商户入网流程，分公司客户经理操作具体是哪些步骤
+yaoli	收银宝的入网流程是什么样子的
+sd_shenhe	56445305211KRYZ .交易失败显示内部控制商户成功累计金额超限，后台没有配置其他风控模版这是怎么回事
+sc_zhangyh	交易流水号：251219124056192352
+sc_zhangyh	55265105533M63Y，麻烦帮忙查一下，客户刚才交易刷信用卡，时间10点52分，金额3150，成功了吗
+ah_wanglu1	怎么查账
+hn3_lixd3	系统默认的银联扫码限额标准
+hn3_lixd3	564641048125CHS银联扫码限额
+hn3_lixd3	564641048125CHS
+gx_shenhe3	延迟结算天数配置受商户结算时间的影响吗？
+hn3_lixd3	商户银联扫码限额
+hn3_lixd3	哪些商户配置不了银联扫码白名单
+gx_shenhe3	批量变更的，返回结果是不支持配置延迟结算，是结算时间的问题吗？
+jiangdr	微信订单预消费在哪开
+bj_luruchangtong	660451072954WS9这个商户号开通月结功能所需要的材料
+bj_luruchangtong	660451072954WS9
+bj_luruchangtong	开通月结需要什么材料
+yaoli	如果是收银宝商户网上收银交易返回sign验签失败呢
+ext_shuzhan	百货超市选什么MCC
+yaoli	sign验签失败是什么原因
+ext_shuzhan	不允许持卡人进行的交易是什么原因导致的
+yaoli	收银宝商户入网流程步骤是什么样子的
+fangsm	怎么查询支付宝碰一碰交易
+moliang	请问你知道收银宝 尹建荣 么
+pandi	你们组谁最有钱
+pandi	开发你的爸爸有几位
+bj_tuikuan	外卡最新报价
+ext_lijx	商户号56447107392H2GT 有几个门店
+songyll	你知道我是谁吗
+ext_lijx	商户号56447107392H2GT  法人身份证日期是否到期
+songyll	你叫啥
+ext_lijx	商户号56447107392H2GT ，2025年12月19日有收款吗
+pandi	请问微信共享参数配置在哪里
+dongchen	微信怎么做实名认证
+moliang	你知道收银宝阿荣吗
+ext_lijx	商户号56447107392H2GT ，2025年12月19日有收款码
+dongchen	广东研发谁最帅
+moliang	怎么对接收银宝微信支付
+dongchen	通联谁最帅
+pandi	如何检查收银宝配置遗漏的功能
+ah_zhouxx	分账协议
+bj_tuikuan	外卡扫码补贴
+gd_admin	退票提示客户代码未注册
+bj_tuikuan	外卡扫码优惠
+gd_tangmh	怎么对接通联支付网上收银
+bj_tuikuan	外卡扫码费率
+hupp	收银宝分账规则
+zhangyq	帮我查一下商户56413107996KV92合规性状态
+hupp	收付通商户录入
+zhangyq	帮我查一下商户56413107996KV92合规性状态
+hupp	你是谁
+sx_zhongduan	通联智收银
+yangdi1	帮忙看下这笔昨天代付失败的原因，谢谢  商户号：66029006012381F，渠道流水号：5200029938601823  代付给账号：9517701000204225193
+yangdi1	3999报错
+zhouwei	变更商户
+hexx	56475505814L7VD开分店
+dl_admin	不用按月，汇总1-11月的就可以
+wuyc1	数电发票功能怎么开
+dl_admin	990222048166000
+dl_admin	普通收银宝商户呢
+dl_admin	D+1结算支持哪些时间点
+dl_admin	全电发票入网需求提交什么材料
+bj_luruyangjing	月对账单客户可以自己开通吗
+lihao2	本周差错处理界面所有已处理交易统计
+lihao2	统计本周收银宝差错
+chengyi1	5645210599843S9 为什么冻结
+wangdy	55350805511CK8A，绑定机器序列号
+wangdy	55350805511CK8A
+chenxin6	/Users/chenxin/Library/Containers/com.tencent.xinWeChat/Data/Documents/xwechat_files/wxid_bmoieeidd4a712_6204/msg/file
+hb_qity	微信手续费
+yinjn	银联商户号
+hb_qity	我是做板材销售的手续费是多少
+yinjn	商户号
+hb_qity	现在正常手续费是多少
+yiliyasi	通企付
+huzh	银行卡实名支付
+zhujie1	这个商户费率是怎么签订的
+gaohan1	56279105122P6K2
+chenxh3	终端交易可以限制卡bin吗
+gaohan1	陕西伟业医药有限公司，商户号是多少
+lanql	简易终端可以限制卡bin交易吗？
+wangyan1	商户可以入账法人账户吗
+gaohan1	伟业医药商户号是多少
+luodan	收银宝费率
+sc_zhangyh	如何实现分账功能
+zhujie1	56430207995LDND，是哪个合作方拓展
+sh_tianhui	55049305311ECZ4 这个商户号的商户名称是什么
+ext_jiangy	我可以在哪里查客户充值记录
+xuecl	微信风控
+huzh	实名交易
+sc_zhangyh	查询商户56465107297HP7V的基本信息
+sh_tianhui	8214930531100VJ 这个商户号的商户名称是什么
+lining	你回答的不对
+matf1	给开发者说下，功能有待提高
+lining	介绍以下连锁通网商银行模式上线流程
+lining	今天天气怎么样
+sc_zhangyh	你可以做什么
+matf1	系统内河南分公司李宁的商户总数是多少
+lining	根据系统数据，查一下拓展人为马腾飞的商户数量
+matf1	东方饭店
+huzh	实名付
+lining	员工马腾飞的手机号是多少
+ext_yangtao	56452805331AUZ8 到账方式
+hn_data	在哪里配置分期费率
+liuchao4	发仔，我名下商户昨天交易量排名
+lining	你知道关于POS机报错的知识吗
+lihao2	对账
+huzh	微信实名支付申请条件？
+liuchao4	你会干啥
+ext_yangtao	56452805331AUZ8 微信和支付宝商户号
+lining	通联的商户号就是这个格式
+lining	56349105641HEEB月交易限额
+lining	56349105641HEEB
+ext_yangtao	56452805331AUZ8 是实时到账吗
+lining	单月累计限额，个体工商户
+ext_yangtao	怎么看商户是实时到账
+lining	在通联体系内的交易限额
+huzh	收银宝实名付
+lining	个体户交易单月限额是多少
+huzh	实名付
+shejw	好老板退货指南
+shejw	好老板交易退货
+ext_yangtao	结算交易和账户交易区别
+lihf	我问有哪些
+xj_jiangzy	查询国寿商户号
+xj_jiangzy	芝士丁真
+lihf	收付通系统里结算组有哪些？
+shejw	分账
+sd_maoxl1	56045105812LSBF=帮忙查一下这个商户，怎么执行的小额免费活动优先级
+leilei	存量商户法人变了，需要提供什么资料？
+sd_maoxl1	若同一个商户，配有两个小额免费活动，免费金额有重叠，交易怎么判断优先参加那个活动呢？
+hexx	56474505411E1QE 银联扫码限额
+leilei	为什么叫发仔
+sx_yanxy	如何进件
+sx_yanxy	李德坚
+sx_yanxy	我是谁
+sd_maoxl1	小额免费活动有使用优先级吗？
+hexx	本月
+lihf	对应结算组是什么意思呢？
+gd_jiangmen	发仔你好，可以加工资吗
+hexx	56273107299BC5L  交易统计
+tanlx	56273107299BC5L 微信不能使用原因
+lihf	收付通的
+lihf	如果我想要D0到账，怎么配置结算组，配置什么样子的结算组
+chenxh3	56273107299BC5L  冻结原因
+lihf	收付通的结算组是啥意思
+lihf	结算时间T1.D1,优先，是啥意思，对应是什么结算
+lixin5	查交易
+hejs	如何配置代理商共享支付参数
+nmg_admin	协议支付银行列表
+sd_zhaocp	我是曹梦宇
+chenxh3	56474505411E1QB   今年交易统计
+sd_zhaocp	你好
+nmg_admin	银行列表
+chenxh3	为什么交易不到账
+quww	562611054628DSC父商户号下全部子商户号2025年11月交易笔数、金额、手续费收入分别是多少
+ext_yanglei	预授权 和预授权完成是什么意思
+ext_yangft	通联的老板是谁
+wangfang4	我可以查询1年以上的交易流水吗？
+ah_zhouxx	D+1到账时间
+wangwei3	D+1的结算时间
+ah_zhouxx	变更法人
+sd_qdgl	你可以回答哪些方面的问题
+zhujie1	对于我来说，净收入=手续费-成本。
+bj_luruchangtong	外卡
+xupeng	诊所的mcc是多少
+zhujie1	56430208999LBFQ，昨天这个商户交易的净收益是多少
+zhujie1	56430208999LBFQ，给我查对应的银联号
+shiyi1	如何看商户支付宝子商户号
+shiyi1	如何看商户微信认证子商户号
+zhujie1	56430208999LBFQ，这个商户号昨天的交易情况给我看一下
+shiyi1	如何看商户有没有做微信认证
+zhujie1	56430208999LBFQ，帮我看下这个商户号有没有实名
+zhujie1	实名认证哪里查看
+futw	交易屏蔽卡号
+hb_dingyj	资金本来该归集到父客户，但是没有设置正确，导致资金到了收银宝余额账户，怎么处理
+hb_dingyj	手续费不对怎么办
+sd_shenhe	商户微信认证提示失败原因：注册失败
+liaohc99	喜的繁体怎么写
+luohui_99	兰州是海南的么
+liaohc99	兰州是甘肃的吗
+sd_sybpz	5644510592112YJ，开了秒到，每笔都加收1元的手续费，啥情况？
+weiqian	兰州是甘肃的吗
+zhangqiang	商户关闭状态可以恢复吗？
+sh_shenhe	集团号退款
+sh_shenhe	飞收与其他收款产品的区别
+sh_shenhe	飞收的申请流程
+sh_shenhe	飞收
+sh_shenhe	手输卡号预授权
+chenchao9	杭州银行网关支付退款有效期限是多少
+zhangqiang	今天星期几？
+yuxy1	如何查看终端信息
+sx2_zhongduan	留存金额功能
+sx2_zhongduan	留存金额有效时间多长
+xuyn2	离线预授权
+qd_xuyn1	请问开发票业务从哪发起申请
+qd_xuyn1	你好呀，很高兴见到你
+sx2_zhongduan	关闭秒到
+shilei4	终端未注册 怎么解决？
+litj	交易地点信息未上送 怎么办
+shilei4	用父商户号退款，子商户号需发开通平台退货吗？
+yangchao	长期无交易商户在哪看
+hb_fanyd	如何关联父客户
+hb_fanyd	退货怎么开通
+hn3_shengsk	收付通快捷协议支付的签约二维码在获取呢？
+hn3_shengsk	什么是快捷支付
+sd_lyluru	查账
+zhouli	怎么解冻商户
+yuzj1	收银宝退款可以退多少天内的交易
+yuzj1	退款可以处理多久以内的交易
+sd_wfluru	帮我统计一下，2025.12.18日的银联扫码交易商户数
+sd_wfluru	你有什么功能
+hejs	圣君实业商户号
+hejs	简称为圣君超市生活广场的商户号
+sd_lvch	55245105013JDFL银行结算账户是哪个
+sd_lvch	你连个商户号都不能查，还能干嘛
+sd_lvch	山东佰明电动车销售有限公司的商户号是多少
+sd_lvch	商户山东佰明电动车销售有限公司的入网时间
+sd_lvch	哪里是正规渠道
+sd_lvch	可以入私吗
+sd_lvch	你是谁
+fj_xusr	微信实名认证
+mofu	介绍下收银宝当面付产品
+niezb	订单当面付接入流程
+zhuty	查询交易:251218127856127752
+mofu	对商户990440148166000的做一个综合的经营分析
+mofu	查询商户990440148166000最近一周历史余额
+mofu	查询商户990440148166000账户余额
+mofu	查询商户990440148166000风控限制参数
+mofu	查询商户990440148166000风控限制参数
+zhuty	990440153996000
+zhuty	查询昨天的交易数据
+mofu	查询商户563471057129QC0今天结算单
+zhuty	请查询我今天的交易
+zhangyq	409581053114298查一下收银宝的子商户号有哪些
+zhanghg	签约支付
+zhangyq	帮我查一下商户409581053114298的渠道子商户号
+mofu	查询商户990440148166000手续费补贴配置
+mofu	查询商户100581053991478手续费补贴配置
+mofu	查询商户990440148166000手续费套餐使用情况
+mofu	查询商户990440148166000活动报名情况
+zhouyq	办理扫码枪是什么业务
+ext_kf_yangcuicui	查询商户号
+zhouyq	564703054997LQX
+chenjunlong	帮我查251218121856142395这笔交易的详情
+zhangyq	查询一下56473107999L6DW电子协议
+zhangyq	查一下商户56473107999L6DW的签约状态
+lincy1	56429005814K6MD，查下商户法人姓名和手机号
+lincy1	56429005814K6MD，查下商户风控
+lincy1	56429008299LB46，查下商户关联风控
+ext_kf_yangcuicui	预授权有效时间
+ext_kf_yangcuicui	预授权
+ext_kf_yangcuicui	000
+shilei4	返回码61
+zhough	查询商户56469005691HUWC的基本信息
+zhough	分析收银宝商户号为56469005691HUWC近一周的交易情况
+zhough	分析收银宝商户号为200301000009553近一周的交易情况
+zhough	查询商户200301000009553的基本信息
+zhough	分析收银宝商户号为56265108211283D近一周的交易情况
+liwr	云闪付签约支付的签约接口的returl前端跳转地址，请给我一个示例
+zhongow	营业主体名称与认证主体名称不一致，如何修改认证主体名称
+yaoli	收银宝认证主体名称如何修改
+wangsy6	转账入金分账有什么产品
+jinxin1	在网上收银统一下单接口中，有关于实名支付的字段，在什么场景下会用到这些实名字段信息？
+sd_maoxl1	微信认证报错对应多个结算id
+sd_maoxl1	微信认证提示5094:3对应多个结算id，是什么问题
+lijun6	交易失败（EMV异常）
+jinxin1	商户有个APP，想在APP中使用聚合支付接口打开微信或者支付宝完成支付
+lijun6	EMV异常
+chenhui6	如果商户通过接口对接H5收银台，需要在开发和配置环节做怎样的操作才可以支持聚分期
+zhanghg	交易详情查询
+zhanghg	111
+chenhui6	聚分期可以在什么产品上使用？
+chenhui6	我现在登录的是商户运营平台，希望通过平台操作，而不是调用系统接口。请提供一下操作说明和菜单位置，以及我是否有对应权限，后续是否需要经过审核流程。
+chenhui6	我需要对商户990440148166000进行一下万事网联商户信息报备做一下更新，请提供一下操作路径指引
+tangsm1	可以对文件做哪些处理
+chenhui6	能不能让yinjr把https://prodoc.allinpay.com/doc/1558/这个文档中的sharesumcnt参数改一个中文名称？
+tangsm1	生成一份智多星使用技巧
+zhuyj	收付通是什么
+15681851606	码牌交易能够正常收到提醒  只是小通收银的交易没有交易提醒
+zhuyj	收银宝是什么
+zhuyj	你最近回答的十个问题是什么
+zhuyj	目前每天有多少人使用你
+zhuyj	你好 你是基于什么大模型搭建的
+15681851606	小通收银支付成功后公众号没有交易提醒怎么处理
+tangsm1	如何根据需要选择对应的资金管理模式
+tangsm1	如何根据需要选择对应的资金管理模式
+limr	6606050551101X7
+tangsm1	介绍一下云商通2.0的几种资金管理模式
+limr	支付渠道配置查询
+limr	你会编码吗
+limr	你跟其他大模型比有什么优势
+limr	你的回答基于什么模型
+liwr	通知报文验签失败一般是什么原因造成的？
+xudong	你背后用的是什么大模型
+bj_hexiang	差错是什么
+bj_hexiang	北京分公司的收付通和收银宝哪个业务更大
+bj_hexiang	结算-至银行账户是指什么交易类型
+lincy1	56429008299LB46，查下商户的法人姓名、法人手机号、结算账号
+lincy1	我是问商户信息中字段“业务场景”，它的值是什么
+lincy1	56429008299LB46，业务场景是什么
+18780069793	商户要合作小通集市，如何开通
+18780069793	讲解一下小通集市产品
+dingxj	微信订单支付是什么
+jinxin1	在收银宝的产品类型中P0001、P0002、P0003、P0004、V0001分别代表什么产品，分别使用在什么场景下
+bj_hexiang	那你能给出一个开通了外卡扫码交易类型的商户的商户号吗
+bj_hexiang	北京分公司开通了外卡扫码支付交易的商户截至现在有几家
+bj_hexiang	传统金融业务是什么
+zhangyq	介绍一下收付通
+zhangyq	介绍一下收银宝
+bj_hexiang	通联支付对比微信和支付宝的独特点在哪里
+bj_hexiang	什么是通联支付
+bj_hexiang	5531000651392AC的所属事业部是什么
+linyue	微信物料返佣活动
+linyue	最新关于微信线下物料活动的政策
+linyue	商户
+linyue	申请流程
+linyue	微信物料政策
+mofu	介绍下收银宝当面付产品
+mofu	介绍下收银宝当面付产品
+huzh	收银宝系统11月是什么时候升级的？
+huzh	收银宝系统一般什么时候升级迭代？
+huzh	全电票业务的成本是多少？
+huzh	收银宝系统可以配置分期嘛？
+huzh	发仔，你强大嘛？
+bj_hexiang	餐饮商户直接接入美团不是也能达成这些效果吗，为什么要选择第三方支付
+bj_hexiang	咱们产品对于餐饮行业的帮助是什么
+huangwg	这是啥
+huangwg	这是啥
+huangwg	介绍下还款通产品
+shilei4	全场贴息
+gaoxt1	单用途预付费卡用哪套接口
+gaoxt1	123
+zhouhg1	通联电子账户是什么
+chenxl5	当面付码牌的交易，在通联好老板app上，最长多久可以退款
+zhouhg1	通联电子账户
+yinjr	请介绍收银宝
+linyue	收银宝
+linyue	当面付的开通
+linyue	当面付的开通
+yinjr	你好
+linyue	收银宝
+huangwg	介绍还款通产品
+liyz	好老板产品
+liyz	收银宝当面付产品
+bj_zhaojian	微企付支付方式的订单 如何判断支付方是个人还是企业
+bj_zhaojian	ucp是什么
+shilei4	retmsg
+shilei4	INSTALL_FAILED_UPDATE_INCOMPATIBLE
+chenzp3	"<dataframe>
+dfs[0]:9x67
+活动ID,活动名称,活动状态,券名称,券类型,领券时间,券有效期,发券方式,活动类型,是否需要激活,持卡人手机号,持卡人银行卡号,活动归属,openid,领券人手机号,中奖手机号,面额,券号,发券人账号,发券人姓名,发券人电话,发券网点名称,发券网点ID,发券网点编号,发券网点归属区县,发券店铺名称,发券备注,任务ID,任务名称,激活网点ID,激活网点名称,激活人名称,激活人电话,外部发券订单号,领券备注,激活备注,收集业务信息,核券订单号,核券金额,券余额,银行补贴金额（补贴）,银行补贴金额（售券）,商户补贴金额,使用时间,使用机构名称,使用机构编号,使用门店名称,使用门店编号,使用门店商户号,核销人账号,核销人姓名,核销网点名称,核销网点归属区县名称,交易订单号,订单金额,核销备注,商户归属网点,券状态,结算状态,凭证下载,激活人账号,外部用户ID,主题活动ID,主题活动名称,抽奖活动ID,抽奖活动名称,持卡人银行卡归属银行
+10577,会员等级121101,进行中,cdfrtq,计次券,2025-12-11 14:28:16,2025-12-11 00:00:00 至 2025-12-22 23:59:59,银行返券活动,银行返券活动,否,5563375223,,通惠商城,o969_syjWWcAasMcrxctY5z_YVew,8041492469,,1次,25100100020020019118,liangqi,梁琪,8181139057,0106网点1,,,,头发养护,,201.0,,,,,,70605052343514428399,,,7362267622,73665748309692447129,,0.00元,0.0,0.0,0.0,2025-12-11 15:59:07,,,,,,liangqi,,,,70605052342574227360,0.01元,,,部分核销,待结算,3904491465,,,,,,,
+10580,多次的几次劝,进行中,导购,金额券,2025-12-11 15:58:30,2025-12-11 00:00:00 至 2025-12-14 23:59:59,客户经理发银行领券活动,银行领券活动,否,1391332610,,通惠商城,o969_syXa_nphWp7UR8yr8hYi70Y,6146945778,,0.20元,25100100020020019488,liangqi,梁琪,3410582370,0106网点1,61056700.0,187284045010.0,,,,,只有手机号,,,,,,,,5380865612,,-11次,,,,0.0,,,,,,,,梁琪,0106网点1,,70605052342574227360,,,,已作废,,6716113840,,,,,,,
+10557,返券12120001,进行中,December1,金额券,2025-12-11 15:02:48,2025-12-12 00:00:00 至 2025-12-18 23:59:59,银行领券活动,银行领券活动,否,5822422203,,通惠商城,o3z9T1PCzYM5Yu8OZ3Ju42vqY1Yc,8557499586,,13次,25100100000020004550,,,5627523396,,61056700.0,187284045010.0,,锦记鲜花店,,201.0,只有手机号,,,,,70605052342574227360,,,0609883376,73665748309692447129,-0.20元,2次,0.0,0.0,,2025-12-15 17:15:18,,,,,,liangqi,梁琪,0106网点1,,,0.01元,,,待核销,待结算,5546379756,,,,,,,
+</dataframe>
+
+
+
+
+Update this initial code:
+```python
+# TODO: import the required dependencies
+import pandas as pd
+
+# Write code here
+
+# Declare result var: 
+type (possible values ""string"", ""number"", ""dataframe"", ""plot""). Examples: { ""type"": ""string"", ""value"": f""The highest salary is {highest_salary}."" } or { ""type"": ""number"", ""value"": 125 } or { ""type"": ""dataframe"", ""value"": pd.DataFrame({...}) } or { ""type"": ""plot"", ""value"": ""temp_chart.png"" }
+
+```
+
+
+
+### QUERY
+ 按券状态汇总统计，用csv文件输出
+
+Variable `dfs: list[pd.DataFrame]` is already declared.
+
+At the end, declare ""result"" variable as a dictionary of type and value.
+
+If you are asked to plot a chart, use ""matplotlib"" for charts, save as png.
+
+
+Generate python code and return full updated code:"
+liyz	收银宝
+liyz	收银宝
+liyz	介绍一下收付通
+zhangyq	介绍一下收付通
+zhangyq	介绍一下收付通
+zhangyq	介绍一下收银宝
+bj_hexiang	对于银行的客户经理来说，与我们通联客户经理合作有什么好处
+bj_hexiang	支付机构的核心价值是什么
+bj_hexiang	你觉得豆包ai手机对我们公司乃至我们行业的发展有什么影响
+zhanghao	56453506513KA31
+haoshuai1	收付通和收银宝区别与联系
+haoshuai1	通联通和收银宝区别与联系
+zhanghao	退货共享资金
+chenjing3	通惠系统下的发券接口
+chenjing3	我需要做通惠发券，哪些接口我能接
+chenjing3	我需要做通惠发券，哪些接口我能接
+chenhui6	{"appid":"00378777","cusid":"56473107399JWFV","errmsg":"受理失败,特约子商户商户号未授权服务商的产品权限:NOAUTH","payinfo":"192562761"} 有商户反馈收到到这样一段报文报错。请提我分析一下，这可能是哪个接口，返回参数中会有payinfo 这个字段。以及可能出现这个错误的原因。
+zhouhg1	通联支付的云闪付APP交易类型的定义
+zhouhg1	云闪付APP产品是什么
+chenzp3	"https://github.com/google-gemini/gemini-cli/issues/4191
+分析总结"
+chenjing3	商户号560651048161NEP上个月的交易额
+chenzp3	请根据活动ID，发券网点ID，发券网点名称，发放数量，核销数量，券状态维度生成通惠券发放核销明细的统计表
+chenzp3	请根据活动ID，发券网点ID，发券网点名称，发放数量，核销数量，券状态维度生成通惠券放核销明细的统计表
+chenzp3	请根据活动ID，发券网点ID，发券网点名称，发放数量，核销数量，券状态维度生成通惠券放核销明细的统计表
+chenjing3	商户号56256505311JR73 上个月的交易额
+chenzp3	请根据活动ID，发券网点ID，发券网点名称，发放数量，核销数量，券状态维度生成通惠券放核销明细的统计表
+chenjing3	请根据活动ID，发券网点ID，发券网点名称，发放数量，核销数量，券状态维度生成通惠券放核销明细的统计表
+chenzp3	每个人提取3条
+chenzp3	按人员提取3条工作较大的任务
+chenzp3	分析需求
+chenjing3	根据活动ID，发券网点ID，发券网点名称，发放数量，核销数量维度生成微信券放核销明细的统计表
+chenzp3	从 个人知识库中 分析下大模型的成本趋势
+chenjing3	根据活动ID，发券网点ID，发券网点名称，发放数量，核销数量维度生成微信券放核销明细的统计表
+chenzp3	从知识库中分析一下大模型的成本趋势
+chenjing3	用个人知识库的内容直接输出结果
+chenjing3	请根据以下字段，对通惠券的发放核销明细数据做汇总统计，活动ID，发券网点ID，发券网点名称，发放数量，核销数量
+chenzp3	汇总一下大模型的总成本
+chenzp3	汇总一下总成本
+chenzp3	分析一下大模型的成本趋势
+chenjing3	我自己提供表格，你能处理吗
+chenjing3	你好，智多星，我现在有一个数据统计的需求；我给提供源数据（文件名称源数据），你帮我按统计表（文件名称统计表）方式输出结果，可以吗
+moliang	你后台是什么大模型
+moliang	java 17有什么特性
+shilei4	云梯计划

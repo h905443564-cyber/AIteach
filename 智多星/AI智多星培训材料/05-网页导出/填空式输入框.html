@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>填空式指令对话框</title>
+    <style>
+        :root {
+            --primary-color: #1a73e8;
+            --bg-color: #f8f9fa;
+            --border-color: #dadce0;
+            --input-focus: #1a73e8;
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+            margin: 0;
+        }
+
+        .container {
+            width: 700px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 14px;
+            color: #70757a;
+            margin-bottom: 12px;
+        }
+
+        /* 预设按钮区域 */
+        .presets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .preset-item {
+            padding: 8px 16px;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #3c4043;
+            transition: all 0.2s;
+        }
+
+        .preset-item:hover {
+            background: #f1f3f4;
+            border-color: #bdc1c6;
+        }
+
+        /* 核心对话框区域 */
+        .chat-box {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 80px;
+            background: #fff;
+            transition: border-color 0.3s;
+            line-height: 2;
+        }
+
+        .chat-box:focus-within {
+            border-color: var(--input-focus);
+            box-shadow: 0 1px 6px rgba(32,33,36,0.28);
+        }
+
+        /* 填空输入框样式 */
+        .inline-input {
+            border: none;
+            border-bottom: 2px solid var(--primary-color);
+            background: #f0f7ff;
+            color: var(--primary-color);
+            font-size: 16px;
+            font-weight: bold;
+            padding: 2px 8px;
+            margin: 0 4px;
+            outline: none;
+            min-width: 60px;
+            border-radius: 4px 4px 0 0;
+            text-align: center;
+        }
+
+        .inline-input::placeholder {
+            color: #999;
+            font-weight: normal;
+            font-size: 13px;
+        }
+
+        .text-node {
+            font-size: 16px;
+            color: #202124;
+        }
+
+        /* 操作按钮 */
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 15px;
+            gap: 10px;
+        }
+
+        .send-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .send-btn:hover { background: #1557b0; }
+
+        /* 最终结果展示 */
+        #result {
+            margin-top: 30px;
+            padding: 15px;
+            background: #f1f8e9;
+            border-radius: 8px;
+            display: none;
+            border-left: 5px solid #4caf50;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="section-title">点击预设问题进行录入：</div>
+    <div class="presets">
+        <div class="preset-item" data-tpl="查询 {{date:20260101}} 的商户交易排行">交易排行查询</div>
+        <div class="preset-item" data-tpl="我想查看 {{merchant:商户名称}} 在 {{month:几月份}} 的结算报表">月度报表查询</div>
+        <div class="preset-item" data-tpl="核对流水：从 {{start:开始日期}} 到 {{end:结束日期}} 的所有 {{type:交易类型}} 订单">跨期流水核对</div>
+    </div>
+
+    <div class="section-title">编辑指令：</div>
+    <div id="editor" class="chat-box">
+        <span style="color: #999;">请点击上方预设问题...</span>
+    </div>
+
+    <div class="actions">
+        <button class="send-btn" onclick="sendInstruction()">提问</button>
+    </div>
+
+    <div id="result">
+        <div style="font-size: 12px; color: #666; margin-bottom: 5px;">即将发送给 AI 的指令：</div>
+        <div id="final-text" style="font-size: 15px; color: #333; font-weight: 500;"></div>
+    </div>
+</div>
+
+<script>
+    const editor = document.getElementById('editor');
+    const resultDiv = document.getElementById('result');
+    const finalText = document.getElementById('final-text');
+
+    // 1. 监听预设点击
+    document.querySelectorAll('.preset-item').forEach(item => {
+        item.addEventListener('click', function() {
+            const template = this.getAttribute('data-tpl');
+            renderTemplate(template);
+        });
+    });
+
+    // 2. 解析模版并渲染到编辑框
+    function renderTemplate(tpl) {
+        editor.innerHTML = ''; // 清空
+        resultDiv.style.display = 'none';
+
+        // 正则匹配 {{key:label}}
+        const parts = tpl.split(/(\{\{.*?\}\})/g);
+
+        parts.forEach(part => {
+            if (part.startsWith('{{') && part.endsWith('}}')) {
+                // 提取占位符中的提示文字
+                const content = part.slice(2, -2);
+                const [key, label] = content.split(':');
+                
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'inline-input';
+                input.placeholder = label || '点击输入';
+                input.dataset.key = key;
+                
+                // 自动调整宽度
+                input.addEventListener('input', function() {
+                    this.style.width = (this.value.length + 2) + "ch";
+                });
+                
+                editor.appendChild(input);
+            } else if (part.trim() !== "" || part === " ") {
+                const span = document.createElement('span');
+                span.className = 'text-node';
+                span.innerText = part;
+                editor.appendChild(span);
+            }
+        });
+        
+        // 自动聚焦第一个输入框
+        const firstInput = editor.querySelector('input');
+        if(firstInput) firstInput.focus();
+    }
+
+    // 3. 组合最终指令
+    function sendInstruction() {
+        let fullSentence = "";
+        const nodes = editor.childNodes;
+
+        if (nodes.length <= 1 && editor.innerText.includes('点击上方')) {
+            alert("请先选择一个预设问题");
+            return;
+        }
+
+        nodes.forEach(node => {
+            if (node.nodeName === 'INPUT') {
+                const val = node.value.trim() || `[${node.placeholder}]`;
+                fullSentence += val;
+            } else {
+                fullSentence += node.innerText;
+            }
+        });
+
+        // 展示结果
+        resultDiv.style.display = 'block';
+        finalText.innerText = fullSentence;
+    }
+</script>
+
+</body>
+</html>

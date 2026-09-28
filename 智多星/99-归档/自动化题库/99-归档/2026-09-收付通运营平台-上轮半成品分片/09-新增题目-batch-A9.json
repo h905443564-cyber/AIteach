@@ -1,0 +1,67 @@
+{
+  "shard": "09-新增题目-batch-A9",
+  "batch": "A",
+  "module_scope": "交易管理",
+  "case_lib_version": "2.1.0",
+  "question_id_range": "Q-072 ~ Q-073",
+  "knowledge_covered": ["K-013"],
+  "questions": [
+    {
+      "question_id": "Q-072",
+      "knowledge_id": "K-013",
+      "knowledge_ids": ["K-013"],
+      "dimension_l1": "B",
+      "dimension_l2": "B3",
+      "question_type": "short_answer",
+      "difficulty": "basic",
+      "question": "收付通运营端管理平台的充值管理与提现管理分别承担什么功能？请说明两者在审核与控制上的具体安排。",
+      "standard_answer": "充值管理处理会员/商户账户的充值交易，支持查询充值记录与审核充值申请，充值审核支持商户级审核流程。提现管理处理会员/商户账户的提现请求，管理提现审核与资金划拨，支持提现控制和限额管理。",
+      "rubric": [
+        {"point_id": "P1", "point": "答出充值管理支持查询充值记录与审核充值申请，且充值审核支持商户级审核流程", "points": 50, "must_have": true},
+        {"point_id": "P2", "point": "答出提现管理处理提现请求并管理提现审核与资金划拨，支持提现控制和限额管理", "points": 50, "must_have": true}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "一、交易管理 › 1.5 充值提现 / 退票退款",
+        "block_id": "BLK-SFT-013",
+        "snippet": "充值管理处理会员/商户账户的充值交易，支持查询充值记录、审核充值申请，且充值审核支持商户级审核流程。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-concept 基础题，考充值提现各自的功能范围与审核控制安排。"
+    },
+    {
+      "question_id": "Q-073",
+      "knowledge_id": "K-013",
+      "knowledge_ids": ["K-013"],
+      "dimension_l1": "B",
+      "dimension_l2": "B3",
+      "question_type": "short_answer",
+      "difficulty": "intermediate",
+      "question": "当银行发起跨行退票时，运营人员需要在收付通运营端管理平台完成哪些处理动作？请说明该功能的具体操作内容。",
+      "standard_answer": "跨行退票管理用于处理银行退票通知，具体动作包括：设置退票状态与响应码，查询跨行退票记录，审核退票，以及重推回盘。",
+      "rubric": [
+        {"point_id": "P1", "point": "答出设置退票状态与响应码", "points": 35, "must_have": true},
+        {"point_id": "P2", "point": "答出查询跨行退票记录与审核退票", "points": 35, "must_have": true},
+        {"point_id": "P3", "point": "答出重推回盘", "points": 30, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "一、交易管理 › 1.5 充值提现 / 退票退款",
+        "block_id": "BLK-SFT-013",
+        "snippet": "跨行退票管理处理银行退票通知，设置退票状态与响应码，支持查询跨行退票记录、审核退票、重推回盘。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-operation 中阶题，考跨行退票的处理动作清单，不考发起方差异以避免与既有对比题重复。"
+    }
+  ]
+}

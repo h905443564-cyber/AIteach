@@ -1,0 +1,155 @@
+{
+  "shard": "09-新增题目-batch-B2",
+  "batch": "B",
+  "module_scope": "清算管理",
+  "case_lib_version": "2.1.0",
+  "question_id_range": "Q-096 ~ Q-100",
+  "knowledge_covered": ["K-022", "K-023"],
+  "questions": [
+    {
+      "question_id": "Q-096",
+      "knowledge_id": "K-022",
+      "knowledge_ids": ["K-022"],
+      "dimension_l1": "B",
+      "dimension_l2": "B4",
+      "question_type": "short_answer",
+      "difficulty": "intermediate",
+      "question": "在清算管理的清结算处理中，结算单处理面向待出款的结算单提供人工干预能力。请列出该功能涵盖的操作。",
+      "standard_answer": "结算单处理涵盖：结算交易查询、手工提交结算交易、修改结算渠道、设置其他结算方式、诊断结算单错误。",
+      "rubric": [
+        {"point_id": "P1", "point": "答出结算交易查询与手工提交结算交易", "points": 40, "must_have": true},
+        {"point_id": "P2", "point": "答出修改结算渠道与设置其他结算方式", "points": 35, "must_have": true},
+        {"point_id": "P3", "point": "答出诊断结算单错误", "points": 25, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "三、清算管理 › 3.1 清结算",
+        "block_id": "BLK-SFT-023",
+        "snippet": "结算单处理是结算运营的核心功能，涵盖结算交易查询、手工提交结算交易、修改结算渠道、设置其他结算方式、诊断结算单错误等操作。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-operation 中阶题，考结算单处理的操作清单；不以场景匹配方式命题，避免与既有题重复。"
+    },
+    {
+      "question_id": "Q-097",
+      "knowledge_id": "K-023",
+      "knowledge_ids": ["K-023"],
+      "dimension_l1": "B",
+      "dimension_l2": "B4",
+      "question_type": "short_answer",
+      "difficulty": "basic",
+      "question": "在清算管理的计费侧配置中，「计费对象」解决什么问题？它支持哪些操作？",
+      "standard_answer": "计费对象用于定义哪些交易需要计费以及如何计费，即决定计费范围；支持批量新增计费对象，并可配置匹配条件与计费算法的关联。",
+      "rubric": [
+        {"point_id": "P1", "point": "说明计费对象用于定义哪些交易需要计费以及如何计费，决定计费范围", "points": 60, "must_have": true},
+        {"point_id": "P2", "point": "说明支持批量新增并配置匹配条件与计费算法的关联", "points": 40, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "三、清算管理 › 3.2 计费与结算参数",
+        "block_id": "BLK-SFT-024",
+        "snippet": "计费对象查询用于查询与管理计费匹配规则，定义哪些交易需要计费以及如何计费，支持批量新增计费对象，并可配置匹配条件与计费算法的关联。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-concept 基础题，考计费对象的定位与操作能力。"
+    },
+    {
+      "question_id": "Q-098",
+      "knowledge_id": "K-023",
+      "knowledge_ids": ["K-023"],
+      "dimension_l1": "B",
+      "dimension_l2": "B4",
+      "question_type": "short_answer",
+      "difficulty": "basic",
+      "question": "在清算管理的计费侧配置中，「计算规则」解决什么问题？它与「计费对象」在分工上如何区分？",
+      "standard_answer": "计算规则用于管理计费计算规则，定义具体的计费算法与公式，支持添加、查询、删除，是计费系统的核心配置。分工上，计费对象决定计费范围（哪些交易需要计费以及如何计费），计算规则决定计费口径（具体算法与公式）。",
+      "rubric": [
+        {"point_id": "P1", "point": "说明计算规则定义具体的计费算法与公式，支持添加、查询、删除", "points": 55, "must_have": true},
+        {"point_id": "P2", "point": "说明计费对象决定计费范围、计算规则决定计费口径的分工", "points": 45, "must_have": true, "acceptable_variants": ["一个管范围、一个管算法"]}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "三、清算管理 › 3.2 计费与结算参数",
+        "block_id": "BLK-SFT-024",
+        "snippet": "计算规则管理用于管理计费计算规则，定义具体的计费算法与公式，支持添加、查询、删除，是计费系统的核心配置。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-compare 基础题，考计费侧两个配置对象的分工。"
+    },
+    {
+      "question_id": "Q-099",
+      "knowledge_id": "K-023",
+      "knowledge_ids": ["K-023"],
+      "dimension_l1": "B",
+      "dimension_l2": "B4",
+      "question_type": "short_answer",
+      "difficulty": "intermediate",
+      "question": "在清算管理的结算侧配置中，「结算类型」与「结算组 + 结算时间规则」分别决定什么？请说明两者的分工。",
+      "standard_answer": "结算类型管理用于管理结算类型配置，定义不同业务类型对应的结算方式，支持查询与修改业务类型关联，即决定结算方式。结算组管理用于将商户按结算规则分组，支持添加、编辑结算组，并查询与编辑结算时间规则，即由结算组与结算时间规则共同决定结算批次与频率。",
+      "rubric": [
+        {"point_id": "P1", "point": "说明结算类型决定不同业务类型对应的结算方式", "points": 45, "must_have": true},
+        {"point_id": "P2", "point": "说明结算组将商户按结算规则分组、配合结算时间规则决定结算批次与频率", "points": 45, "must_have": true},
+        {"point_id": "P3", "point": "指出结算组支持添加、编辑，结算时间规则支持查询与编辑", "points": 10, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "三、清算管理 › 3.2 计费与结算参数",
+        "block_id": "BLK-SFT-024",
+        "snippet": "结算组管理用于将商户按结算规则分组，支持添加、编辑结算组，并查询与编辑结算时间规则。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-rule 中阶题，考结算侧两个配置对象的分工（方式 vs 批次频率）。"
+    },
+    {
+      "question_id": "Q-100",
+      "knowledge_id": "K-023",
+      "knowledge_ids": ["K-023"],
+      "dimension_l1": "B",
+      "dimension_l2": "B4",
+      "question_type": "scenario",
+      "difficulty": "advanced",
+      "context": "某集团旗下有多家子公司商户，集团提出两项结算要求：一是不同业务类型要分别走不同的结算方式；二是同一业务类型下的商户要按不同批次和频率出款，其中重点商户要求当日结算，普通商户按固定周期结算。",
+      "question": "请说明为满足这两项要求，应在清算管理的结算侧分别配置哪些对象、每个对象解决哪一项要求，以及配置时需要预留的说明边界。",
+      "standard_answer": "第一项要求（不同业务类型走不同结算方式）：通过结算类型管理配置，定义不同业务类型对应的结算方式，并可查询与修改业务类型关联。第二项要求（同业务类型下按不同批次与频率出款）：通过结算组管理把商户按结算规则分组，将重点商户与普通商户分入不同结算组，再通过结算时间规则为各组设置不同的批次与频率，结算时间规则支持查询与编辑。边界说明：资料未给出结算周期的可选枚举值、结算时间的取值范围，也未规定结算组数量上限与商户跨组规则，涉及具体批次时点与频率数值时不得承诺。",
+      "rubric": [
+        {"point_id": "P1", "point": "指出第一项要求通过结算类型管理配置（定义业务类型对应的结算方式）", "points": 30, "must_have": true},
+        {"point_id": "P2", "point": "指出第二项要求通过结算组管理按结算规则分组、并以结算时间规则设置批次与频率", "points": 35, "must_have": true},
+        {"point_id": "P3", "point": "指出结算组支持添加与编辑、结算时间规则支持查询与编辑", "points": 15, "must_have": false},
+        {"point_id": "P4", "point": "指出结算周期枚举、结算时点、组数量上限等资料未规定，不得承诺", "points": 20, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1.5,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "三、清算管理 › 3.2 计费与结算参数",
+        "block_id": "BLK-SFT-024",
+        "snippet": "结算类型管理用于管理结算类型配置，定义不同业务类型对应的结算方式，支持查询与修改业务类型关联。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-scenario 高阶题，考结算侧配置的组合应用与边界声明；P4 为区分度点。"
+    }
+  ]
+}

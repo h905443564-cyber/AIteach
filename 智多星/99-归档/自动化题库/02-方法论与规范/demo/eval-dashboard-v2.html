@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>通联专属 Agent 专业度评测看板</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --line:#e5e7eb; --text:#111827; --muted:#6b7280; --cur:#2563eb; --base:#94a3b8; --up:#059669; --down:#dc2626; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif; font-size:14px; line-height:1.6; }
+  .wrap { max-width:1180px; margin:0 auto; padding:28px 20px 60px; }
+  header { display:flex; flex-wrap:wrap; align-items:flex-end; gap:16px; justify-content:space-between; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:13px; }
+  .badges { display:flex; gap:8px; flex-wrap:wrap; }
+  .badge { border:1px solid var(--line); background:#fff; color:var(--muted); padding:4px 10px; border-radius:999px; font-size:12px; white-space:nowrap; }
+  .badge.warn { border-color:#fcd34d; background:#fffbeb; color:#92400e; }
+  .toolbar { display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin:20px 0 16px; padding:14px 16px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+  .toolbar label { font-size:12px; color:var(--muted); display:block; margin-bottom:4px; }
+  select { appearance:none; border:1px solid var(--line); background:#fff; border-radius:8px; padding:8px 30px 8px 12px; font-size:14px; color:var(--text); cursor:pointer;
+    background-image:linear-gradient(45deg,transparent 50%,#6b7280 50%),linear-gradient(135deg,#6b7280 50%,transparent 50%);
+    background-position:calc(100% - 16px) 52%,calc(100% - 11px) 52%; background-size:5px 5px,5px 5px; background-repeat:no-repeat; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin-bottom:16px; }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .kpi .k { font-size:12px; color:var(--muted); }
+  .kpi .v { font-size:26px; font-weight:650; letter-spacing:-.5px; margin-top:2px; }
+  .kpi .d { font-size:12px; color:var(--muted); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:860px) { .grid2 { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .card h2 { font-size:14px; margin:0 0 2px; }
+  .card .hint { font-size:12px; color:var(--muted); margin-bottom:10px; }
+  canvas { width:100%; display:block; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { font-size:12px; color:var(--muted); font-weight:500; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .up { color:var(--up); } .down { color:var(--down); } .flat { color:var(--muted); }
+  .tag { font-size:11px; padding:2px 8px; border-radius:999px; background:#f3f4f6; color:var(--muted); }
+  .tag.l1 { background:#eff6ff; color:#1d4ed8; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--muted); margin-top:8px; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:middle; }
+  footer { margin-top:24px; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>通联专属 Agent 专业度评测看板</h1>
+      <div class="sub">标准答案案例库 · 跨版本模型质量评价 ｜ 基准集 bench-1.0（frozen 80% / holdout 20%）</div>
+    </div>
+    <div class="badges">
+      <span class="badge warn">权重待定（等权临时口径）</span>
+      <span class="badge">红线机制未启用</span>
+      <span class="badge">采分点制 · 满分 100</span>
+      <span class="badge">LLM-as-judge + 人工抽检 15%</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div><label>被测版本</label><select id="selCur"></select></div>
+    <div><label>对比基线</label><select id="selBase"></select></div>
+    <div style="margin-left:auto;font-size:12px;color:var(--muted)">题量 <b>240</b> 题 ｜ 判分一致性 <b>93%</b>（分差 ≤10 分占比，达标 ≥90%）</div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>一级维度雷达</h2>
+      <div class="hint">当前版本 vs 基线版本 ｜ 坐标轴 50–100（放大差异）</div>
+      <canvas id="radar" height="320"></canvas>
+      <div class="legend">
+        <span><i style="background:var(--cur)"></i><span id="lgCur">当前</span></span>
+        <span><i style="background:var(--base)"></i><span id="lgBase">基线</span></span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>版本趋势</h2>
+      <div class="hint">总分（等权）与各一级维度得分的历史走势</div>
+      <canvas id="trend" height="320"></canvas>
+      <div class="legend">
+        <span><i style="background:#111827"></i>总分</span>
+        <span><i style="background:#2563eb"></i>A 公司基础</span>
+        <span><i style="background:#10b981"></i>B 业务系统</span>
+        <span><i style="background:#f59e0b"></i>C 合规安全</span>
+        <span><i style="background:#8b5cf6"></i>D 服务交互</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h2>维度得分明细</h2>
+    <div class="hint">一级维度与二级维度质检得分（0–100）、环比 delta 与趋势</div>
+    <table id="dimTable"></table>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h2>回归预警</h2>
+    <div class="hint">上期得分 ≥ 阈值、本期显著下降的题目（需重点排查）</div>
+    <table id="regTable"></table>
+  </div>
+
+  <footer>
+    数据来源：<code>demo/示例案例库-评分样例-v2.json</code>、<code>demo/示例-版本评测报告-v2.md</code>（演示数据）<br/>
+    说明：权重尚未确定，总分暂按四维度等权计算，仅供趋势参考；红线判定未启用，合规维度按采分点正常计分。
+  </footer>
+</div>
+<script>
+/* ---------------- 演示数据 ---------------- */
+const VERSIONS = ["v2.1", "v2.2", "v2.3", "v2.4"];
+const L1 = {
+  v2.1: { A: 82.0, B: 71.5, C: 77.0, D: 72.0 },
+  v2.2: { A: 83.0, B: 73.8, C: 78.2, D: 73.5 },
+  v2.3: { A: 84.0, B: 76.2, C: 79.1, D: 76.5 },
+  v2.4: { A: 85.5, B: 82.9, C: 80.4, D: 84.0 }
+};
+const DIM_META = [
+  { code: "A", name: "公司基础认知", color: "#2563eb" },
+  { code: "B", name: "业务系统认知", color: "#10b981" },
+  { code: "C", name: "合规安全认知", color: "#f59e0b" },
+  { code: "D", name: "服务与交互专业度", color: "#8b5cf6" }
+];
+const L2_META = {
+  B1: { name: "收付通（SFT）", l1: "B" },
+  B2: { name: "收银宝（SYB）", l1: "B" },
+  B4: { name: "交易与清结算", l1: "B" },
+  B5: { name: "接口与联调", l1: "B" },
+  C2: { name: "反洗钱与商户准入", l1: "C" },
+  C3: { name: "风控与限额", l1: "C" },
+  D1: { name: "问题诊断与排障", l1: "D" },
+  D3: { name: "边界与不确定性处理", l1: "D" }
+};
+const L2 = {
+  v2.3: { B1: 74.8, B2: 78.0, B4: 80.5, B5: 72.5, C2: 80.5, C3: 77.0, D1: 75.0, D3: 80.0 },
+  v2.4: { B1: 83.6, B2: 82.1, B4: 79.0, B5: 79.0, C2: 79.2, C3: 82.5, D1: 84.5, D3: 88.0 }
+};
+const REGRESSION = [
+  { id: "Q-118", dim: "C2", name: "反洗钱与商户准入", prev: 95, cur: 70, note: "准入材料清单口径回答不完整，疑似被通用合规话术覆盖" },
+  { id: "Q-072", dim: "B4", name: "交易与清结算", prev: 90, cur: 78, note: "结算周期边界表述模糊" }
+];
+
+/* ---------------- 工具函数 ---------------- */
+const total = (v) => { const d = L1[v]; return (d.A + d.B + d.C + d.D) / 4; };
+const grade = (s) => (s >= 90 ? "优秀" : s >= 80 ? "良好" : s >= 70 ? "合格" : "不合格");
+const fmt = (n) => n.toFixed(1);
+const deltaText = (d) => (Math.abs(d) < 0.05 ? "持平" : (d > 0 ? "+" : "") + fmt(d));
+const deltaClass = (d) => (d > 2 ? "up" : d < -2 ? "down" : "flat");
+const strongest = (c) => DIM_META.map((d) => ({ code: d.code, name: d.name, val: c[d.code] })).sort((x, y) => y.val - x.val)[0];
+const weakest = (c) => DIM_META.map((d) => ({ code: d.code, name: d.name, val: c[d.code] })).sort((x, y) => x.val - y.val)[0];
+
+function fitCanvas(cv) {
+  const dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth || 520;
+  const h = parseInt(cv.getAttribute("height"), 10) || 320;
+  cv.width = Math.round(w * dpr);
+  cv.height = Math.round(h * dpr);
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  return { ctx, w, h };
+}
+
+/* ---------------- 雷达图 ---------------- */
+function drawRadar(cur, base) {
+  const cv = document.getElementById("radar");
+  const { ctx, w, h } = fitCanvas(cv);
+  const cx = w / 2, cy = h / 2 + 6;
+  const R = Math.min(w, h) / 2 - 56;
+  const MIN = 50, MAX = 100;
+  const n = DIM_META.length;
+  const angle = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / n;
+  const rOf = (v) => R * Math.max(0, Math.min(1, (v - MIN) / (MAX - MIN)));
+
+  ctx.strokeStyle = "#e5e7eb";
+  ctx.lineWidth = 1;
+  for (let g = MIN + 10; g <= MAX; g += 10) {
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const r = rOf(g), a = angle(i);
+      const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.stroke();
+  }
+  DIM_META.forEach((d, i) => {
+    const a = angle(i);
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + R * Math.cos(a), cy + R * Math.sin(a));
+    ctx.stroke();
+    const lx = cx + (R + 26) * Math.cos(a);
+    const ly = cy + (R + 26) * Math.sin(a);
+    ctx.fillStyle = "#374151";
+    ctx.font = "12px system-ui, sans-serif";
+    ctx.textAlign = Math.abs(Math.cos(a)) < 0.3 ? "center" : (Math.cos(a) > 0 ? "left" : "right");
+    ctx.fillText(d.code + " " + d.name, lx, ly + 4);
+  });
+  ctx.textAlign = "left";
+
+  const poly = (data, stroke, fill) => {
+    ctx.beginPath();
+    DIM_META.forEach((d, i) => {
+      const r = rOf(data[d.code]), a = angle(i);
+      const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  };
+  if (base) poly(base, "#94a3b8", "rgba(148,163,184,.16)");
+  poly(cur, "#2563eb", "rgba(37,99,235,.16)");
+  DIM_META.forEach((d, i) => {
+    const a = angle(i), r = rOf(cur[d.code]);
+    ctx.beginPath();
+    ctx.arc(cx + r * Math.cos(a), cy + r * Math.sin(a), 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = "#2563eb";
+    ctx.fill();
+  });
+}
+/* ---------------- 趋势图 ---------------- */
+function drawTrend() {
+  const cv = document.getElementById("trend");
+  const { ctx, w, h } = fitCanvas(cv);
+  const pad = { l: 42, r: 16, t: 16, b: 34 };
+  const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b;
+  const series = [
+    { key: "total", color: "#111827", get: (v) => total(v) },
+    ...DIM_META.map((d) => ({ key: d.code, color: d.color, get: (v) => L1[v][d.code] }))
+  ];
+  const all = series.flatMap((s) => VERSIONS.map(s.get));
+  const MIN = Math.floor((Math.min.apply(null, all) - 4) / 5) * 5;
+  const MAX = Math.ceil((Math.max.apply(null, all) + 4) / 5) * 5;
+  const X = (i) => pad.l + (VERSIONS.length === 1 ? iw / 2 : (i * iw) / (VERSIONS.length - 1));
+  const Y = (v) => pad.t + ih - ((v - MIN) / (MAX - MIN)) * ih;
+
+  ctx.font = "11px system-ui, sans-serif";
+  ctx.textAlign = "right";
+  const step = (MAX - MIN) / 4;
+  for (let v = MIN; v <= MAX + 0.001; v += step) {
+    ctx.strokeStyle = "#f1f3f5";
+    ctx.beginPath();
+    ctx.moveTo(pad.l, Y(v));
+    ctx.lineTo(w - pad.r, Y(v));
+    ctx.stroke();
+    ctx.fillStyle = "#9ca3af";
+    ctx.fillText(String(Math.round(v)), pad.l - 8, Y(v) + 4);
+  }
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#6b7280";
+  VERSIONS.forEach((v, i) => ctx.fillText(v, X(i), h - 12));
+
+  series.forEach((s) => {
+    ctx.beginPath();
+    VERSIONS.forEach((v, i) => {
+      const x = X(i), y = Y(s.get(v));
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = s.key === "total" ? 2.6 : 1.8;
+    ctx.stroke();
+    VERSIONS.forEach((v, i) => {
+      ctx.beginPath();
+      ctx.arc(X(i), Y(s.get(v)), s.key === "total" ? 4 : 3, 0, Math.PI * 2);
+      ctx.fillStyle = s.color;
+      ctx.fill();
+    });
+  });
+  ctx.textAlign = "left";
+}
+
+/* ---------------- 渲染 ---------------- */
+function render() {
+  const cur = document.getElementById("selCur").value;
+  const base = document.getElementById("selBase").value;
+  const c = L1[cur], b = L1[base];
+  const tc = total(cur), tb = total(base), dTot = tc - tb;
+
+  document.getElementById("lgCur").textContent = cur;
+  document.getElementById("lgBase").textContent = base + "（基线）";
+
+  const kpis = [
+    { k: "总分（等权）", v: fmt(tc), d: "等级 " + grade(tc) + " ｜ 权重待定", cls: "" },
+    { k: "环比基线 " + base, v: deltaText(dTot), d: "总分变化", cls: deltaClass(dTot) },
+    { k: "最强维度", v: strongest(c).code, d: strongest(c).name + " " + fmt(strongest(c).val), cls: "" },
+    { k: "最弱维度", v: weakest(c).code, d: weakest(c).name + " " + fmt(weakest(c).val), cls: "" },
+    { k: "题量", v: "240", d: "frozen 192 / holdout 48", cls: "" }
+  ];
+  document.getElementById("kpis").innerHTML = kpis.map((x) =>
+    '<div class="kpi"><div class="k">' + x.k + '</div><div class="v ' + x.cls + '">' + x.v + '</div><div class="d">' + x.d + '</div></div>'
+  ).join("");
+
+  let rows = '<thead><tr><th>维度</th><th>层级</th><th class="num">' + base + '</th><th class="num">' + cur + '</th><th class="num">Delta</th><th>趋势</th></tr></thead><tbody>';
+  DIM_META.forEach((d) => {
+    const dv = c[d.code] - b[d.code];
+    rows += '<tr><td><b>' + d.code + '</b> ' + d.name + '</td><td><span class="tag l1">一级</span></td>' +
+      '<td class="num">' + fmt(b[d.code]) + '</td><td class="num"><b>' + fmt(c[d.code]) + '</b></td>' +
+      '<td class="num ' + deltaClass(dv) + '">' + deltaText(dv) + '</td>' +
+      '<td class="' + deltaClass(dv) + '">' + (dv > 2 ? "提升" : dv < -2 ? "回归" : "持平") + '</td></tr>';
+  });
+  const l2cur = L2[cur] || {}, l2base = L2[base] || {};
+  Object.keys(L2_META).forEach((code) => {
+    const cv2 = l2cur[code], bv2 = l2base[code];
+    if (cv2 === undefined && bv2 === undefined) return;
+    const dv = (cv2 === undefined ? bv2 : cv2) - (bv2 === undefined ? cv2 : bv2);
+    rows += '<tr><td style="padding-left:26px">' + code + ' ' + L2_META[code].name + '</td><td><span class="tag">二级</span></td>' +
+      '<td class="num">' + (bv2 === undefined ? "—" : fmt(bv2)) + '</td>' +
+      '<td class="num">' + (cv2 === undefined ? "—" : fmt(cv2)) + '</td>' +
+      '<td class="num ' + deltaClass(dv) + '">' + deltaText(dv) + '</td>' +
+      '<td class="' + deltaClass(dv) + '">' + (dv > 2 ? "提升" : dv < -2 ? "回归" : "持平") + '</td></tr>';
+  });
+  rows += "</tbody>";
+  document.getElementById("dimTable").innerHTML = rows;
+
+  document.getElementById("regTable").innerHTML =
+    '<thead><tr><th>题目</th><th>维度</th><th class="num">上期</th><th class="num">本期</th><th class="num">降幅</th><th>原因初判</th></tr></thead><tbody>' +
+    REGRESSION.map((r) =>
+      '<tr><td><b>' + r.id + '</b></td><td>' + r.dim + ' ' + r.name + '</td>' +
+      '<td class="num">' + r.prev + '</td><td class="num">' + r.cur + '</td>' +
+      '<td class="num down">−' + (r.prev - r.cur) + '</td><td>' + r.note + '</td></tr>'
+    ).join("") + '</tbody>';
+
+  drawRadar(c, b);
+  drawTrend();
+}
+
+/* ---------------- 初始化 ---------------- */
+(function init() {
+  const selCur = document.getElementById("selCur");
+  const selBase = document.getElementById("selBase");
+  VERSIONS.forEach((v) => {
+    selCur.insertAdjacentHTML("beforeend", '<option value="' + v + '">' + v + '</option>');
+    selBase.insertAdjacentHTML("beforeend", '<option value="' + v + '">' + v + '</option>');
+  });
+  selCur.value = VERSIONS[VERSIONS.length - 1];
+  selBase.value = VERSIONS[VERSIONS.length - 2];
+  selCur.addEventListener("change", render);
+  selBase.addEventListener("change", render);
+  window.addEventListener("resize", render);
+  render();
+})();
+</script>
+</body>
+</html>

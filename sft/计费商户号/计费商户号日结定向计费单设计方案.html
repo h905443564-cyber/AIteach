@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>计费商户号日结定向计费单 - 设计方案</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary: #1a73e8; --primary-light: #4a90e2; --primary-dark: #0d47a1; --secondary: #34a853; --warning: #fbbc04; --danger: #ea4335; --purple: #9c27b0; --orange: #ff6d00; --teal: #00bcd4; --bg-light: #f8f9fa; --bg-card: #fff; --text-primary: #202124; --text-secondary: #5f6368; --border: #e8eaed; --shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: var(--bg-light); color: var(--text-primary); line-height: 1.6; }
+        .header { background: linear-gradient(135deg, #0d47a1 0%, #1a73e8 50%, #4a90e2 100%); color: white; padding: 50px 40px; text-align: center; }
+        .header h1 { font-size: 2.4rem; font-weight: 700; margin-bottom: 12px; }
+        .header p { font-size: 1.1rem; opacity: 0.95; max-width: 800px; margin: 0 auto; }
+        .header-tags { display: flex; justify-content: center; gap: 16px; margin-top: 20px; flex-wrap: wrap; }
+        .header-tag { background: rgba(255,255,255,0.2); padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; }
+        .container { max-width: 1300px; margin: 0 auto; padding: 40px 24px; }
+        .section { margin-bottom: 48px; }
+        .section-title { display: flex; align-items: center; gap: 12px; font-size: 1.6rem; font-weight: 600; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 3px solid var(--primary); }
+        .section-title i { color: var(--primary); font-size: 1.8rem; }
+        .card { background: var(--bg-card); border-radius: 14px; padding: 28px; box-shadow: var(--shadow); margin-bottom: 24px; }
+        .card h3 { color: var(--primary); font-size: 1.2rem; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+        .card p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.8; }
+        .compare-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+        .compare-card { background: var(--bg-card); border-radius: 14px; padding: 24px; box-shadow: var(--shadow); border-top: 4px solid var(--border); }
+        .compare-card.new { border-top-color: var(--primary); position: relative; }
+        .compare-card .badge { position: absolute; top: 12px; right: 12px; background: var(--primary); color: white; font-size: 0.7rem; padding: 2px 10px; border-radius: 10px; }
+        .compare-card h4 { font-size: 1.05rem; margin-bottom: 12px; }
+        .compare-card .label { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 4px; }
+        .compare-card .value { font-size: 0.95rem; font-weight: 500; margin-bottom: 10px; }
+        .compare-card ul { list-style: none; padding: 0; }
+        .compare-card li { padding: 4px 0; font-size: 0.85rem; color: var(--text-secondary); display: flex; align-items: flex-start; gap: 6px; }
+        .flow-container { background: var(--bg-card); border-radius: 14px; padding: 32px; box-shadow: var(--shadow); margin-bottom: 24px; }
+        .flow-title { text-align: center; font-size: 1.3rem; font-weight: 600; margin-bottom: 24px; }
+        .flow-diagram { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; }
+        .flow-step { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 110px; }
+        .flow-step-icon { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: white; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .flow-step-label { font-size: 0.85rem; font-weight: 600; text-align: center; }
+        .flow-step-desc { font-size: 0.75rem; color: var(--text-secondary); text-align: center; max-width: 120px; }
+        .flow-arrow { font-size: 1.4rem; color: var(--text-secondary); }
+        .step-1 .flow-step-icon { background: linear-gradient(135deg, #1a73e8, #4a90e2); }
+        .step-2 .flow-step-icon { background: linear-gradient(135deg, #9c27b0, #ba68c8); }
+        .step-3 .flow-step-icon { background: linear-gradient(135deg, #ff6d00, #ff9800); }
+        .step-4 .flow-step-icon { background: linear-gradient(135deg, #34a853, #66bb6a); }
+        .step-5 .flow-step-icon { background: linear-gradient(135deg, #00897b, #26a69a); }
+        .branch-flow { display: flex; flex-direction: column; gap: 16px; margin-top: 20px; }
+        .branch-row { display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 10px; }
+        .branch-row.success { background: #e8f5e9; border: 1px solid #a5d6a7; }
+        .branch-row.fail { background: #fce4ec; border: 1px solid #ef9a9a; }
+        .branch-icon { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: white; flex-shrink: 0; }
+        .branch-row.success .branch-icon { background: var(--secondary); }
+        .branch-row.fail .branch-icon { background: var(--danger); }
+        .branch-text strong { display: block; font-size: 0.95rem; margin-bottom: 2px; }
+        .branch-text span { font-size: 0.85rem; color: var(--text-secondary); }
+        .state-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+        .state-card { padding: 16px; border-radius: 10px; text-align: center; border: 2px solid; }
+        .state-card .state-icon { font-size: 2rem; margin-bottom: 8px; }
+        .state-card .state-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
+        .state-card .state-desc { font-size: 0.8rem; color: var(--text-secondary); }
+        .state-pending { border-color: var(--warning); background: #fffde7; }
+        .state-pending .state-icon { color: var(--warning); }
+        .state-processing { border-color: var(--primary); background: #e3f2fd; }
+        .state-processing .state-icon { color: var(--primary); }
+        .state-success { border-color: var(--secondary); background: #e8f5e9; }
+        .state-success .state-icon { color: var(--secondary); }
+        .state-failed { border-color: var(--danger); background: #fce4ec; }
+        .state-failed .state-icon { color: var(--danger); }
+        .state-void { border-color: var(--text-secondary); background: #f5f5f5; }
+        .state-void .state-icon { color: var(--text-secondary); }
+        .transition-list { display: flex; flex-direction: column; gap: 8px; margin-top: 20px; }
+        .transition-item { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 8px; background: #f8f9fa; font-size: 0.88rem; }
+        .transition-item .from, .transition-item .to { font-weight: 600; min-width: 80px; }
+        .transition-item .arrow { color: var(--primary); font-size: 1.2rem; }
+        .transition-item .condition { color: var(--text-secondary); font-size: 0.82rem; flex: 1; }
+        .data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+        .data-table thead { background: linear-gradient(135deg, #e3f2fd, #bbdefb); }
+        .data-table th { padding: 12px 14px; text-align: left; font-weight: 600; color: var(--primary-dark); border-bottom: 2px solid #90caf9; white-space: nowrap; }
+        .data-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+        .data-table tbody tr:hover { background: #f5f8ff; }
+        .field-name { font-family: 'Consolas', monospace; color: var(--primary); font-weight: 500; }
+        .field-type { font-family: 'Consolas', monospace; color: var(--purple); font-size: 0.82rem; }
+        .field-required { display: inline-block; background: var(--danger); color: white; font-size: 0.7rem; padding: 1px 6px; border-radius: 8px; margin-left: 4px; }
+        .field-optional { display: inline-block; background: var(--text-secondary); color: white; font-size: 0.7rem; padding: 1px 6px; border-radius: 8px; margin-left: 4px; }
+        .highlight-box { background: linear-gradient(135deg, #e8f5e9, #f1f8e9); border: 1px solid #a5d6a7; border-radius: 12px; padding: 20px 24px; margin-bottom: 24px; }
+        .highlight-box h4 { color: var(--secondary); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .highlight-box ul { list-style: none; padding: 0; }
+        .highlight-box li { padding: 4px 0; font-size: 0.9rem; color: var(--text-secondary); display: flex; align-items: flex-start; gap: 8px; }
+        .highlight-box li i { color: var(--secondary); margin-top: 3px; }
+        .highlight-box.warning { background: linear-gradient(135deg, #fff3e0, #fff8e1); border-color: #ffcc80; }
+        .highlight-box.warning h4 { color: var(--orange); }
+        .highlight-box.warning li i { color: var(--orange); }
+        .mock-ui { background: var(--bg-card); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+        .mock-toolbar { background: #f1f3f4; padding: 12px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); }
+        .mock-toolbar .mock-title { font-weight: 600; font-size: 1rem; flex: 1; }
+        .mock-btn { padding: 6px 16px; border-radius: 6px; font-size: 0.82rem; border: 1px solid var(--border); background: white; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+        .mock-btn.primary { background: var(--primary); color: white; border-color: var(--primary); }
+        .mock-filter { padding: 16px 20px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; border-bottom: 1px solid var(--border); }
+        .mock-filter-item { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; }
+        .mock-filter-item label { color: var(--text-secondary); white-space: nowrap; }
+        .mock-input { padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.85rem; min-width: 140px; }
+        .mock-select { padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.85rem; background: white; }
+        .mock-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+        .mock-table thead { background: #f8f9fa; }
+        .mock-table th { padding: 10px 14px; text-align: left; font-weight: 600; color: var(--text-secondary); border-bottom: 2px solid var(--border); white-space: nowrap; }
+        .mock-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+        .mock-table tbody tr:hover { background: #f5f8ff; }
+        .status-tag { display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: 0.78rem; font-weight: 500; }
+        .status-tag.success { background: #e8f5e9; color: #2e7d32; }
+        .status-tag.pending { background: #fff8e1; color: #f57f17; }
+        .status-tag.failed { background: #fce4ec; color: #c62828; }
+        .mock-pagination { padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; color: var(--text-secondary); border-top: 1px solid var(--border); }
+        .detail-panel { background: var(--bg-card); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; margin-top: 20px; }
+        .detail-header { padding: 20px 24px; background: linear-gradient(135deg, #e3f2fd, #f5f5f5); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
+        .detail-header h4 { font-size: 1.1rem; flex: 1; }
+        .detail-body { padding: 24px; }
+        .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .detail-field .df-label { font-size: 0.8rem; color: var(--text-secondary); }
+        .detail-field .df-value { font-size: 0.95rem; font-weight: 500; }
+        .detail-divider { grid-column: 1 / -1; height: 1px; background: var(--border); margin: 8px 0; }
+        .detail-section-title { grid-column: 1 / -1; font-size: 0.95rem; font-weight: 600; color: var(--primary); margin-top: 8px; display: flex; align-items: center; gap: 6px; }
+        @media (max-width: 768px) { .compare-grid, .state-grid, .detail-grid { grid-template-columns: 1fr; } .flow-diagram { flex-direction: column; } .flow-arrow { transform: rotate(90deg); } }
+    </style>
+</head>
+<body>
+<header class="header">
+    <div class="header-content">
+        <h1><i class="ri-receipt-line"></i> 计费商户号 · 日结定向计费单</h1>
+        <p>当计费商户号的手续费配置为日结时，日终自动生成定向计费单，从计费商户号自身余额扣收手续费</p>
+        <div class="header-tags">
+            <span class="header-tag"><i class="ri-calendar-check-line"></i> 日终结算</span>
+            <span class="header-tag"><i class="ri-arrow-down-circle-line"></i> 定向扣收</span>
+            <span class="header-tag"><i class="ri-shield-check-line"></i> 余额校验</span>
+            <span class="header-tag"><i class="ri-alarm-warning-line"></i> 欠费管控</span>
+        </div>
+    </div>
+</header>
+<div class="container">
+    <!-- 一、需求背景 -->
+    <section class="section">
+        <h2 class="section-title"><i class="ri-lightbulb-line"></i> 一、需求背景</h2>
+        <div class="card">
+            <h3><i class="ri-question-line"></i> 业务现状</h3>
+            <p>在现有计费商户号体系中，<strong>计费商户号（B）</strong>仅作为费率配置与归属的载体，不参与实际交易。当资金方商户号（A）在报文"自定义用户"字段上送计费商户号 B 后，交易手续费按 B 的费率配置计算。</p><br>
+            <p>当前<strong>日结模式</strong>下，日终按 B 的费率计费后，手续费<strong>从资金方商户号 A 的余额扣收</strong>，即手续费由 A 承担。但在部分业务场景中，平台方希望由<strong>计费商户号 B 自身承担手续费</strong>，而非转嫁给资金方 A。</p>
+        </div>
+        <div class="card">
+            <h3><i class="ri-focus-3-line"></i> 需求目标</h3>
+            <p>新增一种手续费扣收方式：若计费商户号 B 的手续费配置为<strong>日结</strong>，则在日终时自动生成一个<strong>定向计费单</strong>，直接从<strong>计费商户号 B 的余额</strong>扣收手续费。若 B 余额不足，则计费单标记为欠费/失败，等待后续补缴处理。</p>
+        </div>
+    </section>
+    <!-- 二、模式对比 -->
+    <section class="section">
+        <h2 class="section-title"><i class="ri-scales-3-line"></i> 二、手续费扣收模式对比</h2>
+        <div class="compare-grid">
+            <div class="compare-card" style="border-top-color:var(--text-secondary)">
+                <h4>原有日结（从 A 扣）</h4>
+                <div class="label">扣收方</div><div class="value">资金方商户号 A</div>
+                <div class="label">触发条件</div><div class="value">B 配置为日结</div>
+                <ul>
+                    <li><i class="ri-checkbox-circle-line" style="color:var(--secondary)"></i> 日终按 B 费率计费</li>
+                    <li><i class="ri-checkbox-circle-line" style="color:var(--secondary)"></i> 从 A 的商户余额扣减</li>
+                    <li><i class="ri-checkbox-circle-line" style="color:var(--secondary)"></i> 手续费由 A 承担</li>
+                    <li><i class="ri-close-circle-line" style="color:var(--danger)"></i> A 无法控制费率成本</li>
+                </ul>
+            </div>
+            <div class="compare-card new">
+                <span class="badge">新增</span>
+                <h4 style="color:var(--primary)"><i class="ri-arrow-down-circle-line"></i> 新日结（从 B 扣）</h4>
+                <div class="label">扣收方</div><div class="value" style="color:var(--primary)">计费商户号 B</div>
+                <div class="label">触发条件</div><div class="value">B 为计费商户号 + 日结</div>
+                <ul>
+                    <li><i class="ri-checkbox-circle-line" style="color:var(--secondary)"></i> 日终按 B 费率计费</li>
+                    <li><i class="ri-checkbox-circle-line" style="color:var(--secondary)"></i> 生成定向计费单</li>
+                    <li><i class="ri-checkbox-circle-line" style="color:var(--secondary)"></i> 从 B 的余额扣减</li>
+                    <li><i class="ri-checkbox-circle-line" style="color:var(--secondary)"></i> 手续费由 B（平台方）承担</li>
+                    <li><i class="ri-checkbox-circle-line" style="color:var(--secondary)"></i> B 余额不足则标记欠费</li>
+                </ul>
+            </div>
+            <div class="compare-card" style="border-top-color:var(--orange)">
+                <h4><i class="ri-calendar-2-line" style="color:var(--orange)"></i> 月结（线下结算）</h4>
+                <div class="label">扣收方</div><div class="value">平台方线下结算</div>
+                <div class="label">触发条件</div><div class="value">B 配置为月结</div>
+                <ul>
+                    <li><i class="ri-checkbox-circle-line" style="color:var(--secondary)"></i> 日终仅登记不计提</li>
+                    <li><i class="ri-checkbox-circle-line" style="color:var(--secondary)"></i> 月底出具应收报表</li>
+                    <li><i class="ri-checkbox-circle-line" style="color:var(--secondary)"></i> 平台方线下与 B 结算</li>
+                    <li><i class="ri-close-circle-line" style="color:var(--danger)"></i> 非自动化扣收</li>
+                </ul>
+            </div>
+        </div>
+        <div class="highlight-box">
+            <h4><i class="ri-lightbulb-flash-line"></i> 自动判定逻辑</h4>
+            <ul>
+                <li><i class="ri-arrow-right-line"></i> 无需额外配置开关。当"自定义用户"字段上送了计费商户号 B，且 B 的手续费周期配置为<strong>日结</strong>时，日终自动走「新日结（从 B 扣）」模式</li>
+                <li><i class="ri-arrow-right-line"></i> 判定依据：<strong>B 的商户类型 = 计费商户号</strong> + <strong>B 的扣收周期 = 日结</strong>，两个条件同时满足即触发</li>
+                <li><i class="ri-arrow-right-line"></i> 若 B 为月结配置，仍走原有月结线下结算流程，不受影响</li>
+            </ul>
+        </div>
+    </section>
+    <!-- 三、业务流程 -->
+    <section class="section">
+        <h2 class="section-title"><i class="ri-flow-chart"></i> 三、业务流程设计</h2>
+        <div class="flow-container">
+            <h3 class="flow-title">日终定向计费单处理流程</h3>
+            <div class="flow-diagram">
+                <div class="flow-step step-1"><div class="flow-step-icon"><i class="ri-time-line"></i></div><div class="flow-step-label">日终触发</div><div class="flow-step-desc">日终批处理启动</div></div>
+                <div class="flow-arrow"><i class="ri-arrow-right-line"></i></div>
+                <div class="flow-step step-2"><div class="flow-step-icon"><i class="ri-filter-3-line"></i></div><div class="flow-step-label">归集计费数据</div><div class="flow-step-desc">按 B 汇总当日手续费</div></div>
+                <div class="flow-arrow"><i class="ri-arrow-right-line"></i></div>
+                <div class="flow-step step-3"><div class="flow-step-icon"><i class="ri-calculator-line"></i></div><div class="flow-step-label">生成定向计费单</div><div class="flow-step-desc">创建计费单记录</div></div>
+                <div class="flow-arrow"><i class="ri-arrow-right-line"></i></div>
+                <div class="flow-step step-4"><div class="flow-step-icon"><i class="ri-wallet-3-line"></i></div><div class="flow-step-label">查询 B 余额</div><div class="flow-step-desc">校验可用余额</div></div>
+                <div class="flow-arrow"><i class="ri-arrow-right-line"></i></div>
+                <div class="flow-step step-5"><div class="flow-step-icon"><i class="ri-balance-scale-line"></i></div><div class="flow-step-label">余额判定</div><div class="flow-step-desc">余额 ≥ 计费金额？</div></div>
+            </div>
+            <div class="branch-flow">
+                <div class="branch-row success">
+                    <div class="branch-icon"><i class="ri-checkbox-circle-line"></i></div>
+                    <div class="branch-text"><strong>余额充足 → 扣收成功</strong><span>从 B 的可用余额中扣减计费金额，计费单状态更新为「已结算」，记录实际扣收时间和流水号。B 的账户明细新增一条"手续费扣收"记录。</span></div>
+                </div>
+                <div class="branch-row fail">
+                    <div class="branch-icon"><i class="ri-error-warning-line"></i></div>
+                    <div class="branch-text"><strong>余额不足 → 扣收失败</strong><span>计费单状态更新为「扣收失败」，记录失败原因。不冻结 B 的其他资金，不影响 A 的交易。该计费单进入欠费台账，等待运营人员后续处理（手动补缴或次日自动重试）。</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="flow-container">
+            <h3 class="flow-title">计费单生命周期状态流转</h3>
+            <div class="state-grid">
+                <div class="state-card state-pending"><div class="state-icon"><i class="ri-time-line"></i></div><div class="state-name">待处理</div><div class="state-desc">已生成，等待扣收</div></div>
+                <div class="state-card state-processing"><div class="state-icon"><i class="ri-loader-4-line"></i></div><div class="state-name">扣收中</div><div class="state-desc">正在执行余额扣减</div></div>
+                <div class="state-card state-success"><div class="state-icon"><i class="ri-checkbox-circle-line"></i></div><div class="state-name">已结算</div><div class="state-desc">扣收成功</div></div>
+                <div class="state-card state-failed"><div class="state-icon"><i class="ri-close-circle-line"></i></div><div class="state-name">扣收失败</div><div class="state-desc">余额不足，进入欠费</div></div>
+                <div class="state-card state-void"><div class="state-icon"><i class="ri-forbid-line"></i></div><div class="state-name">已作废</div><div class="state-desc">运营手动作废</div></div>
+            </div>
+            <div class="transition-list">
+                <div class="transition-item"><span class="from" style="color:var(--warning)">待处理</span><span class="arrow"><i class="ri-arrow-right-line"></i></span><span class="to" style="color:var(--primary)">扣收中</span><span class="condition">日终批处理开始执行余额校验</span></div>
+                <div class="transition-item"><span class="from" style="color:var(--primary)">扣收中</span><span class="arrow"><i class="ri-arrow-right-line"></i></span><span class="to" style="color:var(--secondary)">已结算</span><span class="condition">余额充足，扣收成功</span></div>
+                <div class="transition-item"><span class="from" style="color:var(--primary)">扣收中</span><span class="arrow"><i class="ri-arrow-right-line"></i></span><span class="to" style="color:var(--danger)">扣收失败</span><span class="condition">余额不足，扣收失败</span></div>
+                <div class="transition-item"><span class="from" style="color:var(--danger)">扣收失败</span><span class="arrow"><i class="ri-arrow-right-line"></i></span><span class="to" style="color:var(--primary)">扣收中</span><span class="condition">运营手动重试 或 次日日终自动重试</span></div>
+                <div class="transition-item"><span class="from" style="color:var(--warning)">待处理</span><span class="arrow"><i class="ri-arrow-right-line"></i></span><span class="to" style="color:var(--text-secondary)">已作废</span><span class="condition">运营人员手动作废（需审批）</span></div>
+            </div>
+        </div>
+    </section>
+    <!-- 四、数据模型 -->
+    <section class="section">
+        <h2 class="section-title"><i class="ri-database-2-line"></i> 四、数据模型设计</h2>
+        <div class="card">
+            <h3><i class="ri-table-line"></i> 定向计费单表 (billing_settlement_order)</h3>
+            <p style="margin-bottom:16px">记录每日每个计费商户号的定向扣收计费单，核心业务表。</p>
+            <div style="overflow-x:auto"><table class="data-table"><thead><tr><th>字段名</th><th>类型</th><th>必填</th><th>说明</th></tr></thead><tbody>
+                <tr><td><span class="field-name">id</span></td><td><span class="field-type">BIGINT</span></td><td><span class="field-required">必填</span></td><td>主键，自增</td></tr>
+                <tr><td><span class="field-name">order_no</span></td><td><span class="field-type">VARCHAR(32)</span></td><td><span class="field-required">必填</span></td><td>计费单号，全局唯一。规则：BSO + 日期(8位) + 流水号(8位)</td></tr>
+                <tr><td><span class="field-name">billing_merchant_no</span></td><td><span class="field-type">VARCHAR(20)</span></td><td><span class="field-required">必填</span></td><td>计费商户号（B），被扣收方</td></tr>
+                <tr><td><span class="field-name">billing_merchant_name</span></td><td><span class="field-type">VARCHAR(100)</span></td><td><span class="field-required">必填</span></td><td>计费商户号名称</td></tr>
+                <tr><td><span class="field-name">settlement_date</span></td><td><span class="field-type">DATE</span></td><td><span class="field-required">必填</span></td><td>结算日期（交易发生日期）</td></tr>
+                <tr><td><span class="field-name">generate_time</span></td><td><span class="field-type">DATETIME</span></td><td><span class="field-required">必填</span></td><td>计费单生成时间</td></tr>
+                <tr><td><span class="field-name">trade_count</span></td><td><span class="field-type">INT</span></td><td><span class="field-required">必填</span></td><td>关联交易笔数</td></tr>
+                <tr><td><span class="field-name">trade_total_amount</span></td><td><span class="field-type">DECIMAL(18,2)</span></td><td><span class="field-required">必填</span></td><td>关联交易总金额（分）</td></tr>
+                <tr><td><span class="field-name">fee_rate</span></td><td><span class="field-type">DECIMAL(10,6)</span></td><td><span class="field-required">必填</span></td><td>适用费率（B 的费率配置）</td></tr>
+                <tr><td><span class="field-name">fee_type</span></td><td><span class="field-type">VARCHAR(20)</span></td><td><span class="field-required">必填</span></td><td>计费方式：RATIO / FIXED / STEP</td></tr>
+                <tr><td><span class="field-name">fee_amount</span></td><td><span class="field-type">DECIMAL(18,2)</span></td><td><span class="field-required">必填</span></td><td>应扣手续费金额（分）</td></tr>
+                <tr><td><span class="field-name">actual_deduct_amount</span></td><td><span class="field-type">DECIMAL(18,2)</span></td><td><span class="field-optional">选填</span></td><td>实际扣收金额（分）</td></tr>
+                <tr><td><span class="field-name">status</span></td><td><span class="field-type">VARCHAR(20)</span></td><td><span class="field-required">必填</span></td><td>PENDING / PROCESSING / SUCCESS / FAILED / VOID</td></tr>
+                <tr><td><span class="field-name">b_balance_before</span></td><td><span class="field-type">DECIMAL(18,2)</span></td><td><span class="field-optional">选填</span></td><td>扣收前 B 的可用余额（分）</td></tr>
+                <tr><td><span class="field-name">b_balance_after</span></td><td><span class="field-type">DECIMAL(18,2)</span></td><td><span class="field-optional">选填</span></td><td>扣收后 B 的可用余额（分）</td></tr>
+                <tr><td><span class="field-name">deduct_time</span></td><td><span class="field-type">DATETIME</span></td><td><span class="field-optional">选填</span></td><td>实际扣收时间</td></tr>
+                <tr><td><span class="field-name">deduct_serial_no</span></td><td><span class="field-type">VARCHAR(32)</span></td><td><span class="field-optional">选填</span></td><td>扣收流水号</td></tr>
+                <tr><td><span class="field-name">fail_reason</span></td><td><span class="field-type">VARCHAR(200)</span></td><td><span class="field-optional">选填</span></td><td>失败原因</td></tr>
+                <tr><td><span class="field-name">retry_count</span></td><td><span class="field-type">INT</span></td><td><span class="field-required">必填</span></td><td>重试次数，初始 0</td></tr>
+                <tr><td><span class="field-name">max_retry</span></td><td><span class="field-type">INT</span></td><td><span class="field-required">必填</span></td><td>最大重试次数，默认 3</td></tr>
+                <tr><td><span class="field-name">next_retry_date</span></td><td><span class="field-type">DATE</span></td><td><span class="field-optional">选填</span></td><td>下次重试日期</td></tr>
+                <tr><td><span class="field-name">void_reason</span></td><td><span class="field-type">VARCHAR(200)</span></td><td><span class="field-optional">选填</span></td><td>作废原因</td></tr>
+                <tr><td><span class="field-name">operator</span></td><td><span class="field-type">VARCHAR(50)</span></td><td><span class="field-optional">选填</span></td><td>操作人</td></tr>
+                <tr><td><span class="field-name">created_at</span></td><td><span class="field-type">DATETIME</span></td><td><span class="field-required">必填</span></td><td>创建时间</td></tr>
+                <tr><td><span class="field-name">updated_at</span></td><td><span class="field-type">DATETIME</span></td><td><span class="field-required">必填</span></td><td>更新时间</td></tr>
+            </tbody></table></div>
+        </div>
+        <div class="card">
+            <h3><i class="ri-links-line"></i> 计费单明细表 (billing_settlement_detail)</h3>
+            <p style="margin-bottom:16px">记录每个计费单关联的原始交易明细，用于追溯和对账。</p>
+            <div style="overflow-x:auto"><table class="data-table"><thead><tr><th>字段名</th><th>类型</th><th>必填</th><th>说明</th></tr></thead><tbody>
+                <tr><td><span class="field-name">id</span></td><td><span class="field-type">BIGINT</span></td><td><span class="field-required">必填</span></td><td>主键</td></tr>
+                <tr><td><span class="field-name">order_no</span></td><td><span class="field-type">VARCHAR(32)</span></td><td><span class="field-required">必填</span></td><td>关联计费单号</td></tr>
+                <tr><td><span class="field-name">fund_merchant_no</span></td><td><span class="field-type">VARCHAR(20)</span></td><td><span class="field-required">必填</span></td><td>资金方商户号（A）</td></tr>
+                <tr><td><span class="field-name">trade_serial_no</span></td><td><span class="field-type">VARCHAR(32)</span></td><td><span class="field-required">必填</span></td><td>原始交易流水号</td></tr>
+                <tr><td><span class="field-name">trade_time</span></td><td><span class="field-type">DATETIME</span></td><td><span class="field-required">必填</span></td><td>交易时间</td></tr>
+                <tr><td><span class="field-name">trade_amount</span></td><td><span class="field-type">DECIMAL(18,2)</span></td><td><span class="field-required">必填</span></td><td>交易金额（分）</td></tr>
+                <tr><td><span class="field-name">trade_fee_amount</span></td><td><span class="field-type">DECIMAL(18,2)</span></td><td><span class="field-required">必填</span></td><td>该笔交易手续费（分）</td></tr>
+                <tr><td><span class="field-name">trade_type</span></td><td><span class="field-type">VARCHAR(20)</span></td><td><span class="field-required">必填</span></td><td>交易类型：COLLECT / PAY / PROTOCOL_PAY</td></tr>
+            </tbody></table></div>
+        </div>
+        <div class="card">
+            <h3><i class="ri-alarm-warning-line"></i> 欠费台账表 (billing_overdue_ledger)</h3>
+            <p style="margin-bottom:16px">记录扣收失败后的欠费情况，用于运营跟踪和催缴管理。</p>
+            <div style="overflow-x:auto"><table class="data-table"><thead><tr><th>字段名</th><th>类型</th><th>必填</th><th>说明</th></tr></thead><tbody>
+                <tr><td><span class="field-name">id</span></td><td><span class="field-type">BIGINT</span></td><td><span class="field-required">必填</span></td><td>主键</td></tr>
+                <tr><td><span class="field-name">order_no</span></td><td><span class="field-type">VARCHAR(32)</span></td><td><span class="field-required">必填</span></td><td>关联计费单号</td></tr>
+                <tr><td><span class="field-name">billing_merchant_no</span></td><td><span class="field-type">VARCHAR(20)</span></td><td><span class="field-required">必填</span></td><td>欠费商户号（B）</td></tr>
+                <tr><td><span class="field-name">overdue_amount</span></td><td><span class="field-type">DECIMAL(18,2)</span></td><td><span class="field-required">必填</span></td><td>欠费金额（分）</td></tr>
+                <tr><td><span class="field-name">overdue_date</span></td><td><span class="field-type">DATE</span></td><td><span class="field-required">必填</span></td><td>欠费发生日期</td></tr>
+                <tr><td><span class="field-name">status</span></td><td><span class="field-type">VARCHAR(20)</span></td><td><span class="field-required">必填</span></td><td>OVERDUE / RECOVERED / WRITTEN_OFF</td></tr>
+                <tr><td><span class="field-name">recover_time</span></td><td><span class="field-type">DATETIME</span></td><td><span class="field-optional">选填</span></td><td>补缴完成时间</td></tr>
+                <tr><td><span class="field-name">remark</span></td><td><span class="field-type">VARCHAR(500)</span></td><td><span class="field-optional">选填</span></td><td>备注</td></tr>
+            </tbody></table></div>
+        </div>
+    </section>
+    <!-- 五、管理页面 -->
+    <section class="section">
+        <h2 class="section-title"><i class="ri-layout-grid-line"></i> 五、管理页面设计</h2>
+        <div class="highlight-box warning">
+            <h4><i class="ri-map-pin-line"></i> 菜单位置</h4>
+            <ul>
+                <li><i class="ri-arrow-right-line"></i> 归属模块：<strong>清算管理 → 计费管理 → 定向计费单</strong></li>
+                <li><i class="ri-arrow-right-line"></i> 权限标识：billing_settlement_order_query / billing_settlement_order_retry / billing_settlement_order_void</li>
+            </ul>
+        </div>
+        <h3 style="margin-bottom:16px;font-size:1.1rem"><i class="ri-file-list-3-line" style="color:var(--primary)"></i> 5.1 定向计费单列表</h3>
+        <div class="mock-ui">
+            <div class="mock-toolbar">
+                <span class="mock-title"><i class="ri-receipt-line"></i> 定向计费单管理</span>
+                <button class="mock-btn"><i class="ri-download-line"></i> 导出</button>
+                <button class="mock-btn primary"><i class="ri-search-line"></i> 查询</button>
+            </div>
+            <div class="mock-filter">
+                <div class="mock-filter-item"><label>计费商户号：</label><input class="mock-input" placeholder="请输入商户号"></div>
+                <div class="mock-filter-item"><label>结算日期：</label><input class="mock-input" type="date" value="2026-09-01"><span>~</span><input class="mock-input" type="date" value="2026-09-28"></div>
+                <div class="mock-filter-item"><label>状态：</label><select class="mock-select"><option>全部</option><option>待处理</option><option>扣收中</option><option>已结算</option><option>扣收失败</option><option>已作废</option></select></div>
+                <div class="mock-filter-item"><label>计费单号：</label><input class="mock-input" placeholder="BSO..."></div>
+            </div>
+            <div style="overflow-x:auto"><table class="mock-table"><thead><tr>
+                <th>计费单号</th><th>计费商户号</th><th>结算日期</th><th>交易笔数</th><th>交易总金额</th><th>费率</th><th>应扣手续费</th><th>实扣金额</th><th>状态</th><th>操作</th>
+            </tr></thead><tbody>
+                <tr><td style="font-family:monospace;color:var(--primary)">BSO2026092800000001</td><td>M100002</td><td>2026-09-28</td><td>156</td><td>¥523,600.00</td><td>0.60%</td><td style="font-weight:600;color:var(--danger)">¥3,141.60</td><td style="font-weight:600;color:var(--secondary)">¥3,141.60</td><td><span class="status-tag success">已结算</span></td><td><a href="#" style="color:var(--primary);text-decoration:none">详情</a></td></tr>
+                <tr><td style="font-family:monospace;color:var(--primary)">BSO2026092800000002</td><td>M100003</td><td>2026-09-28</td><td>89</td><td>¥215,800.00</td><td>0.50%</td><td style="font-weight:600;color:var(--danger)">¥1,079.00</td><td style="color:var(--text-secondary)">—</td><td><span class="status-tag failed">扣收失败</span></td><td><a href="#" style="color:var(--primary);text-decoration:none">详情</a> <a href="#" style="color:var(--secondary);text-decoration:none">重试</a> <a href="#" style="color:var(--danger);text-decoration:none">作废</a></td></tr>
+                <tr><td style="font-family:monospace;color:var(--primary)">BSO2026092800000003</td><td>M100004</td><td>2026-09-28</td><td>312</td><td>¥1,087,200.00</td><td>0.38%</td><td style="font-weight:600;color:var(--danger)">¥4,131.36</td><td style="font-weight:600;color:var(--secondary)">¥4,131.36</td><td><span class="status-tag success">已结算</span></td><td><a href="#" style="color:var(--primary);text-decoration:none">详情</a></td></tr>
+                <tr><td style="font-family:monospace;color:var(--primary)">BSO2026092700000005</td><td>M100003</td><td>2026-09-27</td><td>72</td><td>¥186,400.00</td><td>0.50%</td><td style="font-weight:600;color:var(--danger)">¥932.00</td><td style="color:var(--text-secondary)">—</td><td><span class="status-tag pending">待处理</span></td><td><a href="#" style="color:var(--primary);text-decoration:none">详情</a> <a href="#" style="color:var(--danger);text-decoration:none">作废</a></td></tr>
+            </tbody></table></div>
+            <div class="mock-pagination"><span>共 128 条记录，每页 20 条</span><span>< 1 2 3 4 5 6 7 ></span></div>
+        </div>
+        <h3 style="margin:32px 0 16px;font-size:1.1rem"><i class="ri-file-info-line" style="color:var(--primary)"></i> 5.2 计费单详情</h3>
+        <div class="detail-panel">
+            <div class="detail-header">
+                <i class="ri-receipt-line" style="font-size:1.5rem;color:var(--primary)"></i>
+                <h4>计费单详情 — BSO2026092800000002</h4>
+                <span class="status-tag failed">扣收失败</span>
+            </div>
+            <div class="detail-body">
+                <div class="detail-grid">
+                    <div class="detail-section-title"><i class="ri-information-line"></i> 基本信息</div>
+                    <div class="detail-field"><span class="df-label">计费单号</span><span class="df-value" style="font-family:monospace">BSO2026092800000002</span></div>
+                    <div class="detail-field"><span class="df-label">生成时间</span><span class="df-value">2026-09-28 23:30:15</span></div>
+                    <div class="detail-field"><span class="df-label">计费商户号</span><span class="df-value">M100003</span></div>
+                    <div class="detail-field"><span class="df-label">商户名称</span><span class="df-value">XX科技有限公司（计费户）</span></div>
+                    <div class="detail-field"><span class="df-label">结算日期</span><span class="df-value">2026-09-28</span></div>
+                    <div class="detail-field"><span class="df-label">重试次数</span><span class="df-value">1 / 3</span></div>
+                    <div class="detail-divider"></div>
+                    <div class="detail-section-title"><i class="ri-money-cny-circle-line"></i> 计费信息</div>
+                    <div class="detail-field"><span class="df-label">关联交易笔数</span><span class="df-value">89 笔</span></div>
+                    <div class="detail-field"><span class="df-label">关联交易总金额</span><span class="df-value">¥215,800.00</span></div>
+                    <div class="detail-field"><span class="df-label">适用费率</span><span class="df-value">0.50%</span></div>
+                    <div class="detail-field"><span class="df-label">计费方式</span><span class="df-value">按比例（RATIO）</span></div>
+                    <div class="detail-field"><span class="df-label">应扣手续费</span><span class="df-value" style="color:var(--danger);font-size:1.1rem">¥1,079.00</span></div>
+                    <div class="detail-field"><span class="df-label">实际扣收金额</span><span class="df-value" style="color:var(--text-secondary)">—</span></div>
+                    <div class="detail-divider"></div>
+                    <div class="detail-section-title"><i class="ri-wallet-3-line"></i> 余额与扣收</div>
+                    <div class="detail-field"><span class="df-label">扣收前 B 余额</span><span class="df-value">¥680.00</span></div>
+                    <div class="detail-field"><span class="df-label">扣收后 B 余额</span><span class="df-value" style="color:var(--text-secondary)">—（未扣收）</span></div>
+                    <div class="detail-field"><span class="df-label">扣收时间</span><span class="df-value" style="color:var(--text-secondary)">—</span></div>
+                    <div class="detail-field"><span class="df-label">扣收流水号</span><span class="df-value" style="color:var(--text-secondary)">—</span></div>
+                    <div class="detail-field"><span class="df-label">失败原因</span><span class="df-value" style="color:var(--danger)">余额不足（余额 ¥680.00 < 应扣 ¥1,079.00）</span></div>
+                    <div class="detail-field"><span class="df-label">下次重试日期</span><span class="df-value">2026-09-29</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- 六、异常处理 -->
+    <section class="section">
+        <h2 class="section-title"><i class="ri-alarm-warning-line"></i> 六、异常处理与重试机制</h2>
+        <div class="card">
+            <h3><i class="ri-restart-line"></i> 自动重试策略</h3>
+            <p style="margin-bottom:12px">扣收失败的计费单采用「次日自动重试 + 手动重试」双通道策略：</p>
+            <div style="overflow-x:auto"><table class="data-table"><thead><tr><th>策略项</th><th>说明</th></tr></thead><tbody>
+                <tr><td><strong>自动重试</strong></td><td>日终批处理时，自动扫描 status=FAILED 且 retry_count < max_retry 且 next_retry_date ≤ 当日 的计费单，纳入当日扣收批次</td></tr>
+                <tr><td><strong>手动重试</strong></td><td>运营人员在管理页面点击「重试」按钮，手动触发扣收（需权限：billing_settlement_order_retry）</td></tr>
+                <tr><td><strong>最大重试次数</strong></td><td>默认 3 次（含首次扣收），超过后状态保持 FAILED，需运营人工介入</td></tr>
+                <tr><td><strong>超限处理</strong></td><td>超过最大重试次数后，计费单进入欠费台账，运营可选择：① 手动充值 B 后重试 ② 作废该计费单 ③ 线下催收后手动标记已补缴</td></tr>
+            </tbody></table></div>
+        </div>
+        <div class="highlight-box warning">
+            <h4><i class="ri-error-warning-line"></i> 关键约束</h4>
+            <ul>
+                <li><i class="ri-close-circle-line"></i> 扣收失败<strong>不影响</strong>资金方商户号 A 的交易，A 的交易正常处理</li>
+                <li><i class="ri-close-circle-line"></i> 扣收失败<strong>不冻结</strong> B 的其他资金，B 可继续接收后续计费单</li>
+                <li><i class="ri-close-circle-line"></i> 同一计费商户号同一天只生成<strong>一张</strong>汇总计费单，不逐笔生成</li>
+                <li><i class="ri-close-circle-line"></i> 计费单一旦生成，金额<strong>不可修改</strong>，仅支持作废（需审批）</li>
+            </ul>
+        </div>
+    </section>
+</div>
+</body>
+</html>

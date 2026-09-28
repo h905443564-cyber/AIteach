@@ -1,0 +1,157 @@
+{
+  "shard": "09-新增题目-batch-A4",
+  "batch": "A",
+  "module_scope": "概览",
+  "case_lib_version": "2.1.0",
+  "question_id_range": "Q-050 ~ Q-054",
+  "knowledge_covered": ["K-005", "K-006"],
+  "questions": [
+    {
+      "question_id": "Q-050",
+      "knowledge_id": "K-005",
+      "knowledge_ids": ["K-005"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "short_answer",
+      "difficulty": "intermediate",
+      "question": "收付通运营端管理平台中，一笔交易的资金与数据在模块之间是如何流动的？请写出资料给出的数据流向链路，并说明交易结果的两条并行出口分别是什么。",
+      "standard_answer": "数据流向链路为：商户发起 → 收付通平台 → 银行/渠道 → 报表统计、清算结算、结果返回。交易结果有两条并行出口：一是进入清算结算产生资金动作，二是进入报表统计形成分析数据。",
+      "rubric": [
+        {"point_id": "P1", "point": "答出数据流向链路：商户发起 → 收付通平台 → 银行/渠道 → 报表统计、清算结算、结果返回", "points": 55, "must_have": true},
+        {"point_id": "P2", "point": "指出交易结果并行进入清算结算（资金动作）与报表统计（分析数据）两条出口", "points": 45, "must_have": true, "acceptable_variants": ["资金侧与数据侧两条出口并行"]}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "概览 › 功能模块关系 / 数据流向",
+        "block_id": "BLK-SFT-005",
+        "snippet": "数据流向链路为：商户发起 → 收付通平台 → 银行/渠道 → 报表统计、清算结算、结果返回。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-process 中阶题，聚焦数据流向与双出口，与模块协同关系题区分。"
+    },
+    {
+      "question_id": "Q-051",
+      "knowledge_id": "K-006",
+      "knowledge_ids": ["K-006"],
+      "dimension_l1": "C",
+      "dimension_l2": "C2",
+      "question_type": "short_answer",
+      "difficulty": "basic",
+      "question": "收付通运营端管理平台在多级审批机制上具备若干项特色。请列出这些审批特色。",
+      "standard_answer": "四项审批特色：一是支持个性化审核配置，可按商户类型设置不同的审批流程；二是支持 ABC 专属模式，针对特定银行渠道走独立审批流程；三是支持批量审核以提高运营效率；四是支持服务修改审批，对关键参数变更实施多级管控。",
+      "rubric": [
+        {"point_id": "P1", "point": "答出个性化审核配置（按商户类型设置不同流程）", "points": 25, "must_have": true},
+        {"point_id": "P2", "point": "答出 ABC 专属模式（特定银行渠道独立审批流程）", "points": 25, "must_have": true},
+        {"point_id": "P3", "point": "答出批量审核", "points": 25, "must_have": false},
+        {"point_id": "P4", "point": "答出服务修改审批（关键参数变更多级管控）", "points": 25, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "概览 › 多级审批机制 › 审批特色说明",
+        "block_id": "BLK-SFT-006",
+        "snippet": "资料归纳的审批特色有四项：一是支持个性化审核配置，可按商户类型设置不同的审批流程；二是支持 ABC 专属模式，即针对特定银行渠道走独立审批流程；三是支持批量审核以提高运营效率；四是支持服务修改审批，对关键参数变更实施多级管控。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-rule 基础题，考审批特色四项；与四级审批环节题分设，不重复。"
+    },
+    {
+      "question_id": "Q-052",
+      "knowledge_id": "K-006",
+      "knowledge_ids": ["K-006"],
+      "dimension_l1": "C",
+      "dimension_l2": "C2",
+      "question_type": "short_answer",
+      "difficulty": "intermediate",
+      "question": "收付通运营端管理平台的四项审批特色分别面向哪类管理诉求？请说明它们在「新商户准入」与「存量商户变更」两类场景中的分工。",
+      "standard_answer": "前两项（个性化审核配置、ABC 专属模式）与第三项（批量审核）面向新商户准入的效率与差异化：个性化审核配置按商户类型设置不同流程，ABC 专属模式为特定银行渠道走独立审批流程，批量审核用于提高运营效率。第四项（服务修改审批）面向存量商户变更的合规管控，对关键参数变更实施多级管控。二者共同构成平台的准入门槛与变更闸门。",
+      "rubric": [
+        {"point_id": "P1", "point": "指出前三项面向新商户准入，分别解决流程差异化、特定银行渠道独立流程与批量效率", "points": 50, "must_have": true},
+        {"point_id": "P2", "point": "指出服务修改审批面向存量商户的关键参数变更管控", "points": 35, "must_have": true},
+        {"point_id": "P3", "point": "归纳二者共同构成准入门槛与变更闸门", "points": 15, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "概览 › 多级审批机制 › 审批特色说明",
+        "block_id": "BLK-SFT-006",
+        "snippet": "前三项面向「新商户准入」的效率与差异化，第四项面向「存量商户变更」的合规管控，二者共同构成平台的核心准入门槛与变更闸门。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-compare 中阶题，考四项特色的用途分工，属组织类命题。"
+    },
+    {
+      "question_id": "Q-053",
+      "knowledge_id": "K-006",
+      "knowledge_ids": ["K-006"],
+      "dimension_l1": "C",
+      "dimension_l2": "C2",
+      "question_type": "decision",
+      "difficulty": "intermediate",
+      "question": "有人提出：收付通运营端管理平台的「服务修改审批」只在商户首次开通时使用，商户开通后修改参数不再走审批。请判断该说法是否符合资料口径，并说明理由。",
+      "standard_answer": "不符合。服务修改审批面向的是存量商户的关键参数变更，对关键参数变更实施多级管控；商户首次开通对应的是服务开通审批。两类审批入口不同，修改类审批在商户开通后仍会持续使用。",
+      "rubric": [
+        {"point_id": "P1", "point": "判断为不符合资料口径", "points": 30, "must_have": true},
+        {"point_id": "P2", "point": "说明服务修改审批面向存量商户的关键参数变更、实施多级管控", "points": 45, "must_have": true, "acceptable_variants": ["修改类审批用于开通后的参数变更"]},
+        {"point_id": "P3", "point": "指出商户首次开通对应的是服务开通审批，两类入口不同", "points": 25, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "概览 › 多级审批机制 › 审批特色说明",
+        "block_id": "BLK-SFT-006",
+        "snippet": "四是支持服务修改审批，对关键参数变更实施多级管控。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-rule 中阶判断题，区分开通审批与修改审批的适用范围。"
+    },
+    {
+      "question_id": "Q-054",
+      "knowledge_id": "K-006",
+      "knowledge_ids": ["K-006", "K-019"],
+      "dimension_l1": "C",
+      "dimension_l2": "C2",
+      "question_type": "scenario",
+      "difficulty": "advanced",
+      "context": "某支付机构同时遇到两件事：一是某家银行渠道要求其旗下商户走一套独立的审批安排；二是已上线商户申请调整手续费费率，且该批次共有八十家商户需要做同样的调整。运营负责人要求对两件事分别给出符合平台机制的办理路径。",
+      "question": "请分别说明这两件事应如何办理，并说明所依据的审批机制特色。",
+      "standard_answer": "第一件事：该银行渠道的商户应走 ABC 专属模式，即针对特定银行渠道的独立审批流程；同时可按商户类型使用个性化审核配置设置差异化审批流程。第二件事：商户手续费费率属关键参数变更，应走服务修改审批，对关键参数变更实施多级管控；由于涉及八十家商户的同类调整，可采用批量变更参数（建议先小范围测试）并结合批量审核提高效率。",
+      "rubric": [
+        {"point_id": "P1", "point": "指出第一件事适用 ABC 专属模式（特定银行渠道独立审批流程）", "points": 30, "must_have": true},
+        {"point_id": "P2", "point": "指出第二件事属关键参数变更，应走服务修改审批的多级管控", "points": 30, "must_have": true},
+        {"point_id": "P3", "point": "提出批量变更参数 / 批量审核以提高效率，并建议先小范围测试", "points": 25, "must_have": false},
+        {"point_id": "P4", "point": "补充说明个性化审核配置可按商户类型设置不同流程", "points": 15, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1.5,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "概览 › 多级审批机制 › 审批特色说明",
+        "block_id": "BLK-SFT-006",
+        "snippet": "二是支持 ABC 专属模式，即针对特定银行渠道走独立审批流程；三是支持批量审核以提高运营效率"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-scenario 高阶题，双事件推演，跨 K-006 与 K-019；P3 需结合批量变更参数的提示。"
+    }
+  ]
+}

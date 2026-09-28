@@ -1,0 +1,71 @@
+{
+  "shard": "09-新增题目-batch-A14",
+  "batch": "A",
+  "module_scope": "客户管理",
+  "case_lib_version": "2.1.0",
+  "question_id_range": "Q-090 ~ Q-091",
+  "knowledge_covered": ["K-019", "K-020"],
+  "questions": [
+    {
+      "question_id": "Q-090",
+      "knowledge_id": "K-019",
+      "knowledge_ids": ["K-019", "K-017"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "scenario",
+      "difficulty": "intermediate",
+      "context": "某商户提出两项诉求：一是把结算周期由当前方案调整为另一套方案；二是新增一家银行的结算账户用于后续收款资金结算。",
+      "question": "请说明这两项诉求分别对应客户信息管理中的哪些配置、配置作用是什么，以及办理时需要注意的生效条件。",
+      "standard_answer": "第一项对应账户结算规则：用于配置结算周期、结算方式、到账时间，需与结算组配合使用以实现灵活的结算策略。第二项对应银行账户信息：用于管理商户的结算银行账户，支持账户新增、编辑、查看，允许配置多家银行结算账户，并可修改银行账户验证状态。生效条件：银行账户信息与账户结算规则的调整均属需审批后生效的配置，未经审核确认不得作为已生效口径；此外银行账户验证状态会影响账户可用性，需一并处理。",
+      "rubric": [
+        {"point_id": "P1", "point": "指出结算周期调整对应账户结算规则（结算周期、结算方式、到账时间，需与结算组配合使用）", "points": 35, "must_have": true},
+        {"point_id": "P2", "point": "指出新增结算银行对应银行账户信息（支持账户新增、编辑、查看，允许配置多家银行结算账户，可修改验证状态）", "points": 35, "must_have": true},
+        {"point_id": "P3", "point": "说明两项调整均需审批后生效，未经审核确认不得作为已生效口径", "points": 30, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1.5,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "二、客户管理 › 2.1 客户信息管理",
+        "block_id": "BLK-SFT-016",
+        "snippet": "账户结算规则用于配置结算周期、结算方式、到账时间等，需与结算组配合使用以实现灵活的结算策略。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-scenario 中阶题，双诉求定位到具体配置项并衔接审批口径。"
+    },
+    {
+      "question_id": "Q-091",
+      "knowledge_id": "K-020",
+      "knowledge_ids": ["K-020"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "scenario",
+      "difficulty": "intermediate",
+      "context": "某商户反馈其新装的 POS 终端频繁报通讯异常，运营人员需要按平台提示的排查顺序处理，而不是直接删除终端重新添加。",
+      "question": "请说明运营人员应按什么顺序排查，以及可执行哪些终端管理操作来解决通讯异常。",
+      "standard_answer": "排查顺序：终端报错或通讯异常时，应先核实终端是否已添加、通讯信息是否正确，再执行后续处置。可执行的操作：终端管理覆盖 POS 终端的查询、添加、更新、删除、激活与批量启用，并支持更新终端通讯信息与联机初始化；确认为通讯信息问题后可执行更新终端通讯信息，必要时执行联机初始化。前置条件：终端激活前须确保终端已正确添加并配置通讯信息。",
+      "rubric": [
+        {"point_id": "P1", "point": "说明排查顺序：先核实终端是否已添加、通讯信息是否正确", "points": 40, "must_have": true},
+        {"point_id": "P2", "point": "指出可执行更新终端通讯信息或联机初始化来处置", "points": 30, "must_have": true},
+        {"point_id": "P3", "point": "指出终端管理操作范围含查询、添加、更新、删除、激活与批量启用", "points": 20, "must_have": false},
+        {"point_id": "P4", "point": "指出终端激活前须确保已正确添加并配置通讯信息", "points": 10, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1.5,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "二、客户管理 › 2.4 其他客户功能",
+        "block_id": "BLK-SFT-021",
+        "snippet": "终端报错或通讯异常时应先核实终端是否已添加、通讯信息是否正确，再执行更新终端通讯信息或联机初始化。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-exception 中阶场景题，考终端异常的排查顺序；与既有题侧重点不同（本题考异常处置顺序）。"
+    }
+  ]
+}

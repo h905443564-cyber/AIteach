@@ -1,0 +1,129 @@
+{
+  "shard": "09-新增题目-batch-A3",
+  "batch": "A",
+  "module_scope": "概览",
+  "case_lib_version": "2.1.0",
+  "question_id_range": "Q-046 ~ Q-049",
+  "knowledge_covered": ["K-004"],
+  "questions": [
+    {
+      "question_id": "Q-046",
+      "knowledge_id": "K-004",
+      "knowledge_ids": ["K-004"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "short_answer",
+      "difficulty": "basic",
+      "question": "新商户接入收付通运营端管理平台需要经过客户入网流程。请按资料给出的精简节点写出该流程的各个环节及其先后顺序。",
+      "standard_answer": "客户入网流程依次为：资料录入 → 分公司审核 → 行业审核 → 风控审核 → 运营开通。",
+      "rubric": [
+        {"point_id": "P1", "point": "答出资料录入为起始环节", "points": 20, "must_have": true},
+        {"point_id": "P2", "point": "答出分公司审核、行业审核、风控审核三个审核环节且顺序正确", "points": 50, "must_have": true},
+        {"point_id": "P3", "point": "答出运营开通为末环节", "points": 30, "must_have": true}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "概览 › 系统概述 › 典型业务场景 / 核心业务流程",
+        "block_id": "BLK-SFT-003",
+        "snippet": "客户入网流程为「资料录入 → 分公司审核 → 行业审核 → 风控审核 → 运营开通」"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-process 基础题，考客户入网主流程节点顺序；与交易主流程题分层设置，不重复。"
+    },
+    {
+      "question_id": "Q-047",
+      "knowledge_id": "K-004",
+      "knowledge_ids": ["K-004"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "decision",
+      "difficulty": "intermediate",
+      "question": "资料在描述客户入网链路时，曾分别使用「行业审核」与「行业复审」两种叫法。请判断这两种表述是否构成口径冲突，并说明理由。",
+      "standard_answer": "不构成冲突。资料对同一环节存在「行业审核」与「行业复审」等不同颗粒度的表述，属同一主流程的不同颗粒度或不同表述方式，不视为矛盾口径；入网流程的实质环节为分公司审核、行业审核（复审）、风控审核、运营开通。",
+      "rubric": [
+        {"point_id": "P1", "point": "判断为不构成口径冲突", "points": 30, "must_have": true},
+        {"point_id": "P2", "point": "说明两种表述指向同一主流程中的同一环节，属不同颗粒度或不同叫法", "points": 45, "must_have": true, "acceptable_variants": ["属于同一流程环节的不同表述，不是数据矛盾"]},
+        {"point_id": "P3", "point": "复述入网流程的实质环节顺序（分公司审核 → 行业审核 → 风控审核 → 运营开通）", "points": 25, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "概览 › 系统概述 › 典型业务场景 / 核心业务流程",
+        "block_id": "BLK-SFT-003",
+        "snippet": "两套描述对同一环节存在不同表述（如「行业审核」与「行业复审」、「运营开通」在场景链路中位于签约配置之前），属同一主流程的不同颗粒度，不视为矛盾。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-exception 中阶判断题，考口径辨析；与「11 vs 10 模块」冲突题区分开。"
+    },
+    {
+      "question_id": "Q-048",
+      "knowledge_id": "K-004",
+      "knowledge_ids": ["K-004", "K-005"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "short_answer",
+      "difficulty": "intermediate",
+      "question": "资料既给出了两条精简主流程，也给出了四条较长的典型业务场景链路。请说明两条主流程分别是什么，并指出场景链路相对主流程多出了哪些环节。",
+      "standard_answer": "两条主流程为：交易处理流程——交易提交 → 风控校验 → 路由选择 → 渠道处理 → 结果返回；客户入网流程——资料录入 → 分公司审核 → 行业审核 → 风控审核 → 运营开通。相对主流程，完整场景链路多出的环节为：交易处理链路在结果返回后继续延伸到清算结算与对账确认；客户入网链路在运营开通前后还包含签约配置、渠道对接与上线运营。",
+      "rubric": [
+        {"point_id": "P1", "point": "答出交易处理主流程五环节且顺序正确", "points": 30, "must_have": true},
+        {"point_id": "P2", "point": "答出客户入网主流程五环节且顺序正确", "points": 30, "must_have": true},
+        {"point_id": "P3", "point": "指出交易场景链路多出清算结算与对账确认", "points": 20, "must_have": false},
+        {"point_id": "P4", "point": "指出入网场景链路多出签约配置、渠道对接与上线运营", "points": 20, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "概览 › 系统概述 › 典型业务场景 / 核心业务流程",
+        "block_id": "BLK-SFT-003",
+        "snippet": "交易处理流程为「交易提交 → 风控校验 → 路由选择 → 渠道处理 → 结果返回」"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-compare 中阶题，考主流程与场景链路的颗粒度差异，属易混点辨析。"
+    },
+    {
+      "question_id": "Q-049",
+      "knowledge_id": "K-004",
+      "knowledge_ids": ["K-004", "K-007"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "scenario",
+      "difficulty": "advanced",
+      "context": "一位新接入的商户今天上午完成开通并发起了首笔收款，其结算资金尚未到账。运营人员需要向该商户完整解释从入网到资金到账的端到端链路，同时说明哪些环节的时效资料并没有给出承诺。",
+      "question": "请描述该商户从提交资料到资金结算到账所经过的完整链路节点，并指出资料未规定时效或数值的环节。",
+      "standard_answer": "入网段链路：提交资料（资料录入）→ 分公司审核 → 行业审核 → 风控审核 → 运营开通 → 签约配置 → 渠道对接 → 上线运营。交易段链路：交易提交 → 风控校验 → 路由选择 → 渠道处理 → 结果返回。资金段链路：交易汇总 → 清算计算 → 手续费扣除 → 结算生成 → 银行出款 → 对账核实 → 完成结算。资料未规定的内容：各级审批的时限与退回次数、交易与结算的具体时效承诺、提现与结算的时间窗口数值、具体限额与费率数值；异常或超时情形应结合交易诊断等功能做人工干预。",
+      "rubric": [
+        {"point_id": "P1", "point": "答出入网段链路：资料录入 → 分公司审核 → 行业审核 → 风控审核 → 运营开通（含签约配置、渠道对接、上线运营）", "points": 30, "must_have": true},
+        {"point_id": "P2", "point": "答出交易段链路：交易提交 → 风控校验 → 路由选择 → 渠道处理 → 结果返回", "points": 25, "must_have": true},
+        {"point_id": "P3", "point": "答出资金段链路：交易汇总 → 清算计算 → 手续费扣除 → 结算生成 → 银行出款 → 对账核实 → 完成结算", "points": 30, "must_have": true},
+        {"point_id": "P4", "point": "指出审批时限、结算时效、限额与费率等具体数值资料未规定，不得对外承诺", "points": 15, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1.5,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "概览 › 系统概述 › 典型业务场景 / 核心业务流程",
+        "block_id": "BLK-SFT-003",
+        "snippet": "场景四资金清算：交易汇总 → 清算计算 → 手续费扣除 → 结算生成 → 银行出款 → 对账核实 → 完成结算。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-scenario 高阶题，跨入网 / 交易 / 资金三段链路综合推演；P4 考不越界承诺。"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+$(document).ready(function () {
+    // 文件上传
+    $('.js-t-file-group input').change(function (event) {
+        var filePath = $(this).val();
+        var arr = filePath.split('\\');
+        var fileName = arr[arr.length - 1];
+        $(this).siblings('.t-file-txt').text(fileName);
+    });
+
+
+    /*选项卡导航*/
+    var topWindow=$(window.parent.document);
+    $('.sidebar-item > a').click(function () {
+        var el = $(this).find('b');
+        if (el.length > 0) {
+            if (el.text() == '+') {
+                el.text('-');
+            } else {
+                el.text('+');
+            }
+        }
+
+        if ($(this).attr('data-href')) {
+            var currentPage = $(this).attr('data-href');
+            var currentText = $(this).text().replace(/(^\s*)|(\s*$)/g, '').replace(/[-+]/mg, '');
+
+						tabNav.creatNewPage(currentPage, currentText);
+        }
+
+        $(this).siblings('.sub-menu').slideToggle(200);
+    });
+
+    $('#iframeTab').on('click', 'div', function () {
+        $(this).addClass('item-active');
+        $(this).siblings('div').removeClass('item-active');
+
+        var tabValue = $(this).attr('data-tab');
+        $('#iframeBox .show-iframe').each(function () {
+            if ($(this).attr('data-tab') == tabValue) {
+                $(this).show();
+            } else {
+                $(this).hide();
+            }
+        });
+    });
+
+    $('#iframeTab').on('click', '.close', function (event) {
+        event.stopPropagation();
+        var currentTab = $(this).parent('div');
+        var tabValue = currentTab.attr('data-tab');
+        var iframePages = $('#iframeBox .show-iframe');
+        var iframe = $(this).children('iframe');
+
+
+        if (currentTab.hasClass('item-active')) {
+            currentTab.prev().addClass('item-active');
+            currentTab.remove();
+            iframePages.each(function () {
+                if ($(this).attr('data-tab') == tabValue) {
+                    try{
+                        iframe.src = 'about:blank';
+                        iframe.contentWindow.document.write('');
+                        iframe.contentWindow.document.clear();
+                        iframe.remove();
+                    }catch(e){}
+                    $(this).prev('div').show();
+                    $(this).remove();
+
+                }
+            });
+        } else {
+            currentTab.remove();
+            iframePages.each(function () {
+                if ($(this).attr('data-tab') == tabValue) {
+                    try{
+                        iframe.src = 'about:blank';
+                        iframe.contentWindow.document.write('');
+                        iframe.contentWindow.document.clear();
+                        iframe.remove();
+                    }catch(e){}
+                    $(this).remove();
+                }
+            });
+        }
+    });
+
+    $('.dislpayArrow a').click(function () {
+        if (!$(this).hasClass('dislpayArrow-open')) {
+            $(this).addClass('dislpayArrow-open');
+            $(this).parent().css('left', '1px');
+        } else {
+            $(this).removeClass('dislpayArrow-open');
+            $(this).parent().css('left', '160px');
+        }
+
+        var sidebar = $('.js-main-sidebar');
+        if (sidebar.css('left') == '0px') {
+            sidebar.css('left', '-159px');
+        } else {
+            sidebar.css('left', '0px');
+        }
+
+        var bceContent = $('.js-bce-content');
+        if (bceContent.css('left') == '0px') {
+            bceContent.css('left', '159px');
+        } else {
+            bceContent.css('left', '0px');
+        }
+
+        var leftdivID = $('#leftdivID');
+        if (leftdivID.css('left') == '30px') {
+            leftdivID.css('left', '189px');
+        } else {
+            leftdivID.css('left', '30px');
+        }
+    });
+});

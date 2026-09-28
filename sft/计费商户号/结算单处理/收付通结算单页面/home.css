@@ -1,0 +1,136 @@
+html,
+body {
+	font-family: -apple-system, BlinkMacSystemFont, "SF Pro SC", "SF Pro Text", "Helvetica Neue", Helvetica, "PingFang SC", "Segoe UI", Roboto, "Hiragino Sans GB", "Arial", "microsoft yahei ui", "Microsoft YaHei", SimSun, sans-serif;
+}
+
+a,
+a:hover {
+	text-decoration: none;
+    color: #108cee;
+}
+
+.home-container {
+	position: relative;
+	height: 100%;
+	background-color: #fff;
+}
+
+.header {
+	padding: 0 60px;
+	height: 50px;
+	line-height: 60px;
+	background-color: #0F1012;
+}
+
+.header img {
+	height: 30px;
+}
+
+/*.exit {*/
+	/*float: right;*/
+	/*font-size: 14px;*/
+	/*color: #fff;*/
+	/*cursor: pointer;*/
+	/*height: 50px;*/
+	/*line-height: 50px;*/
+/*}*/
+
+/*.exit img {*/
+	/*height: 14px;*/
+/*}*/
+
+/*.exit span {*/
+	/*vertical-align: middle;*/
+/*}*/
+
+.content-box {
+	position: absolute;
+	/*top: 40%;*/
+	left: 50%;
+	/*margin-top: -100px;*/
+	margin-left: -356px;
+	width: 712px;
+	height: 300px;
+	font-size: 14px;
+}
+
+.user-msg {
+	width: 100%;
+	height: 182px;
+	background: url(../images/logininfoback.gif) no-repeat;
+}
+
+.user-msg {
+	border: 1px solid transparent;
+}
+
+.user-msg .hd {
+	font-size: 16px;
+	color: #666;
+    height: 30px;
+    line-height: 30px;
+    background: #F5F5F5;
+}
+
+.user-msg .bd {
+	position: relative;
+	text-align: center;
+}
+
+.user-msg .bd h3 {
+	margin-top: 36px;
+	font-size: 24px;
+    color: #2c6da8;
+    font-weight: 600;
+}
+
+.user-msg .bd > div {
+	margin: 94px 0 14px;
+	color: #108CEE;
+    font-weight: 600;
+}
+
+.user-msg .bd > div .first {
+	margin-right: 14px;
+	padding-left: 80px;
+}
+
+.user-msg .bd > a {
+	margin-left: 80px;
+	display: inline-block;
+    height: 32px;
+    line-height: 32px;
+    color: #fff;
+    background: #108cee;
+    width: 230px;
+    border-radius: 2px;
+}
+
+.user-msg .bd > a img {
+	height: 14px;
+}
+
+.news p {
+	padding: 4px 33px;
+	color: #108CEE;
+}
+
+.news {
+	margin-top: 20px;
+}
+
+.news .txt {
+	padding: 16px 0;
+	background: #fff;
+    margin-top: -5px;
+    border: 1px solid #eee;
+    border-top: 0;
+    width: 708px;
+    margin: 0 auto;
+}
+
+.news .tt {
+	width: 100%;
+	height: 30px;
+	background: url(../images/logininfonoticehead.gif);
+}

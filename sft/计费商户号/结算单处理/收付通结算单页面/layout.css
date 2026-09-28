@@ -1,0 +1,601 @@
+/* reset for tlt */
+
+body {
+    margin: 14px 20px;
+    background: #f2f2f3;
+    font-size: 12px;
+    line-height: 1.5em;
+    color: #333;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro SC", "SF Pro Text", "Helvetica Neue", Helvetica, "PingFang SC", "Segoe UI", Roboto, "Hiragino Sans GB", "Arial", "microsoft yahei ui", "Microsoft YaHei", SimSun, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a, a:hover {
+    text-decoration: none;
+    color: #108cee;
+}
+
+.main-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 9;
+    width: 159px;
+    background: #333;
+    font-size: 12px;
+    -moz-transition: left .3s ease;
+    -webkit-transition: left .3s ease;
+    -ms-transition: left .3s ease;
+    -o-transition: left .3s ease;
+    transition: left .3s ease;
+    overflow-y: auto;
+}
+
+/*定义整体的宽度*/
+.main-sidebar::-webkit-scrollbar {
+    width: 3px;
+}
+/*定义滚动条轨道*/
+.main-sidebar::-webkit-scrollbar-track {
+    border-radius: 5px;
+}
+/*定义滑块*/
+.main-sidebar::-webkit-scrollbar-thumb {
+    border-radius: 5px;
+    background: rgba(161,164,166, 0.5);
+}
+
+.main-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 99;
+}
+
+.main-sidebar-header {
+    height: 46px;
+    line-height: 46px;
+    background: #1283d1;
+    white-space: nowrap;
+    overflow: hidden;
+    border-bottom: #080808 1px solid;
+    -moz-box-shadow: 0 0 4px #333333;
+    -webkit-box-shadow: 0 0 4px #333333;
+    box-shadow: 0 0 4px #333333;
+}
+
+.main-header .menu-switch {
+    display: inline-block;
+    width: 43px;
+    text-align: center;
+    height: 50px;
+    line-height: 50px;
+    cursor: pointer;
+}
+
+.main-header .menu-switch img {
+    height: 20px;
+}
+
+.main-header .logo {
+    display: inline-block;
+    margin-top: 10px;
+    margin-left: 25px;
+    height: 50px;
+    line-height: 50px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-align: center;
+}
+
+.main-header .logo-img {
+    width: 96px;
+}
+
+.userbox {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+}
+
+.user-info .head_username {
+    margin: 10px;
+}
+
+.userbox .user-info span {
+    font-size: 13px;
+    color: #fff;
+    vertical-align: bottom;
+}
+
+.userbox .user-info {
+    margin-right: 76px;
+    text-align: right;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #fff;
+}
+
+.userbox .login-info {
+    display: block;
+    width: 120%;
+    font-size: 13px;
+    -webkit-transform: scale(0.83);
+    transform: scale(0.83);
+    -webkit-transform-origin: 0% 50%;
+    transform-origin: 0% 50%;
+}
+
+.userbox .exit {
+    position: absolute;
+    top: 0px;
+    right: 10px;
+}
+
+.userbox .exit a {
+    display: inline-block;
+    width: 56px;
+    height: 26px;
+    line-height: 26px;
+    border-radius: 4px;
+    background: #e6e6e6;
+    text-align: center;
+}
+
+.userbox .exit a span {
+    color: #333;
+}
+
+.userbox .exit span {
+    font-size: 12px;
+    color: #fff;
+    vertical-align: middle;
+}
+
+.userbox .exit img {
+    height: 12px;
+}
+
+.main-sidebar .sidebar-item {
+    position: relative;
+    display: block;
+    border-bottom: 1px solid #222;
+}
+
+.main-sidebar .sidebar-item>a {
+    display: block;
+    line-height: 36px;
+    height: 36px;
+    color: #FFF;
+    white-space: nowrap;
+    overflow: hidden;
+    outline: none;
+    background: #147bce;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.main-sidebar .sidebar-item>a>.r-img {
+    display: none;
+    float: right;
+    height: 16px;
+    padding: 11px 0;
+}
+
+.main-sidebar .sidebar-item>a>.l-img {
+    float: left;
+    height: 16px;
+    padding: 11px 7px 0 0;
+    margin-left: 14px;
+}
+
+.main-sidebar .sub-menu {
+    display: none;
+}
+
+.main-sidebar .service-group-list {
+    overflow: hidden;
+    margin-left: -1px;
+    border-right: 1px solid #3C3C4D;
+}
+
+.main-sidebar .service-group-item {
+    display: block;
+    color: #FFF;
+    white-space: nowrap;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.main-sidebar .service-group-item:last-child {
+    border-bottom: 0;
+}
+
+.main-sidebar .service-group-item>a {
+    background-color: #404040;
+    padding: 0 9px;
+}
+
+.main-sidebar .service-group-item>a b {
+    float: left;
+    width: 8px;
+    margin-right: 8px;
+}
+
+.main-sidebar .service-group-item span {
+    display: block;
+    font-size: 14px;
+    color: #999999;
+}
+
+.main-sidebar .third-level-menu {
+    padding: 6px 0;
+    background-color: #222;
+}
+
+.main-sidebar .third-level-item>a {
+    background-color: #222;
+    height: 32px;
+    line-height: 32px;
+    font-weight: 400;
+    padding-left: 25px;
+}
+
+.main-sidebar .third-level-item>a:hover {
+    background-color: #777;
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 43px;
+    width: 45px;
+    height: 40px;
+    font-size: 13px;
+    outline: none;
+    line-height: 40px;
+    text-align: center;
+    background-color: #1E1E28;
+    cursor: pointer;
+    z-index: 99;
+}
+
+.bottom-nav>img {
+    width: 18px;
+}
+
+.bce-content {
+    position: absolute;
+    top: 47px;
+    left: 159px;
+    bottom: 0;
+    right: 0;
+    background: #f2f2f3;
+    -moz-transition: left .3s ease;
+    -webkit-transition: left .3s ease;
+    -ms-transition: left .3s ease;
+    -o-transition: left .3s ease;
+    transition: left .3s ease;
+}
+
+.bce-content .main-area {
+    min-width: 1100px;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #f2f2f3;
+}
+
+.bce-content .sub-sidebar {
+    display: none;
+    position: fixed;
+    z-index: 2;
+    left: 159px;
+    top: 50px;
+    width: 130px;
+    height: 100%;
+    background-color: #F2F4FA;
+}
+
+.bce-content .sub-sidebar>ul {
+    overflow-y: auto;
+    max-height: 90%;
+}
+
+.bce-content .sidebar-container .menu-header {
+    font-size: 14px;
+    color: #313131;
+    border-bottom: 1px solid #E8ECF0;
+    line-height: 49px;
+    padding-left: 16px;
+}
+
+.bce-content .sidebar-container .menu-item a {
+    display: block;
+    line-height: 40px;
+    height: 40px;
+    padding: 0 10px 0 14px;
+    color: #777;
+    white-space: nowrap;
+    overflow: hidden;
+    border-left: 3px solid transparent;
+    cursor: pointer;
+}
+
+.bce-content .sidebar-container .active a {
+    border-left-color: #108CEE;
+    background-color: #F2F9FF;
+    color: #108CEE;
+}
+
+.bce-content .main {
+    overflow: hidden;
+    background-color: #f2f2f3;
+}
+
+.bce-content .main-pr {
+    background: #FAFAFB;
+}
+
+.bce-content .main .content-wrap {
+    margin: 0 20px;
+    background: #fff;
+}
+
+.search-box {
+    display: inline-block;
+    position: relative;
+    margin-right: 40px;
+    vertical-align: middle;
+}
+
+.search-input {
+    position: relative;
+    z-index: 998;
+    border: 1px solid #fff;
+    height: 30px;
+    line-height: 30px;
+    border-radius: 20px;
+}
+
+.input {
+    position: relative;
+}
+
+#input-content {
+    display: inline-block;
+    width: 150px;
+    height: 30px;
+    line-height: 30px;
+    margin: 0 40px 0 20px;
+    text-align: left;
+    background: transparent;
+    outline: 0;
+    color: #fff;
+    font-size: 14px;
+    border: 0;
+}
+
+#input-content::-webkit-input-placeholder {
+    /* Chrome/Opera/Safari */
+    color: #fff;
+}
+
+#input-content::-moz-placeholder {
+    /* Firefox 19+ */
+    color: #fff;
+}
+
+#input-content:-ms-input-placeholder {
+    /* IE 10+ */
+    color: #fff;
+}
+
+#input-content::placeholder {
+    color: #fff;
+}
+
+.main-header .exit .search-input>img {
+    height: 20px;
+    vertical-align: inherit;
+    margin-right: 12px;
+    position: absolute;
+    top: 6px;
+    right: 0;
+    cursor: pointer;
+}
+
+.search-result {
+    display: none;
+}
+
+.search-result .mask {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 99;
+}
+
+.search-result ul {
+    position: absolute;
+    top: 36px;
+    left: 2px;
+    z-index: 999;
+    padding: 4px 2px;
+    width: 340px;
+    background: #fff;
+    border: 1px solid #B3B3B3;
+    box-shadow: 0px 5px 4px 0px rgba(243, 243, 243, 0.69);
+    border-radius: 4px;
+}
+
+.search-item .tt {
+    display: block;
+    height: 24px;
+    line-height: 24px;
+    padding: 0 12px;
+    color: #fff;
+    background: #44A5F2;
+}
+
+.search-item .sub {
+    background: #D8DDE6;
+    height: 100%;
+    overflow: hidden;
+    border-bottom: 1px solid #EEEEEE;
+}
+
+.search-item .sub-l {
+    float: left;
+    width: 128px;
+    padding-left: 12px;
+    background: #D8DDE6;
+    color: #666;
+    height: 100%;
+}
+
+.search-item .sub-l p {
+    height: 24px;
+    line-height: 24px;
+}
+
+.search-item .sub-r {
+    margin-left: 140px;
+    background: #fff;
+}
+
+.search-item .sub-r a {
+    display: block;
+    padding: 0 12px;
+    color: #666;
+    height: 24px;
+    line-height: 24px;
+    border-bottom: 1px solid #EEEEEE;
+}
+
+.search-item .sub-r a:hover {
+    background: #F2F9FF;
+}
+
+.dislpayArrow {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 160px;
+    width: 0px;
+    height: 100%;
+    z-index: 10;
+    -moz-transition: left .3s ease;
+    -webkit-transition: left .3s ease;
+    -ms-transition: left .3s ease;
+    -o-transition: left .3s ease;
+    transition: left .3s ease;
+}
+
+.dislpayArrow a {
+    position: absolute;
+    display: block;
+    width: 17px;
+    height: 61px;
+    top: 50%;
+    margin-top: -30px;
+    background: url(https://mvsp.allinpay.com/statichtml/webpub/web/images/icon_arrow.png) no-repeat 0 0;
+    outline: none;
+}
+
+.dislpayArrow a:hover {
+    text-decoration: none;
+    background-position: right 0;
+}
+
+.dislpayArrow .dislpayArrow-open {
+    background-position: 0 -61px;
+}
+
+.dislpayArrow .dislpayArrow-open:hover {
+    text-decoration: none;
+    background-position: right -61px;
+}
+
+.iframe-tab {
+    padding: 0 10px;
+    height: 37px;
+    color: #282828;
+    background: #a7bed2;
+    font-size: 13px;
+}
+
+.iframe-tab .item {
+    float: left;
+    margin-top: 11px;
+    margin-right: 1px;   
+    text-align: center;
+    background: #c0cdd9;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    cursor: pointer;
+    height: 26px;
+    line-height: 26px;
+    padding: 0 18px;
+}
+
+.iframe-tab .item-active {
+    background: #eef4f9;
+}
+
+.iframe-tab .txt {
+    display: inline-block;
+}
+
+.iframe-tab .close {
+    display: inline-block;
+    margin-left: 5px;
+    width: 13px;
+    height: 13px;
+    background: url("https://mvsp.allinpay.com/statichtml/webpub/web/images/acrossTab-close.png") no-repeat;
+    vertical-align: middle;
+}
+
+.iframe-tab .close:hover {
+    background-position: 0 bottom;
+}
+.loading {background:url(../../images/loading.gif) no-repeat center; height:100px}
+.show-iframe {
+    position: absolute;
+    top: 38px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.show-iframe iframe {
+    position: absolute;
+    bottom: 0;
+    height: 100%;
+    width: 100%;
+}
+
+#leftdivID {
+    -moz-transition: left .3s ease;
+    -webkit-transition: left .3s ease;
+    -ms-transition: left .3s ease;
+    -o-transition: left .3s ease;
+    transition: left .3s ease;
+}
+
+/*报错页面*/
+.error-page .error-num{
+    width: 480px;
+    margin: 0px auto 30px;
+    height: 150px;
+    padding-top: 80px;
+}
+
+.icon-off:before{content:"\f011";}

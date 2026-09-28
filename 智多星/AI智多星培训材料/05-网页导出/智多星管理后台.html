@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日志管理 - AI通联智多星</title>
+    <style>
+        :root {
+            --primary-blue: #5b5dfa;
+            --sidebar-bg: #1e2245;
+            --body-bg: #f5f7fa;
+            --text-main: #333;
+            --text-muted: #999;
+            --border-color: #e4e7ed;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", sans-serif; background-color: var(--body-bg); color: var(--text-main); font-size: 14px; }
+
+        .container { display: flex; min-height: 100vh; }
+
+        /* 侧边栏 */
+        .sidebar {
+            width: 120px;
+            background: linear-gradient(180deg, #2a2f56 0%, #1a1c3d 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 20px;
+        }
+        .logo-placeholder {
+            width: 40px; height: 40px; background-color: #4facfe; border-radius: 8px; margin-bottom: 40px;
+        }
+        .nav-item {
+            width: 80px; height: 80px; margin-bottom: 20px; border-radius: 12px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: #fff; cursor: pointer; transition: 0.3s;
+        }
+        .nav-item.active { background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); }
+        .icon-box { width: 30px; height: 30px; border-radius: 6px; margin-bottom: 8px; }
+        .blue-icon { background-color: #409eff; }
+        .purple-icon { background-color: #722ed1; }
+        .green-icon { background-color: #52c41a; }
+        .nav-text { font-size: 12px; }
+
+        /* 主体内容 */
+        .main-content { flex: 1; display: flex; flex-direction: column; }
+
+        /* 顶部导航 */
+        .top-header {
+            height: 60px; background: #fff; border-bottom: 1px solid var(--border-color);
+            display: flex; align-items: center; justify-content: space-between; padding: 0 30px;
+        }
+        .top-nav-links span { margin-right: 30px; color: #666; cursor: pointer; }
+        .top-nav-links .active { color: var(--primary-blue); font-weight: bold; }
+
+        /* 页面主体 */
+        .page-body { padding: 25px; }
+        .page-title { font-size: 18px; font-weight: bold; margin-bottom: 25px; }
+
+        /* 筛选区域 */
+        .filter-section {
+            background: #fff; padding: 20px; border-radius: 4px; margin-bottom: 20px;
+            display: flex; flex-wrap: wrap; gap: 20px; align-items: center;
+        }
+        .filter-group { display: flex; align-items: center; }
+        .filter-group label { margin-right: 10px; color: #606266; white-space: nowrap; }
+        input, select {
+            padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 4px; outline: none;
+        }
+        .btn-group { margin-top: 10px; width: 100%; }
+        .btn {
+            padding: 8px 24px; border-radius: 4px; border: none; cursor: pointer; margin-right: 10px;
+        }
+        .btn-primary { background-color: var(--primary-blue); color: white; }
+        .btn-outline { background-color: #fff; border: 1px solid var(--border-color); color: #606266; }
+
+        /* 表格区域 */
+        .table-container { background: #fff; padding: 20px; border-radius: 4px; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 1000px; }
+        th { background-color: #f8f9fb; text-align: left; padding: 12px 10px; color: #909399; font-weight: 500; border-bottom: 1px solid var(--border-color); }
+        td { padding: 12px 10px; border-bottom: 1px solid var(--border-color); color: #606266; font-size: 13px; }
+        .link-text { color: var(--primary-blue); text-decoration: none; }
+
+        /* 分页 */
+        .pagination {
+            display: flex; justify-content: flex-end; align-items: center; margin-top: 20px; gap: 5px;
+        }
+        .page-btn { padding: 5px 10px; border: 1px solid var(--border-color); background: #fff; cursor: pointer; }
+        .page-btn.active { background-color: var(--primary-blue); color: white; border-color: var(--primary-blue); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <aside class="sidebar">
+        <div class="logo-placeholder"></div>
+        <div class="nav-item">
+            <div class="icon-box blue-icon"></div>
+            <span class="nav-text">用户管理</span>
+        </div>
+        <div class="nav-item">
+            <div class="icon-box purple-icon"></div>
+            <span class="nav-text">角色管理</span>
+        </div>
+        <div class="nav-item active">
+            <div class="icon-box green-icon"></div>
+            <span class="nav-text">日志管理</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-header">
+            <div class="top-nav-links">
+                <span>对话</span>
+                <span>知识库</span>
+                <span class="active">管理</span>
+            </div>
+            <div class="user-info">
+                <span style="color: #999;">帮助手册 | </span>
+                <span>用户名</span>
+            </div>
+        </header>
+
+        <div class="page-body">
+            <h2 class="page-title">日志管理</h2>
+
+            <section class="filter-section">
+                <div class="filter-group">
+                    <label>用户</label>
+                    <input type="text" placeholder="输入用户ID或姓名">
+                </div>
+                <div class="filter-group">
+                    <label>用户输入</label>
+                    <input type="text" placeholder="输入用户问题">
+                </div>
+                <div class="filter-group">
+                    <label>来源渠道</label>
+                    <select><option>全部</option></select>
+                </div>
+                <div class="filter-group">
+                    <label>时间</label>
+                    <input type="date" value="2026-01-14">
+                    <span style="margin: 0 5px;">-</span>
+                    <input type="date" value="2026-01-14">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary">搜索</button>
+                    <button class="btn btn-outline">导出</button>
+                </div>
+            </section>
+
+            <section class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>会话ID</th>
+                            <th>会话详情</th>
+                            <th>用户ID</th>
+                            <th>用户名</th>
+                            <th>所属部门</th>
+                            <th>用户输入</th>
+                            <th>输出</th>
+                            <th>输入Token</th>
+                            <th>输出Token</th>
+                            <th>请求发起时间</th>
+                            <th>来源渠道</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>cid-4W5kQUOM...</td>
+                            <td><a href="#" class="link-text">req-YvJu...</a></td>
+                            <td>ext_kf_zhao...</td>
+                            <td>赵小美</td>
+                            <td>市场部</td>
+                            <td>你好</td>
+                            <td>您好！我是您的智能助手...</td>
+                            <td>4563</td>
+                            <td>96</td>
+                            <td>2026-01-14 09:55:06</td>
+                            <td>收付通运营WEB</td>
+                        </tr>
+                        <tr>
+                            <td>cid-8vRImVm...</td>
+                            <td><a href="#" class="link-text">req-7Xku...</a></td>
+                            <td>zhangsan</td>
+                            <td>张三</td>
+                            <td>通联总部</td>
+                            <td>介绍一下业务</td>
+                            <td>我们的业务主要涵盖POS...</td>
+                            <td>8640</td>
+                            <td>680</td>
+                            <td>2026-01-14 10:47:42</td>
+                            <td>收付通运营WEB</td>
+                        </tr>
+                        <tr>
+                            <td>cid-ItyCr1...</td>
+                            <td><a href="#" class="link-text">req-PnB1...</a></td>
+                            <td>di_admin</td>
+                            <td>管理员</td>
+                            <td>大连分公司</td>
+                            <td>POS机申请流程</td>
+                            <td>申请POS机需要提供以下...</td>
+                            <td>4573</td>
+                            <td>225</td>
+                            <td>2026-01-14 11:13:50</td>
+                            <td>业务管理</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="pagination">
+                    <span>共 1 页 当前第 1/1 页</span>
+                    <button class="page-btn"><</button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">></button>
+                    <span>前往第 <input type="text" style="width: 30px; padding: 2px;"> 页</span>
+                    <button class="btn btn-primary" style="padding: 3px 10px; margin-left: 5px;">确定</button>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

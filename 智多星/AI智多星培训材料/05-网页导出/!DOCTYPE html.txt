@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高级幸运抽奖系统 - 尊享版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "Lantinghei SC", sans-serif;
+        }
+
+        body {
+            background: #a80000;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- 主背景展示区域 --- */
+        .main-stage {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: url("image_28816c.jpg") center center / cover no-repeat;
+            transition: background-image 0.8s ease-in-out;
+        }
+
+        .main-stage.drawing-mode {
+            background: url("image_287daf.jpg") center center / cover no-repeat;
+        }
+
+        /* --- 抽奖核心文字区域 --- */
+        .lottery-content {
+            text-align: center;
+            z-index: 10;
+            margin-top: 50px; 
+        }
+
+        .current-award {
+            font-size: 32px;
+            color: #fdf0c9;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .name-display {
+            font-size: 85px;
+            font-weight: 900;
+            color: #fdf0c9;
+            text-shadow: 0 0 25px rgba(255, 215, 0, 0.6), 2px 2px 15px rgba(0,0,0,0.8);
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .drawing-mode .current-award,
+        .drawing-mode .name-display {
+            opacity: 1;
+        }
+
+        /* 逐个跳出动画 */
+        .winner-pop {
+            display: inline-block;
+            animation: winnerBounce 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+            margin: 0 15px;
+        }
+
+        /* 高级奖项（一/二等奖）发光特效 */
+        .premium-prize-style {
+            color: #fff;
+            text-shadow: 0 0 30px #fff, 0 0 50px #ffd700, 0 0 100px #ffd700;
+            animation: winnerBounce 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) both,
+                       glow 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes winnerBounce {
+            0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px #fff, 0 0 30px #ffd700; }
+            to { text-shadow: 0 0 30px #fff, 0 0 60px #ffd700, 0 0 100px #ff0000; }
+        }
+
+        .name-display.grid-layout {
+            font-size: 42px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            width: 85vw;
+            max-width: 950px;
+        }
+
+        /* 倒计时背景 */
+        .countdown {
+            position: absolute;
+            top: 15%;
+            font-size: 140px;
+            font-weight: 900;
+            color: rgba(253, 240, 201, 0.12);
+            pointer-events: none;
+        }
+
+        /* --- 底部控制栏 --- */
+        .control-panel {
+            position: absolute;
+            bottom: 30px;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(15px);
+            padding: 15px 45px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            border: 1px solid rgba(253, 240, 201, 0.25);
+            z-index: 100;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .config-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fdf0c9;
+            font-size: 14px;
+        }
+
+        select, input[type="number"] {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(253, 240, 201, 0.4);
+            color: #fdf0c9;
+            padding: 6px 12px;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        select option { background: #800; }
+
+        .btn-draw {
+            background: linear-gradient(135deg, #fdf0c9 0%, #e6be7e 100%);
+            color: #a80000;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 30px;
+            font-weight: 900;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn-draw:hover:not(:disabled) {
+            transform: scale(1.08) translateY(-3px);
+            box-shadow: 0 8px 25px rgba(253, 240, 201, 0.4);
+        }
+
+        /* --- 配置抽屉 --- */
+        .side-drawer {
+            position: fixed;
+            left: -420px;
+            top: 0;
+            width: 420px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            z-index: 1000;
+            transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 10px 0 30px rgba(0,0,0,0.2);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .side-drawer.open { left: 0; }
+
+        .drawer-handle {
+            position: absolute;
+            right: -45px;
+            top: 100px;
+            background: rgba(168, 0, 0, 0.85);
+            color: #fdf0c9;
+            padding: 20px 10px;
+            cursor: pointer;
+            border-radius: 0 12px 12px 0;
+            writing-mode: vertical-lr;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            color: #a80000;
+            font-size: 16px;
+            margin: 15px 0 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 10px;
+            border: 1.5px solid #eee;
+            border-radius: 8px;
+            resize: none;
+            font-size: 13px;
+        }
+
+        .history-list {
+            flex: 1;
+            overflow-y: auto;
+            background: #fffafa;
+            border: 1px solid #ffeded;
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        .history-item {
+            font-size: 13px;
+            padding: 6px 0;
+            border-bottom: 1px dashed #eee;
+            color: #555;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* --- 结果通知 --- */
+        .result-toast-area {
+            position: fixed;
+            right: 25px;
+            top: 25px;
+            width: 240px;
+            z-index: 50;
+        }
+
+        .result-card {
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(10px);
+            color: #fdf0c9;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border-left: 5px solid #fdf0c9;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-stage" id="mainStage">
+        <div class="countdown" id="countdown"></div>
+        
+        <div class="lottery-content">
+            <div class="current-award" id="currentAward"></div>
+            <div class="name-display" id="nameDisplay">点击下方按钮开始</div>
+        </div>
+
+        <div class="control-panel">
+            <div class="config-group">
+                <label>奖项:</label>
+                <select id="awardType">
+                    <option value="一等奖">一等奖 (极慢悬念揭晓)</option>
+                    <option value="二等奖">二等奖 (慢速揭晓)</option>
+                    <option value="三等奖">三等奖</option>
+                    <option value="幸运奖" selected>幸运奖</option>
+                </select>
+            </div>
+            
+            <div class="config-group">
+                <label>人数:</label>
+                <input type="number" id="drawCountInput" value="1" min="1" max="50" style="width: 55px;">
+            </div>
+
+            <button class="btn-draw" id="startBtn">开始抽奖</button>
+        </div>
+    </div>
+
+    <!-- 配置中心 -->
+    <div class="side-drawer" id="sideDrawer">
+        <div class="drawer-handle" onclick="toggleDrawer()">⚙️ 设置与历史记录</div>
+        <div class="drawer-content" style="display:flex; flex-direction:column; height:100%;">
+            <h2 style="color:#a80000; border-bottom:2px solid #a80000; padding-bottom:10px;">配置中心</h2>
+            
+            <div class="section-title">
+                <span>1. 参与人员名单</span>
+                <button onclick="importDefaultNames()" style="font-size:11px; cursor:pointer;">导入默认</button>
+            </div>
+            <textarea id="rawNamesInput" placeholder="请输入姓名..."></textarea>
+            <button class="btn-draw" style="width:100%; font-size:14px; margin-top:10px; padding:8px;" onclick="applyNames()">更新名单库</button>
+
+            <div class="section-title">
+                <span>2. 历史中奖记录</span>
+                <span id="historyCount" style="font-weight:normal; font-size:12px;">已产生 0 人</span>
+            </div>
+            <div class="history-list" id="historyList">
+                <div style="text-align:center; color:#ccc; margin-top:20px;">暂无记录</div>
+            </div>
+
+            <div class="section-title" style="margin-top:20px;">
+                <span>3. 系统操作</span>
+            </div>
+            <button onclick="resetSystem()" style="width:100%; padding:8px; background:#ffeded; border:1px solid #d63031; color:#d63031; border-radius:6px; cursor:pointer; font-weight:bold;">初始化系统</button>
+        </div>
+    </div>
+
+    <div class="result-toast-area" id="resultToast"></div>
+
+    <script>
+        let fullPool = []; 
+        let currentPool = []; 
+        let winnerHistory = []; 
+        let isDrawing = false;
+        let rollTimer = null;
+
+        const mainStage = document.getElementById('mainStage');
+        const nameDisplay = document.getElementById('nameDisplay');
+        const currentAward = document.getElementById('currentAward');
+        const countdown = document.getElementById('countdown');
+        const rawNamesInput = document.getElementById('rawNamesInput');
+        const resultToastArea = document.getElementById('resultToast');
+        const historyList = document.getElementById('historyList');
+        const sideDrawer = document.getElementById('sideDrawer');
+
+        function init() {
+            importDefaultNames();
+            applyNames();
+        }
+
+        function toggleDrawer() {
+            sideDrawer.classList.toggle('open');
+        }
+
+        function applyNames() {
+            const text = rawNamesInput.value;
+            fullPool = text.split(/[\n,，]/).map(n => n.trim()).filter(n => n.length > 0);
+            currentPool = [...fullPool];
+            if(!isDrawing) nameDisplay.textContent = `待命 (池内${currentPool.length}人)`;
+        }
+
+        function importDefaultNames() {
+            const defaults = ["张三", "李四", "王五六", "赵钱孙", "周公吐", "东方不败", "西门吹雪", "令狐冲", "任盈盈", "岳不群", "风清扬", "左冷禅", "田伯光", "仪琳"];
+            rawNamesInput.value = defaults.join('\n');
+        }
+
+        function resetSystem() {
+            if(!confirm("确定要重置所有数据吗？")) return;
+            winnerHistory = [];
+            resultToastArea.innerHTML = '';
+            historyList.innerHTML = '<div style="text-align:center; color:#ccc; margin-top:20px;">暂无记录</div>';
+            document.getElementById('historyCount').textContent = `已产生 0 人`;
+            currentPool = [...fullPool];
+            mainStage.classList.remove('drawing-mode');
+            nameDisplay.textContent = "系统已初始化";
+            nameDisplay.classList.remove('grid-layout');
+        }
+
+        function startDraw() {
+            if (isDrawing) return;
+
+            const count = parseInt(document.getElementById('drawCountInput').value) || 1;
+            const award = document.getElementById('awardType').value;
+
+            if (currentPool.length < count) {
+                alert(`剩余人数 (${currentPool.length}) 不足以支撑本次抽取！`);
+                return;
+            }
+
+            isDrawing = true;
+            sideDrawer.classList.remove('open'); 
+            resultToastArea.innerHTML = ''; 
+            mainStage.classList.add('drawing-mode');
+            
+            if (count > 1) nameDisplay.classList.add('grid-layout');
+            else nameDisplay.classList.remove('grid-layout');
+
+            currentAward.textContent = `正在抽取：${award}`;
+            
+            let timer = 3;
+            countdown.textContent = timer;
+            
+            rollTimer = setInterval(() => {
+                let temp = [];
+                for(let i=0; i<count; i++) {
+                    temp.push(currentPool[Math.floor(Math.random() * currentPool.length)]);
+                }
+                nameDisplay.innerHTML = temp.map(t => `<span>${t}</span>`).join('');
+            }, 30);
+
+            const cdInterval = setInterval(() => {
+                timer--;
+                countdown.textContent = timer > 0 ? timer : '';
+                if (timer <= 0) {
+                    clearInterval(cdInterval);
+                    clearInterval(rollTimer);
+                    revealWinners(count, award);
+                }
+            }, 1000);
+
+            disableButtons(true);
+        }
+
+        // 核心逻辑：渐进式展示和动态间隔
+        async function revealWinners(count, award) {
+            const winners = [];
+            for (let i = 0; i < count; i++) {
+                const idx = Math.floor(Math.random() * currentPool.length);
+                winners.push(currentPool.splice(idx, 1)[0]);
+            }
+
+            nameDisplay.innerHTML = ''; 
+            const isFirstPrize = award.includes("一等奖");
+            const isSecondPrize = award.includes("二等奖");
+            const isPremium = isFirstPrize || isSecondPrize;
+            
+            for (let i = 0; i < winners.length; i++) {
+                const winnerName = winners[i];
+                const span = document.createElement('span');
+                span.className = 'winner-pop';
+                
+                // 一二等奖都使用金色呼吸发光特效
+                if (isPremium) span.classList.add('premium-prize-style');
+                
+                nameDisplay.appendChild(span);
+
+                if (isPremium) {
+                    // 确定吐字间隔：一等奖2秒，二等奖0.8秒
+                    const charDelay = isFirstPrize ? 2000 : 800;
+                    await revealGradualName(span, winnerName, charDelay);
+                } else {
+                    // 其他奖项：直接弹出
+                    span.textContent = winnerName;
+                }
+                
+                // 拉长多人揭晓间隔：一等奖更久
+                if (i < winners.length - 1) {
+                    const groupDelay = isFirstPrize ? 2500 : 1200;
+                    await new Promise(resolve => setTimeout(resolve, groupDelay));
+                }
+            }
+
+            currentAward.textContent = `🎉 恭喜获得 ${award} 🎉`;
+            
+            winners.forEach(w => {
+                winnerHistory.push({ award, name: w, time: new Date().toLocaleTimeString() });
+            });
+            updateHistoryUI();
+
+            const card = document.createElement('div');
+            card.className = 'result-card';
+            card.innerHTML = `<div style="font-size:12px; opacity:0.8;">${award}</div>` + 
+                             `<div style="font-weight:bold; font-size:18px;">${winners.join('、')}</div>`;
+            resultToastArea.prepend(card);
+
+            isDrawing = false;
+            disableButtons(false);
+        }
+
+        // 通用渐进显示函数
+        async function revealGradualName(element, fullName, delay) {
+            const chars = fullName.split('');
+            let displayState = chars.map(() => '?');
+            element.textContent = displayState.join('');
+            
+            await new Promise(r => setTimeout(r, 600));
+
+            // 随机顺序揭晓
+            let indices = Array.from({length: chars.length}, (_, i) => i);
+            indices.sort(() => Math.random() - 0.5);
+
+            for (let idx of indices) {
+                displayState[idx] = chars[idx];
+                element.textContent = displayState.join('');
+                await new Promise(r => setTimeout(r, delay));
+            }
+        }
+
+        function updateHistoryUI() {
+            document.getElementById('historyCount').textContent = `已产生 ${winnerHistory.length} 人`;
+            historyList.innerHTML = winnerHistory.slice().reverse().map(h => `
+                <div class="history-item">
+                    <span><strong>${h.name}</strong> (${h.award})</span>
+                    <span style="color:#bbb; font-size:11px;">${h.time}</span>
+                </div>
+            `).join('');
+        }
+
+        function disableButtons(state) {
+            document.getElementById('startBtn').disabled = state;
+            document.getElementById('awardType').disabled = state;
+            document.getElementById('drawCountInput').disabled = state;
+        }
+
+        document.getElementById('startBtn').onclick = startDraw;
+        init();
+    </script>
+</body>
+</html>

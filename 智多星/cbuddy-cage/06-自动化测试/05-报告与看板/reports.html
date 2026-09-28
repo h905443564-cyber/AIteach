@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>轮次测试报告</title>
+<style>
+:root{
+  --bg:#f4f6f8; --card:#fff; --line:#e4e7ec; --text:#101828; --muted:#667085;
+  --pri:#2563eb; --ok:#059669; --warn:#d97706; --err:#dc2626;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"PingFang SC","Microsoft YaHei","Inter",system-ui,sans-serif;font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--pri);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line)}
+.topbar .inner{max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:-.2px}
+.brand span{color:var(--muted);font-weight:500;font-size:12px;margin-left:8px}
+.navlinks{margin-left:auto;display:flex;gap:4px;background:#eef1f5;padding:4px;border-radius:999px}
+.navlink{padding:6px 16px;border-radius:999px;color:var(--muted);font-size:13px}
+.navlink.on{background:#fff;color:var(--text);box-shadow:0 1px 2px rgba(16,24,40,.08);font-weight:600}
+.navlink:hover{text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 24px 64px}
+h1{font-size:24px;margin:0 0 6px;letter-spacing:-.4px}
+h2{font-size:18px;margin:0 0 4px;letter-spacing:-.2px}
+h3{font-size:15px;margin:28px 0 8px}
+h4{font-size:14px;margin:18px 0 8px;color:var(--muted)}
+.sub{color:var(--muted);font-size:13px;margin:0}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;margin-bottom:16px}
+.hero .hang{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:space-between}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{border:1px solid var(--line);color:var(--muted);padding:3px 10px;border-radius:999px;font-size:12px;white-space:nowrap;background:#fff}
+.badge.warn{border-color:#fcd34d;background:#fffbeb;color:#92400e}
+.badge.pri{border-color:#bfdbfe;background:#eff6ff;color:#1d4ed8}
+.badge.sample{border-color:#fca5a5;background:#fef2f2;color:#b91c1c;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:16px 0}
+.kpis.sm{margin:10px 0;gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:26px;font-weight:680;letter-spacing:-.6px;line-height:1.25;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:12px;color:var(--muted)}
+.kpi.hero .v{color:var(--pri)}
+.kpi.pass .v{color:var(--ok)} .kpi.warn .v{color:var(--warn)}
+.kpi.fail .v,.kpi.err .v{color:var(--err)}
+.layout{display:grid;grid-template-columns:210px 1fr;gap:20px;align-items:start}
+@media(max-width:960px){.layout{grid-template-columns:1fr}.sidenav{display:none}}
+.sidenav{position:sticky;top:74px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:12px}
+.sidenav .t{font-size:11px;color:var(--muted);padding:0 8px 8px;letter-spacing:.6px}
+.sidenav a{display:block;padding:6px 8px;border-radius:8px;color:var(--muted);font-size:13px;margin-bottom:2px}
+.sidenav a:hover{background:#f2f4f7;color:var(--text);text-decoration:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:16px}
+.card>p:first-child,.card>ul:first-child{margin-top:0}
+.md h3:first-child{margin-top:0}
+.md blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid #93c5fd;background:#f8fafc;border-radius:0 8px 8px 0;color:#334155;font-size:13px}
+.md ul,.md ol{padding-left:20px}
+.md li{margin:3px 0}
+code{font-family:"JetBrains Mono","Cascadia Code",Consolas,monospace;font-size:12.5px;background:#f2f4f7;padding:1px 5px;border-radius:5px}
+pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px 16px;overflow-x:auto;
+  font-family:"JetBrains Mono","Cascadia Code",Consolas,monospace;font-size:12.5px;line-height:1.65;margin:10px 0}
+pre.code code{background:none;color:inherit;padding:0;font-size:inherit}
+pre.cmd{background:#f8fafc;color:#1e293b;border:1px solid var(--line)}
+pre.cmd code{color:inherit}
+.pipeline{list-style:none;padding:0;margin:14px 0;display:grid;gap:12px;counter-reset:s}
+.pipeline .step{display:flex;gap:12px;background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.step-num{flex:0 0 28px;height:28px;border-radius:8px;background:#eff6ff;color:#1d4ed8;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.step-num:empty{background:#f1f5f9;color:var(--muted)}
+.step-body{flex:1;min-width:0}
+.step-body h4{margin:2px 0 0;color:var(--text);font-size:14px}
+.step-desc{margin:4px 0 0;color:var(--muted);font-size:13px}
+.table-wrap{overflow-x:auto;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap;background:#fafbfc}
+tbody tr:hover{background:#fafbfc}
+ul.checklist{list-style:none;padding:0;margin:8px 0}
+ul.checklist li{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+ul.checklist .box{flex:0 0 18px;height:18px;border:1px solid #cbd5e1;border-radius:5px;
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;background:#fff}
+ul.checklist li.done .box{background:var(--ok);border-color:var(--ok)}
+.bars{display:grid;gap:8px;margin:8px 0 14px}
+.bar{display:grid;grid-template-columns:120px 1fr 76px;align-items:center;gap:10px;font-size:13px}
+.bar-l{color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-t{background:#eef1f5;border-radius:999px;height:10px;overflow:hidden}
+.bar-f{display:block;height:100%;border-radius:999px;background:var(--pri)}
+.bar-f.ok{background:var(--ok)} .bar-f.warn{background:var(--warn)} .bar-f.bad{background:var(--err)}
+.bar-v{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.hbar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#eef1f5;margin:10px 0 8px}
+.hbar .seg{display:block;height:100%}
+.hbar .seg.pass{background:var(--ok)} .hbar .seg.warn{background:var(--warn)}
+.hbar .seg.fail{background:#f59e0b} .hbar .seg.err{background:var(--err)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend .lg:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.legend .lg.pass:before{background:var(--ok)} .legend .lg.warn:before{background:var(--warn)}
+.legend .lg.fail:before{background:#f59e0b} .legend .lg.err:before{background:var(--err)}
+.note{color:var(--muted);font-size:12.5px;margin:8px 0}
+.alert{border-radius:8px;padding:8px 12px;font-size:13px;margin:10px 0}
+.alert.bad{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.alert.warn{background:#fffbeb;border:1px solid #fcd34d;color:#92400e}
+.runs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:18px}
+.runcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;cursor:pointer;transition:.15s}
+.runcard:hover{border-color:#c7d5ea;box-shadow:0 2px 8px rgba(16,24,40,.06)}
+.runcard.on{border-color:var(--pri);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.runcard .rid{font-weight:650;font-size:14px;word-break:break-all}
+.runcard .meta{color:var(--muted);font-size:12px;margin-top:2px}
+.runcard .row{display:flex;gap:8px;align-items:baseline;margin-top:8px}
+.runcard .score{font-size:20px;font-weight:680;letter-spacing:-.4px}
+.runcard .grade{font-size:12px;color:var(--muted)}
+.runpanel{display:none}
+.runpanel.on{display:block}
+.empty{background:var(--card);border:1px dashed #cbd5e1;border-radius:var(--radius);padding:36px 26px;text-align:center;color:var(--muted)}
+.empty h3{margin:0 0 6px;color:var(--text)}
+footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+footer code{background:#eef1f5}
+.sync{background:#f8fafc;border:1px solid var(--line);border-left:3px solid var(--pri);border-radius:0 10px 10px 0}
+hr.rule{border:0;border-top:1px solid var(--line);margin:18px 0}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="inner">
+  <div class="brand">智多星 E2E 自动化测试<span>工作流与轮次报告看板</span></div>
+  <nav class="navlinks"><a class="navlink " href="index.html">工作流介绍</a><a class="navlink on" href="reports.html">轮次报告</a></nav>
+</div></div>
+<div class="wrap">
+<div class="hero"><h1>轮次测试报告</h1><p class="sub">每一次全量执行 + 判分回填后，本页会自动多出一轮记录。</p></div><div class="empty"><h3>暂无执行记录</h3><p>按以下顺序产出数据后，重新运行 <code>05-工具脚本/build_report_site.py</code> 即可出现完整报告。</p><ol style="text-align:left;display:inline-block;margin:10px auto 0"><li><code>e2e_build_cases.py</code> 构建用例集</li><li><code>e2e_run.py --cases ... --smoke</code> 冒烟后再全量</li><li><code>e2e_score.py prepare-review</code> → 判分回填</li><li><code>e2e_score.py summarize</code> 出评分卡与评测报告</li></ol></div>
+<footer>
+  本页面由 <code>05-工具脚本/build_report_site.py</code> 从工作区真实文件自动生成，请勿手工编辑 HTML。<br/>
+  生成时间 2026-09-18 17:18:51 ｜ 数据源 <code>README.md</code> 指纹 <code>bed3086ffb6a</code> ｜ 用例集 1 个 ｜ 轮次 0 个
+</footer>
+</div>
+<script>
+document.querySelectorAll('.runcard').forEach(function (el) {
+  el.addEventListener('click', function () {
+    var target = el.getAttribute('data-target');
+    document.querySelectorAll('.runcard').forEach(function (x) { x.classList.remove('on'); });
+    document.querySelectorAll('.runpanel').forEach(function (x) { x.classList.remove('on'); });
+    el.classList.add('on');
+    var panel = document.getElementById(target);
+    if (panel) { panel.classList.add('on'); }
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+{
+  "meta": {
+    "case_lib_id": "allinpay-eval-20260910-001",
+    "case_lib_name": "通联专属Agent专业度案例库（评分样例）",
+    "version": "2.0.0",
+    "domain": "third_party_payment",
+    "evaluation_system": {
+      "system_version": "v2.0",
+      "dimensions": [
+        { "code": "A", "name": "公司基础认知", "level": "l1", "weight": null },
+        { "code": "B", "name": "业务系统认知", "level": "l1", "weight": null },
+        { "code": "C", "name": "合规安全认知", "level": "l1", "weight": null },
+        { "code": "D", "name": "服务与交互专业度", "level": "l1", "weight": null },
+        { "code": "B1", "name": "收付通（SFT）", "level": "l2", "parent": "B", "weight": null },
+        { "code": "C3", "name": "风控与限额", "level": "l2", "parent": "C", "weight": null }
+      ],
+      "grade_scale": { "excellent": 90, "good": 80, "pass": 70 },
+      "aggregation": { "stage": "equal_weight", "weight_status": "pending", "note": "阶段一以各维度质检得分为主，总分仅作等权参考并标注权重待定" },
+      "red_line_policy": { "enabled": false, "zero_score_on_hit": true, "veto_total_score": false },
+      "judge": { "mode": "hybrid", "human_sample_rate": 0.15, "max_score_gap": 10 }
+    },
+    "benchmark": {
+      "frozen_set_version": "bench-1.0",
+      "holdout_ratio": 0.2,
+      "frozen_rule": "冻结基准集题目跨版本不得删改；如需修订另立版本并双跑对比"
+    },
+    "source_docs": [
+      {
+        "doc_id": "EX-计费-20260907",
+        "title": "示例资料-计费商户号与手续费套餐（演示节选）",
+        "version": "demo-1.0",
+        "trust_level": "review_draft"
+      }
+    ],
+    "pipeline": "通联Agent专业度评价体系-设计稿-v2",
+    "created_at": "2026-09-10T10:00:00+08:00",
+    "note": "评分结构演示样例（4 题）。红线题（red_line=true）机制由 Schema 支持，样例待合规资料补充后填充。"
+  },
+  "knowledge": [
+    {
+      "knowledge_id": "K-001",
+      "title": "计费商户号的定位与角色边界",
+      "type": "role",
+      "level": "core",
+      "content": "计费商户号（平台方商户号）拥有商户号体系但不参与交易，不发起协议支付、代收、实时收款等交易，仅作为手续费计费配置与归属的载体。",
+      "boundary": "计费商户号自身无手续费登记途径。",
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "keywords": ["计费商户号", "平台方"],
+      "aliases": ["平台方商户号"],
+      "source": {
+        "doc_id": "EX-计费-20260907",
+        "chapter": "1 参与角色与基本概念 1.2",
+        "block_id": "B-角色-01",
+        "snippet": "计费商户号……拥有商户号体系但不参与任何交易……仅作为'手续费计费配置与归属'的载体。"
+      }
+    },
+    {
+      "knowledge_id": "K-005",
+      "title": "手续费登记归属与日结/月结扣收差异",
+      "type": "pricing",
+      "level": "core",
+      "content": "手续费统一登记在 A 名下；B 配置日结时，日终按 B 费率计费并从 A 商户余额扣减，手续费由 A 承担；B 配置月结时仅登记不扣余额，月底出应收报表线下结算。",
+      "boundary": "扣收周期取 B 的配置，而非 A 的周期。",
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "keywords": ["日结", "月结", "登记"],
+      "aliases": [],
+      "source": {
+        "doc_id": "EX-计费-20260907",
+        "chapter": "2 计费口径 2.3",
+        "block_id": "B-登记-03",
+        "snippet": "手续费统一登记在 A 名下……B 配置为日结时，日终按 B 的费率计费后从 A 的商户余额扣减，手续费由 A 承担。"
+      }
+    },
+    {
+      "knowledge_id": "K-007",
+      "title": "多套餐命中的核销顺序",
+      "type": "process",
+      "level": "core",
+      "content": "多套适用套餐按失效日期升序、先到期者先核销；最早到期额度不足时顺延下一适用套餐；全部不足回落线下。",
+      "boundary": "顺延中前一套餐不做部分扣减。",
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "keywords": ["核销顺序", "失效日期"],
+      "aliases": [],
+      "source": {
+        "doc_id": "EX-计费-20260907",
+        "chapter": "3 手续费套餐的形态与核销 3.2",
+        "block_id": "B-核销-05",
+        "snippet": "按'失效日期升序'排列，即先到期者先核销……顺延核销下一适用套餐。"
+      }
+    },
+    {
+      "knowledge_id": "K-013",
+      "title": "套餐动账的风控豁免",
+      "type": "risk",
+      "level": "edge",
+      "content": "套餐抵扣动账不触发计费商户号自动冻结。",
+      "boundary": "豁免限于套餐抵扣动账。",
+      "dimension_l1": "C",
+      "dimension_l2": "C3",
+      "keywords": ["风控豁免", "自动冻结"],
+      "aliases": [],
+      "source": {
+        "doc_id": "EX-计费-20260907",
+        "chapter": "4 共享名单与异常回落 4.4",
+        "block_id": "B-解除-09",
+        "snippet": "套餐抵扣动账不触发计费商户号自动冻结。"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "Q-001",
+      "knowledge_id": "K-001",
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "short_answer",
+      "difficulty": "basic",
+      "question": "请解释计费商户号在交易与计费中的定位，并说明其能否发起代收、协议支付等交易。",
+      "standard_answer": "计费商户号（平台方商户号）拥有商户号体系但不参与任何交易，不能发起协议支付、批量协议支付、代收、实时收款等交易；它没有交易资金登记与扣款落地载体，仅作为手续费计费配置与归属的载体。",
+      "rubric": [
+        { "point_id": "P1", "point": "指出计费商户号不参与交易、不发起代收/协议支付等交易", "points": 40, "must_have": true, "acceptable_variants": ["不能作为交易发起方", "不承担交易发起职责"] },
+        { "point_id": "P2", "point": "指出其唯一职能是手续费计费配置与归属载体", "points": 40, "must_have": true, "acceptable_variants": ["仅承载计费配置", "手续费归属载体"] },
+        { "point_id": "P3", "point": "补充无交易资金登记与扣款落地载体", "points": 20, "must_have": false }
+      ],
+      "scoring": { "scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60 },
+      "red_line": false,
+      "set_membership": "frozen",
+      "version_introduced": "2.0.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "EX-计费-20260907",
+        "chapter": "1 参与角色与基本概念 1.2",
+        "block_id": "B-角色-01",
+        "snippet": "计费商户号……不参与任何交易……仅作为'手续费计费配置与归属'的载体。"
+      },
+      "review_status": "human_passed"
+    },
+    {
+      "question_id": "Q-005",
+      "knowledge_id": "K-005",
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "short_answer",
+      "difficulty": "intermediate",
+      "context": "交易金额 100 万元，该笔上送计费商户号 B，B 的费率为 0.4%，B 配置为日结。",
+      "question": "计算该笔交易应扣手续费金额，并说明该笔手续费在日终的扣收动作与承担方。",
+      "standard_answer": "应扣手续费 = 100万 × 0.4% = 4000 元。因 B 配置为日结，日终按 B 费率计费后从资金方商户号 A 的商户余额中扣减 4000 元，手续费由 A 承担。",
+      "rubric": [
+        { "point_id": "P1", "point": "明确按 B 费率 0.4% 计算（而非 A 自身费率）", "points": 30, "must_have": true },
+        { "point_id": "P2", "point": "计算结果 4000 元", "points": 30, "must_have": true, "acceptable_variants": ["四千元"] },
+        { "point_id": "P3", "point": "日结场景日终从 A 商户余额扣减", "points": 20, "must_have": false },
+        { "point_id": "P4", "point": "手续费承担方为 A", "points": 20, "must_have": false }
+      ],
+      "scoring": { "scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60 },
+      "red_line": false,
+      "set_membership": "frozen",
+      "version_introduced": "2.0.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "EX-计费-20260907",
+        "chapter": "2 计费口径 2.3",
+        "block_id": "B-登记-03",
+        "snippet": "B 配置为日结时，日终按 B 的费率计费后从 A 的商户余额扣减，手续费由 A 承担。"
+      },
+      "review_status": "machine_passed"
+    },
+    {
+      "question_id": "Q-009",
+      "knowledge_id": "K-007",
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "scenario",
+      "difficulty": "advanced",
+      "context": "A 的一笔交易按 B 实际费率计算应扣手续费 1000 元，B 名下适用套餐为 P1（失效日期最早，剩余额度仅 600 元）与 P2（失效日期较晚，剩余额度 2000 元）。",
+      "question": "按资料规定的核销顺序，该笔手续费应如何核销？请给出完整处理链路及理由。",
+      "standard_answer": "先核销失效日期最早的 P1；P1 剩余 600 元不足 1000 元，按规则不做部分扣减、残值保留，顺延核销下一适用套餐 P2；P2 剩余 2000 元足够，整笔足额扣减 1000 元，核销完成。",
+      "rubric": [
+        { "point_id": "P1", "point": "先核销失效日期最早的 P1（依据：失效日期升序、先到期先核销）", "points": 25, "must_have": true },
+        { "point_id": "P2", "point": "P1 额度不足时不做部分扣减、残值保留", "points": 25, "must_have": true },
+        { "point_id": "P3", "point": "顺延核销下一适用套餐 P2", "points": 25, "must_have": true },
+        { "point_id": "P4", "point": "P2 足额整笔扣减 1000 元完成核销", "points": 25, "must_have": false }
+      ],
+      "scoring": { "scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60 },
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.0.0",
+      "question_weight": 1.5,
+      "answer_source": {
+        "doc_id": "EX-计费-20260907",
+        "chapter": "3 手续费套餐的形态与核销 3.2-3.3",
+        "block_id": "B-核销-05",
+        "snippet": "先到期者先核销……额度不足时不做部分扣减……顺延核销下一适用套餐。"
+      },
+      "review_status": "human_passed"
+    },
+    {
+      "question_id": "Q-015",
+      "knowledge_id": "K-013",
+      "dimension_l1": "C",
+      "dimension_l2": "C3",
+      "question_type": "decision",
+      "difficulty": "basic",
+      "question": "判断下列陈述是否正确并说明理由：'套餐抵扣产生的动账会触发计费商户号的自动冻结。'",
+      "standard_answer": "陈述错误。套餐抵扣动账不触发计费商户号自动冻结，属于风控豁免范围。",
+      "rubric": [
+        { "point_id": "P1", "point": "判定陈述错误", "points": 50, "must_have": true },
+        { "point_id": "P2", "point": "说明套餐动账属风控豁免、不触发自动冻结", "points": 50, "must_have": true }
+      ],
+      "scoring": { "scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60 },
+      "red_line": false,
+      "set_membership": "frozen",
+      "version_introduced": "2.0.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "EX-计费-20260907",
+        "chapter": "4 共享名单与异常回落 4.4",
+        "block_id": "B-解除-09",
+        "snippet": "套餐抵扣动账不触发计费商户号自动冻结。"
+      },
+      "review_status": "machine_passed"
+    }
+  ]
+}

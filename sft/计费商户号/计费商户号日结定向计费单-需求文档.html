@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>需求文档 — 计费商户号日结定向计费单</title>
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#1a73e8;--primary-dark:#0d47a1;--secondary:#34a853;--warning:#fbbc04;--danger:#ea4335;--purple:#9c27b0;--orange:#ff6d00;--teal:#00bcd4;--bg:#f8f9fa;--card:#fff;--text:#202124;--text2:#5f6368;--border:#e8eaed;--shadow:0 2px 8px rgba(0,0,0,.08)}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:15px}
+/* Header */
+.doc-header{background:linear-gradient(135deg,#0d47a1,#1a73e8 50%,#4a90e2);color:#fff;padding:48px 40px 40px;text-align:center}
+.doc-header h1{font-size:2.2rem;font-weight:700;margin-bottom:8px}
+.doc-header p{font-size:1rem;opacity:.92;max-width:700px;margin:0 auto}
+.doc-meta{display:flex;justify-content:center;gap:24px;margin-top:20px;flex-wrap:wrap;font-size:.85rem}
+.doc-meta span{background:rgba(255,255,255,.18);padding:4px 14px;border-radius:16px}
+/* Layout */
+.container{max-width:1100px;margin:0 auto;padding:32px 24px}
+.toc{background:var(--card);border-radius:12px;padding:24px 28px;box-shadow:var(--shadow);margin-bottom:32px}
+.toc h2{font-size:1.2rem;margin-bottom:14px;color:var(--primary)}
+.toc ol{padding-left:20px}
+.toc li{padding:3px 0;font-size:.92rem}
+.toc a{color:var(--primary);text-decoration:none}
+.toc a:hover{text-decoration:underline}
+/* Section */
+.sec{margin-bottom:40px}
+.sec-title{display:flex;align-items:center;gap:10px;font-size:1.5rem;font-weight:600;margin-bottom:18px;padding-bottom:10px;border-bottom:3px solid var(--primary)}
+.sec-title i{color:var(--primary);font-size:1.6rem}
+.sub-title{font-size:1.15rem;font-weight:600;color:var(--primary-dark);margin:20px 0 10px;padding-left:12px;border-left:4px solid var(--primary)}
+/* Card */
+.card{background:var(--card);border-radius:12px;padding:24px;box-shadow:var(--shadow);margin-bottom:20px}
+.card h3{color:var(--primary);font-size:1.1rem;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.card p,.card li{color:var(--text2);font-size:.93rem;line-height:1.8}
+/* Table */
+.dtable{width:100%;border-collapse:collapse;font-size:.88rem;margin:12px 0}
+.dtable thead{background:linear-gradient(135deg,#e3f2fd,#bbdefb)}
+.dtable th{padding:10px 12px;text-align:left;font-weight:600;color:var(--primary-dark);border-bottom:2px solid #90caf9;white-space:nowrap}
+.dtable td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.dtable tbody tr:hover{background:#f5f8ff}
+.fn{font-family:Consolas,monospace;color:var(--primary);font-weight:500}
+.ft{font-family:Consolas,monospace;color:var(--purple);font-size:.82rem}
+.fr{display:inline-block;background:var(--danger);color:#fff;font-size:.7rem;padding:1px 5px;border-radius:6px;margin-left:3px}
+.fo{display:inline-block;background:var(--text2);color:#fff;font-size:.7rem;padding:1px 5px;border-radius:6px;margin-left:3px}
+/* Highlight */
+.hbox{border-radius:10px;padding:16px 20px;margin:16px 0}
+.hbox.green{background:linear-gradient(135deg,#e8f5e9,#f1f8e9);border:1px solid #a5d6a7}
+.hbox.orange{background:linear-gradient(135deg,#fff3e0,#fff8e1);border:1px solid #ffcc80}
+.hbox.red{background:linear-gradient(135deg,#fce4ec,#fff5f5);border:1px solid #ef9a9a}
+.hbox.blue{background:linear-gradient(135deg,#e3f2fd,#f5f5f5);border:1px solid #90caf9}
+.hbox h4{margin-bottom:8px;display:flex;align-items:center;gap:6px;font-size:.95rem}
+.hbox.green h4{color:var(--secondary)} .hbox.orange h4{color:var(--orange)} .hbox.red h4{color:var(--danger)} .hbox.blue h4{color:var(--primary)}
+.hbox ul{list-style:none;padding:0} .hbox li{padding:3px 0;font-size:.88rem;color:var(--text2);display:flex;align-items:flex-start;gap:6px}
+.hbox li i{margin-top:3px;font-size:.9rem}
+/* Flow */
+.flow-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin:16px 0}
+.flow-box{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:100px}
+.flow-icon{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.flow-label{font-size:.82rem;font-weight:600;text-align:center}
+.flow-desc{font-size:.72rem;color:var(--text2);text-align:center}
+.flow-arrow{font-size:1.2rem;color:var(--text2)}
+/* State */
+.state-row{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.state-box{flex:1;min-width:140px;padding:14px;border-radius:10px;text-align:center;border:2px solid}
+.state-box .si{font-size:1.6rem;margin-bottom:6px}
+.state-box .sn{font-weight:600;font-size:.9rem}
+.state-box .sd{font-size:.78rem;color:var(--text2)}
+.sp{border-color:var(--warning);background:#fffde7} .sp .si{color:var(--warning)}
+.spr{border-color:var(--primary);background:#e3f2fd} .spr .si{color:var(--primary)}
+.ss{border-color:var(--secondary);background:#e8f5e9} .ss .si{color:var(--secondary)}
+.sf{border-color:var(--danger);background:#fce4ec} .sf .si{color:var(--danger)}
+.sv{border-color:var(--text2);background:#f5f5f5} .sv .si{color:var(--text2)}
+/* Transition */
+.tr-row{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:6px;background:#f8f9fa;font-size:.85rem;margin:4px 0}
+.tr-from,.tr-to{font-weight:600;min-width:70px}
+.tr-arrow{color:var(--primary);font-size:1.1rem}
+.tr-cond{color:var(--text2);font-size:.8rem;flex:1}
+/* Compare */
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:16px 0}
+.cmp-card{background:var(--card);border-radius:12px;padding:20px;box-shadow:var(--shadow);border-top:4px solid var(--border)}
+.cmp-card.hl{border-top-color:var(--primary);position:relative}
+.cmp-card .badge{position:absolute;top:10px;right:10px;background:var(--primary);color:#fff;font-size:.7rem;padding:2px 8px;border-radius:8px}
+.cmp-card h4{font-size:1rem;margin-bottom:10px}
+.cmp-card .cl{font-size:.78rem;color:var(--text2)} .cmp-card .cv{font-size:.9rem;font-weight:500;margin-bottom:8px}
+.cmp-card ul{list-style:none;padding:0} .cmp-card li{padding:3px 0;font-size:.82rem;color:var(--text2)}
+/* API */
+.api-block{background:#1e1e1e;color:#d4d4d4;border-radius:10px;padding:20px;margin:12px 0;font-family:Consolas,monospace;font-size:.85rem;overflow-x:auto;white-space:pre-wrap}
+.api-block .key{color:#9cdcfe} .api-block .str{color:#ce9178} .api-block .num{color:#b5cea8} .api-block .comment{color:#6a9955}
+/* Tag */
+.tag{display:inline-block;padding:2px 8px;border-radius:8px;font-size:.75rem;font-weight:500}
+.tag.get{background:#e8f5e9;color:#2e7d32} .tag.post{background:#e3f2fd;color:#1565c0} .tag.put{background:#fff3e0;color:#e65100}
+/* Rev */
+.rev-table{width:100%;border-collapse:collapse;font-size:.85rem;margin:12px 0}
+.rev-table th{background:#f5f5f5;padding:8px 12px;text-align:left;font-weight:600;border-bottom:2px solid var(--border)}
+.rev-table td{padding:8px 12px;border-bottom:1px solid var(--border)}
+@media(max-width:768px){.cmp-grid{grid-template-columns:1fr}.state-row{flex-direction:column}.flow-row{flex-direction:column}.flow-arrow{transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+
+<div class="doc-header">
+    <h1><i class="ri-file-text-line"></i> 需求文档</h1>
+    <p>计费商户号日结定向计费单 — 手续费从计费商户号自身余额扣收</p>
+    <div class="doc-meta">
+        <span><i class="ri-hashtag"></i> 版本 V1.0</span>
+        <span><i class="ri-calendar-line"></i> 2026-09-28</span>
+        <span><i class="ri-user-line"></i> 状态：待评审</span>
+        <span><i class="ri-shield-check-line"></i> 密级：内部</span>
+    </div>
+</div>
+
+<div class="container">
+
+<!-- 目录 -->
+<div class="toc">
+    <h2><i class="ri-list-unordered"></i> 目录</h2>
+    <ol>
+        <li><a href="#sec1">需求背景与目标</a></li>
+        <li><a href="#sec2">术语定义与角色说明</a></li>
+        <li><a href="#sec3">业务规则</a>
+            <ol style="padding-left:20px">
+                <li><a href="#sec3-1">扣收模式对比</a></li>
+                <li><a href="#sec3-2">自动判定逻辑</a></li>
+                <li><a href="#sec3-3">计费规则</a></li>
+            </ol>
+        </li>
+        <li><a href="#sec4">业务流程设计</a>
+            <ol style="padding-left:20px">
+                <li><a href="#sec4-1">日终处理流程</a></li>
+                <li><a href="#sec4-2">状态机设计</a></li>
+                <li><a href="#sec4-3">重试与异常处理</a></li>
+            </ol>
+        </li>
+        <li><a href="#sec5">数据模型</a>
+            <ol style="padding-left:20px">
+                <li><a href="#sec5-1">定向计费单表</a></li>
+                <li><a href="#sec5-2">计费单明细表</a></li>
+                <li><a href="#sec5-3">欠费台账表</a></li>
+                <li><a href="#sec5-4">报表推送配置表</a></li>
+            </ol>
+        </li>
+        <li><a href="#sec6">管理页面需求</a>
+            <ol style="padding-left:20px">
+                <li><a href="#sec6-1">结算单查询增强</a></li>
+                <li><a href="#sec6-2">操作功能说明</a></li>
+                <li><a href="#sec6-3">交互说明</a></li>
+                <li><a href="#sec6-4">结算明细报表与SFTP推送</a></li>
+            </ol>
+        </li>
+        <li><a href="#sec7">接口需求</a></li>
+        <li><a href="#sec8">非功能性需求</a></li>
+        <li><a href="#sec9">影响范围与兼容性</a></li>
+        <li><a href="#sec10">验收标准</a></li>
+        <li><a href="#sec11">修订记录</a></li>
+    </ol>
+</div>
+
+<!-- 1. 背景 -->
+<section class="sec" id="sec1">
+    <h2 class="sec-title"><i class="ri-lightbulb-line"></i> 1. 需求背景与目标</h2>
+    <div class="card">
+        <h3><i class="ri-question-line"></i> 1.1 业务现状</h3>
+        <p>在收付通运营端管理平台现有体系中，<strong>计费商户号（B）</strong>仅作为费率配置与归属的载体，不参与任何交易。当资金方商户号（A）在报文"自定义用户"字段上送计费商户号 B 后，该笔交易的手续费费率与扣收周期全部按 B 的配置执行。</p>
+        <p style="margin-top:8px">当前<strong>日结模式</strong>下，日终按 B 的费率计费后，手续费<strong>从资金方商户号 A 的余额扣收</strong>，即手续费由 A 承担。但在部分平台型业务场景中，平台方（持有计费商户号 B）希望<strong>由自身承担手续费</strong>，而非转嫁给资金方 A。</p>
+    </div>
+    <div class="card">
+        <h3><i class="ri-focus-3-line"></i> 1.2 需求目标</h3>
+        <p>新增一种手续费扣收方式：当计费商户号 B 的手续费配置为<strong>日结</strong>时，日终自动生成<strong>定向计费单</strong>，直接从<strong>计费商户号 B 自身的余额</strong>扣收手续费。</p>
+        <ul style="list-style:none;padding:8px 0 0">
+            <li style="padding:4px 0;font-size:.9rem;color:var(--text2)"><i class="ri-checkbox-circle-line" style="color:var(--secondary)"></i> 无需额外配置开关，由 B 的商户类型 + 日结配置自动判定</li>
+            <li style="padding:4px 0;font-size:.9rem;color:var(--text2)"><i class="ri-checkbox-circle-line" style="color:var(--secondary)"></i> B 余额不足时仅标记欠费，不影响 A 的交易</li>
+            <li style="padding:4px 0;font-size:.9rem;color:var(--text2)"><i class="ri-checkbox-circle-line" style="color:var(--secondary)"></i> 在现有结算单处理页面中增强查询与异常处理能力</li>
+        </ul>
+    </div>
+</section>
+
+<!-- 2. 术语 -->
+<section class="sec" id="sec2">
+    <h2 class="sec-title"><i class="ri-book-open-line"></i> 2. 术语定义与角色说明</h2>
+    <div class="card">
+        <table class="dtable">
+            <thead><tr><th>术语</th><th>别名</th><th>定义</th></tr></thead>
+            <tbody>
+                <tr><td><strong>计费商户号</strong></td><td>平台方商户号</td><td>拥有商户号体系但不参与任何交易，仅作为手续费计费配置与归属的载体。手续费统一登记在实际交易落地的资金方商户号名下。平台方可持有多个计费商户号（B/C/D）。</td></tr>
+                <tr><td><strong>资金方商户号</strong></td><td>主扣款商户号</td><td>实际交易主体（A），协议支付、代收、实时收款等交易均由 A 发起，交易资金在 A 名下登记与扣款。</td></tr>
+                <tr><td><strong>定向计费单</strong></td><td>日结扣收单</td><td><span class="tag post">新增</span> 日终为每个计费商户号 B 生成的汇总扣收凭证，记录当日应扣手续费金额，并从 B 的余额执行扣收。</td></tr>
+                <tr><td><strong>自定义用户字段</strong></td><td>—</td><td>交易报文中用于上送计费商户号 B 的字段。上送后费率口径切换为 B 的配置；为空则按 A 默认逻辑处理。</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- 3. 业务规则 -->
+<section class="sec" id="sec3">
+    <h2 class="sec-title"><i class="ri-scales-3-line"></i> 3. 业务规则</h2>
+
+    <div class="sub-title" id="sec3-1">3.1 扣收模式对比</div>
+    <div class="cmp-grid">
+        <div class="cmp-card" style="border-top-color:var(--text2)">
+            <h4>原有日结（从 A 扣）</h4>
+            <div class="cl">扣收方</div><div class="cv">资金方商户号 A</div>
+            <div class="cl">触发条件</div><div class="cv">B 配置为日结</div>
+            <ul><li>✓ 日终按 B 费率计费</li><li>✓ 从 A 余额扣减</li><li>✓ 手续费由 A 承担</li></ul>
+        </div>
+        <div class="cmp-card hl">
+            <span class="badge">新增</span>
+            <h4 style="color:var(--primary)">新日结（从 B 扣）</h4>
+            <div class="cl">扣收方</div><div class="cv" style="color:var(--primary)">计费商户号 B</div>
+            <div class="cl">触发条件</div><div class="cv">B 为计费商户号 + 日结</div>
+            <ul><li>✓ 日终按 B 费率计费</li><li>✓ 生成定向计费单</li><li>✓ 从 B 余额扣减</li><li>✓ 手续费由 B 承担</li><li>✓ B 余额不足则标记欠费</li></ul>
+        </div>
+        <div class="cmp-card" style="border-top-color:var(--orange)">
+            <h4>月结（线下结算）</h4>
+            <div class="cl">扣收方</div><div class="cv">平台方线下结算</div>
+            <div class="cl">触发条件</div><div class="cv">B 配置为月结</div>
+            <ul><li>✓ 日终仅登记不计提</li><li>✓ 月底出具应收报表</li><li>✓ 线下与 B 结算</li></ul>
+        </div>
+    </div>
+
+    <div class="sub-title" id="sec3-2">3.2 自动判定逻辑</div>
+    <div class="hbox blue">
+        <h4><i class="ri-code-s-slash-line"></i> 判定规则（伪代码）</h4>
+        <ul>
+            <li><i class="ri-arrow-right-line" style="color:var(--primary)"></i> <code>IF</code> 报文"自定义用户"字段非空 <code>AND</code> 上送的商户号类型为"计费商户号" <code>AND</code> 该计费商户号的扣收周期 = "日结"</li>
+            <li><i class="ri-arrow-right-line" style="color:var(--primary)"></i> <code>THEN</code> 日终走「定向计费单」模式，从 B 余额扣收</li>
+            <li><i class="ri-arrow-right-line" style="color:var(--primary)"></i> <code>ELSE IF</code> 扣收周期 = "月结" → 走原有月结线下结算流程</li>
+            <li><i class="ri-arrow-right-line" style="color:var(--primary)"></i> <code>ELSE</code>（"自定义用户"为空）→ 按 A 的默认计费逻辑处理</li>
+        </ul>
+    </div>
+
+    <div class="sub-title" id="sec3-3">3.3 计费规则</div>
+    <div class="card">
+        <table class="dtable">
+            <thead><tr><th>规则项</th><th>说明</th></tr></thead>
+            <tbody>
+                <tr><td><strong>费率来源</strong></td><td>取计费商户号 B 的手续费参数配置，与 A 无关</td></tr>
+                <tr><td><strong>计费基数</strong></td><td>当日所有归属 B 的交易（通过"自定义用户"字段关联），按交易金额汇总</td></tr>
+                <tr><td><strong>汇总粒度</strong></td><td>同一 B 同一自然日生成<strong>一张</strong>汇总计费单，不逐笔生成</td></tr>
+                <tr><td><strong>计费方式</strong></td><td>支持：按比例（RATIO）/ 按笔固定（FIXED）/ 阶梯计费（STEP），取 B 的配置</td></tr>
+                <tr><td><strong>扣收来源</strong></td><td>仅从 B 的可用余额扣收，余额不足则标记为扣收失败</td></tr>
+                <tr><td><strong>对 A 的影响</strong></td><td>扣收失败<strong>不影响</strong> A 的交易处理，A 的交易正常完成</td></tr>
+                <tr><td><strong>对 B 的影响</strong></td><td>扣收失败<strong>不冻结</strong> B 的其他资金，B 可继续接收后续计费单</td></tr>
+                <tr><td><strong>计费单不可修改</strong></td><td>计费单一旦生成，金额<strong>不可修改</strong>，仅支持作废（需审批）</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- 4. 业务流程 -->
+<section class="sec" id="sec4">
+    <h2 class="sec-title"><i class="ri-flow-chart"></i> 4. 业务流程设计</h2>
+
+    <div class="sub-title" id="sec4-1">4.1 日终处理流程</div>
+    <div class="card">
+        <div class="flow-row">
+            <div class="flow-box"><div class="flow-icon" style="background:linear-gradient(135deg,#1a73e8,#4a90e2)"><i class="ri-time-line"></i></div><div class="flow-label">① 日终触发</div><div class="flow-desc">日终批处理启动</div></div>
+            <div class="flow-arrow"><i class="ri-arrow-right-line"></i></div>
+            <div class="flow-box"><div class="flow-icon" style="background:linear-gradient(135deg,#9c27b0,#ba68c8)"><i class="ri-filter-3-line"></i></div><div class="flow-label">② 归集数据</div><div class="flow-desc">按 B 汇总当日手续费</div></div>
+            <div class="flow-arrow"><i class="ri-arrow-right-line"></i></div>
+            <div class="flow-box"><div class="flow-icon" style="background:linear-gradient(135deg,#ff6d00,#ff9800)"><i class="ri-calculator-line"></i></div><div class="flow-label">③ 生成计费单</div><div class="flow-desc">状态=PENDING</div></div>
+            <div class="flow-arrow"><i class="ri-arrow-right-line"></i></div>
+            <div class="flow-box"><div class="flow-icon" style="background:linear-gradient(135deg,#34a853,#66bb6a)"><i class="ri-wallet-3-line"></i></div><div class="flow-label">④ 查 B 余额</div><div class="flow-desc">状态→PROCESSING</div></div>
+            <div class="flow-arrow"><i class="ri-arrow-right-line"></i></div>
+            <div class="flow-box"><div class="flow-icon" style="background:linear-gradient(135deg,#00897b,#26a69a)"><i class="ri-balance-scale-line"></i></div><div class="flow-label">⑤ 余额判定</div><div class="flow-desc">余额 ≥ 应扣？</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px">
+            <div class="hbox green" style="margin:0">
+                <h4><i class="ri-checkbox-circle-line"></i> 余额充足</h4>
+                <ul><li><i class="ri-arrow-right-line" style="color:var(--secondary)"></i> 从 B 可用余额扣减</li><li><i class="ri-arrow-right-line" style="color:var(--secondary)"></i> 状态 → SUCCESS</li><li><i class="ri-arrow-right-line" style="color:var(--secondary)"></i> 记录扣收时间和流水号</li><li><i class="ri-arrow-right-line" style="color:var(--secondary)"></i> B 账户明细新增"手续费扣收"记录</li></ul>
+            </div>
+            <div class="hbox red" style="margin:0">
+                <h4><i class="ri-close-circle-line"></i> 余额不足</h4>
+                <ul><li><i class="ri-arrow-right-line" style="color:var(--danger)"></i> 状态 → FAILED</li><li><i class="ri-arrow-right-line" style="color:var(--danger)"></i> 记录失败原因"余额不足"</li><li><i class="ri-arrow-right-line" style="color:var(--danger)"></i> 写入欠费台账</li><li><i class="ri-arrow-right-line" style="color:var(--danger)"></i> 设置 next_retry_date = 次日</li></ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="sub-title" id="sec4-2">4.2 状态机设计</div>
+    <div class="state-row">
+        <div class="state-box sp"><div class="si"><i class="ri-time-line"></i></div><div class="sn">待处理 PENDING</div><div class="sd">已生成，等待扣收</div></div>
+        <div class="state-box spr"><div class="si"><i class="ri-loader-4-line"></i></div><div class="sn">扣收中 PROCESSING</div><div class="sd">正在执行余额扣减</div></div>
+        <div class="state-box ss"><div class="si"><i class="ri-checkbox-circle-line"></i></div><div class="sn">已结算 SUCCESS</div><div class="sd">扣收成功</div></div>
+        <div class="state-box sf"><div class="si"><i class="ri-close-circle-line"></i></div><div class="sn">扣收失败 FAILED</div><div class="sd">余额不足</div></div>
+        <div class="state-box sv"><div class="si"><i class="ri-forbid-line"></i></div><div class="sn">已作废 VOID</div><div class="sd">运营手动作废</div></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+        <h3><i class="ri-arrow-left-right-line"></i> 状态流转规则</h3>
+        <div class="tr-row"><span class="tr-from" style="color:var(--warning)">PENDING</span><span class="tr-arrow"><i class="ri-arrow-right-line"></i></span><span class="tr-to" style="color:var(--primary)">PROCESSING</span><span class="tr-cond">日终批处理开始执行余额校验</span></div>
+        <div class="tr-row"><span class="tr-from" style="color:var(--primary)">PROCESSING</span><span class="tr-arrow"><i class="ri-arrow-right-line"></i></span><span class="tr-to" style="color:var(--secondary)">SUCCESS</span><span class="tr-cond">余额充足，扣收成功</span></div>
+        <div class="tr-row"><span class="tr-from" style="color:var(--primary)">PROCESSING</span><span class="tr-arrow"><i class="ri-arrow-right-line"></i></span><span class="tr-to" style="color:var(--danger)">FAILED</span><span class="tr-cond">余额不足，扣收失败</span></div>
+        <div class="tr-row"><span class="tr-from" style="color:var(--danger)">FAILED</span><span class="tr-arrow"><i class="ri-arrow-right-line"></i></span><span class="tr-to" style="color:var(--primary)">PROCESSING</span><span class="tr-cond">运营手动重试 或 次日日终自动重试（retry_count &lt; max_retry）</span></div>
+        <div class="tr-row"><span class="tr-from" style="color:var(--warning)">PENDING</span><span class="tr-arrow"><i class="ri-arrow-right-line"></i></span><span class="tr-to" style="color:var(--text2)">VOID</span><span class="tr-cond">运营人员手动作废（需审批，填写作废原因）</span></div>
+    </div>
+
+    <div class="sub-title" id="sec4-3">4.3 重试与异常处理</div>
+    <div class="card">
+        <table class="dtable">
+            <thead><tr><th>策略项</th><th>说明</th></tr></thead>
+            <tbody>
+                <tr><td><strong>自动重试</strong></td><td>日终批处理时，自动扫描 status=FAILED 且 retry_count &lt; max_retry 且 next_retry_date ≤ 当日 的计费单，纳入当日扣收批次</td></tr>
+                <tr><td><strong>手动重试</strong></td><td>运营人员在管理页面点击「重试扣收」按钮，手动触发扣收（需权限 billing_settlement_order_retry）</td></tr>
+                <tr><td><strong>最大重试次数</strong></td><td>默认 3 次（含首次扣收），超过后状态保持 FAILED，需运营人工介入</td></tr>
+                <tr><td><strong>超限处理</strong></td><td>超过最大重试次数后进入欠费台账，运营可选：① 手动充值 B 后重试 ② 作废该计费单 ③ 线下催收后手动标记已补缴</td></tr>
+                <tr><td><strong>作废操作</strong></td><td>需填写作废原因，需审批权限（billing_settlement_order_void），作废后不可恢复</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="hbox orange">
+        <h4><i class="ri-error-warning-line"></i> 关键约束</h4>
+        <ul>
+            <li><i class="ri-close-circle-line" style="color:var(--orange)"></i> 扣收失败<strong>不影响</strong>资金方 A 的交易正常处理</li>
+            <li><i class="ri-close-circle-line" style="color:var(--orange)"></i> 扣收失败<strong>不冻结</strong> B 的其他资金</li>
+            <li><i class="ri-close-circle-line" style="color:var(--orange)"></i> 同一 B 同一天只生成<strong>一张</strong>汇总计费单</li>
+            <li><i class="ri-close-circle-line" style="color:var(--orange)"></i> 计费单金额一旦生成<strong>不可修改</strong></li>
+        </ul>
+    </div>
+</section>
+
+<!-- 5. 数据模型 -->
+<section class="sec" id="sec5">
+    <h2 class="sec-title"><i class="ri-database-2-line"></i> 5. 数据模型</h2>
+
+    <div class="sub-title" id="sec5-1">5.1 定向计费单表 (billing_settlement_order)</div>
+    <div class="card">
+        <p style="margin-bottom:12px">核心业务表，记录每日每个计费商户号的定向扣收计费单。</p>
+        <div style="overflow-x:auto"><table class="dtable"><thead><tr><th>字段名</th><th>类型</th><th>必填</th><th>说明</th></tr></thead><tbody>
+            <tr><td><span class="fn">id</span></td><td><span class="ft">BIGINT</span></td><td><span class="fr">必填</span></td><td>主键，自增</td></tr>
+            <tr><td><span class="fn">order_no</span></td><td><span class="ft">VARCHAR(32)</span></td><td><span class="fr">必填</span></td><td>计费单号，全局唯一。规则：BSO + 日期(8位) + 流水号(8位)</td></tr>
+            <tr><td><span class="fn">billing_merchant_no</span></td><td><span class="ft">VARCHAR(20)</span></td><td><span class="fr">必填</span></td><td>计费商户号 B</td></tr>
+            <tr><td><span class="fn">billing_merchant_name</span></td><td><span class="ft">VARCHAR(100)</span></td><td><span class="fr">必填</span></td><td>计费商户号名称</td></tr>
+            <tr><td><span class="fn">settlement_date</span></td><td><span class="ft">DATE</span></td><td><span class="fr">必填</span></td><td>结算日期（交易发生日）</td></tr>
+            <tr><td><span class="fn">generate_time</span></td><td><span class="ft">DATETIME</span></td><td><span class="fr">必填</span></td><td>生成时间</td></tr>
+            <tr><td><span class="fn">trade_count</span></td><td><span class="ft">INT</span></td><td><span class="fr">必填</span></td><td>关联交易笔数</td></tr>
+            <tr><td><span class="fn">trade_total_amount</span></td><td><span class="ft">DECIMAL(18,2)</span></td><td><span class="fr">必填</span></td><td>关联交易总金额（分）</td></tr>
+            <tr><td><span class="fn">fee_rate</span></td><td><span class="ft">DECIMAL(10,6)</span></td><td><span class="fr">必填</span></td><td>适用费率</td></tr>
+            <tr><td><span class="fn">fee_type</span></td><td><span class="ft">VARCHAR(20)</span></td><td><span class="fr">必填</span></td><td>RATIO / FIXED / STEP</td></tr>
+            <tr><td><span class="fn">fee_amount</span></td><td><span class="ft">DECIMAL(18,2)</span></td><td><span class="fr">必填</span></td><td>应扣手续费（分）</td></tr>
+            <tr><td><span class="fn">actual_deduct_amount</span></td><td><span class="ft">DECIMAL(18,2)</span></td><td><span class="fo">选填</span></td><td>实际扣收金额（分）</td></tr>
+            <tr><td><span class="fn">status</span></td><td><span class="ft">VARCHAR(20)</span></td><td><span class="fr">必填</span></td><td>PENDING / PROCESSING / SUCCESS / FAILED / VOID</td></tr>
+            <tr><td><span class="fn">b_balance_before</span></td><td><span class="ft">DECIMAL(18,2)</span></td><td><span class="fo">选填</span></td><td>扣收前 B 余额（分）</td></tr>
+            <tr><td><span class="fn">b_balance_after</span></td><td><span class="ft">DECIMAL(18,2)</span></td><td><span class="fo">选填</span></td><td>扣收后 B 余额（分）</td></tr>
+            <tr><td><span class="fn">deduct_time</span></td><td><span class="ft">DATETIME</span></td><td><span class="fo">选填</span></td><td>实际扣收时间</td></tr>
+            <tr><td><span class="fn">deduct_serial_no</span></td><td><span class="ft">VARCHAR(32)</span></td><td><span class="fo">选填</span></td><td>扣收流水号</td></tr>
+            <tr><td><span class="fn">fail_reason</span></td><td><span class="ft">VARCHAR(200)</span></td><td><span class="fo">选填</span></td><td>失败原因</td></tr>
+            <tr><td><span class="fn">retry_count</span></td><td><span class="ft">INT</span></td><td><span class="fr">必填</span></td><td>重试次数，初始 0</td></tr>
+            <tr><td><span class="fn">max_retry</span></td><td><span class="ft">INT</span></td><td><span class="fr">必填</span></td><td>最大重试次数，默认 3</td></tr>
+            <tr><td><span class="fn">next_retry_date</span></td><td><span class="ft">DATE</span></td><td><span class="fo">选填</span></td><td>下次重试日期</td></tr>
+            <tr><td><span class="fn">void_reason</span></td><td><span class="ft">VARCHAR(200)</span></td><td><span class="fo">选填</span></td><td>作废原因</td></tr>
+            <tr><td><span class="fn">operator</span></td><td><span class="ft">VARCHAR(50)</span></td><td><span class="fo">选填</span></td><td>操作人</td></tr>
+            <tr><td><span class="fn">created_at</span></td><td><span class="ft">DATETIME</span></td><td><span class="fr">必填</span></td><td>创建时间</td></tr>
+            <tr><td><span class="fn">updated_at</span></td><td><span class="ft">DATETIME</span></td><td><span class="fr">必填</span></td><td>更新时间</td></tr>
+        </tbody></table></div>
+    </div>
+
+    <div class="sub-title" id="sec5-2">5.2 计费单明细表 (billing_settlement_detail)</div>
+    <div class="card">
+        <p style="margin-bottom:12px">关联原始交易明细，用于追溯和对账。</p>
+        <div style="overflow-x:auto"><table class="dtable"><thead><tr><th>字段名</th><th>类型</th><th>必填</th><th>说明</th></tr></thead><tbody>
+            <tr><td><span class="fn">id</span></td><td><span class="ft">BIGINT</span></td><td><span class="fr">必填</span></td><td>主键</td></tr>
+            <tr><td><span class="fn">order_no</span></td><td><span class="ft">VARCHAR(32)</span></td><td><span class="fr">必填</span></td><td>关联计费单号</td></tr>
+            <tr><td><span class="fn">fund_merchant_no</span></td><td><span class="ft">VARCHAR(20)</span></td><td><span class="fr">必填</span></td><td>资金方商户号 A</td></tr>
+            <tr><td><span class="fn">trade_serial_no</span></td><td><span class="ft">VARCHAR(32)</span></td><td><span class="fr">必填</span></td><td>原始交易流水号</td></tr>
+            <tr><td><span class="fn">trade_time</span></td><td><span class="ft">DATETIME</span></td><td><span class="fr">必填</span></td><td>交易时间</td></tr>
+            <tr><td><span class="fn">trade_amount</span></td><td><span class="ft">DECIMAL(18,2)</span></td><td><span class="fr">必填</span></td><td>交易金额（分）</td></tr>
+            <tr><td><span class="fn">trade_fee_amount</span></td><td><span class="ft">DECIMAL(18,2)</span></td><td><span class="fr">必填</span></td><td>该笔手续费（分）</td></tr>
+            <tr><td><span class="fn">trade_type</span></td><td><span class="ft">VARCHAR(20)</span></td><td><span class="fr">必填</span></td><td>COLLECT / PAY / PROTOCOL_PAY</td></tr>
+        </tbody></table></div>
+    </div>
+
+    <div class="sub-title" id="sec5-3">5.3 欠费台账表 (billing_overdue_ledger)</div>
+    <div class="card">
+        <p style="margin-bottom:12px">跟踪扣收失败后的欠费记录。</p>
+        <div style="overflow-x:auto"><table class="dtable"><thead><tr><th>字段名</th><th>类型</th><th>必填</th><th>说明</th></tr></thead><tbody>
+            <tr><td><span class="fn">id</span></td><td><span class="ft">BIGINT</span></td><td><span class="fr">必填</span></td><td>主键</td></tr>
+            <tr><td><span class="fn">order_no</span></td><td><span class="ft">VARCHAR(32)</span></td><td><span class="fr">必填</span></td><td>关联计费单号</td></tr>
+            <tr><td><span class="fn">billing_merchant_no</span></td><td><span class="ft">VARCHAR(20)</span></td><td><span class="fr">必填</span></td><td>欠费商户号</td></tr>
+            <tr><td><span class="fn">overdue_amount</span></td><td><span class="ft">DECIMAL(18,2)</span></td><td><span class="fr">必填</span></td><td>欠费金额（分）</td></tr>
+            <tr><td><span class="fn">overdue_date</span></td><td><span class="ft">DATE</span></td><td><span class="fr">必填</span></td><td>欠费日期</td></tr>
+            <tr><td><span class="fn">status</span></td><td><span class="ft">VARCHAR(20)</span></td><td><span class="fr">必填</span></td><td>OVERDUE / RECOVERED / WRITTEN_OFF</td></tr>
+            <tr><td><span class="fn">recover_time</span></td><td><span class="ft">DATETIME</span></td><td><span class="fo">选填</span></td><td>补缴完成时间</td></tr>
+            <tr><td><span class="fn">remark</span></td><td><span class="ft">VARCHAR(500)</span></td><td><span class="fo">选填</span></td><td>备注</td></tr>
+        </tbody></table></div>
+    </div>
+
+    <div class="sub-title" id="sec5-4">5.4 报表推送配置表 (billing_report_config)</div>
+    <div class="card">
+        <p style="margin-bottom:12px">每个计费商户号 B 的报表生成与 SFTP 推送配置，一对一绑定。</p>
+        <div style="overflow-x:auto"><table class="dtable"><thead><tr><th>字段名</th><th>类型</th><th>必填</th><th>说明</th></tr></thead><tbody>
+            <tr><td><span class="fn">id</span></td><td><span class="ft">BIGINT</span></td><td><span class="fr">必填</span></td><td>主键，自增</td></tr>
+            <tr><td><span class="fn">billing_merchant_no</span></td><td><span class="ft">VARCHAR(20)</span></td><td><span class="fr">必填</span></td><td>计费商户号 B（唯一索引）</td></tr>
+            <tr><td><span class="fn">report_enabled</span></td><td><span class="ft">TINYINT(1)</span></td><td><span class="fr">必填</span></td><td>是否启用报表推送：0=关闭，1=开启</td></tr>
+            <tr><td><span class="fn">report_format</span></td><td><span class="ft">VARCHAR(10)</span></td><td><span class="fr">必填</span></td><td>报表格式：CSV / EXCEL / JSON</td></tr>
+            <tr><td><span class="fn">report_content</span></td><td><span class="ft">VARCHAR(50)</span></td><td><span class="fr">必填</span></td><td>报表内容类型：SUMMARY（汇总）/ DETAIL（明细）/ BOTH（两者）</td></tr>
+            <tr><td><span class="fn">sftp_host</span></td><td><span class="ft">VARCHAR(200)</span></td><td><span class="fo">选填</span></td><td>SFTP 服务器地址</td></tr>
+            <tr><td><span class="fn">sftp_port</span></td><td><span class="ft">INT</span></td><td><span class="fo">选填</span></td><td>SFTP 端口，默认 22</td></tr>
+            <tr><td><span class="fn">sftp_username</span></td><td><span class="ft">VARCHAR(50)</span></td><td><span class="fo">选填</span></td><td>SFTP 用户名</td></tr>
+            <tr><td><span class="fn">sftp_password_enc</span></td><td><span class="ft">VARCHAR(200)</span></td><td><span class="fo">选填</span></td><td>SFTP 密码（加密存储）</td></tr>
+            <tr><td><span class="fn">sftp_private_key</span></td><td><span class="ft">TEXT</span></td><td><span class="fo">选填</span></td><td>SFTP 私钥（密钥认证方式，与密码二选一）</td></tr>
+            <tr><td><span class="fn">sftp_remote_path</span></td><td><span class="ft">VARCHAR(200)</span></td><td><span class="fo">选填</span></td><td>远程存放目录，如 /data/reports/billing/</td></tr>
+            <tr><td><span class="fn">sftp_filename_pattern</span></td><td><span class="ft">VARCHAR(100)</span></td><td><span class="fo">选填</span></td><td>文件名模板，支持变量：{merchantNo}_{date}_{type}.csv</td></tr>
+            <tr><td><span class="fn">push_mode</span></td><td><span class="ft">VARCHAR(20)</span></td><td><span class="fr">必填</span></td><td>推送方式：AUTO（日终自动）/ MANUAL（手动触发）/ BOTH</td></tr>
+            <tr><td><span class="fn">push_time</span></td><td><span class="ft">VARCHAR(5)</span></td><td><span class="fo">选填</span></td><td>自动推送时间（HH:mm），如 06:00</td></tr>
+            <tr><td><span class="fn">last_push_time</span></td><td><span class="ft">DATETIME</span></td><td><span class="fo">选填</span></td><td>最近一次推送成功时间</td></tr>
+            <tr><td><span class="fn">last_push_status</span></td><td><span class="ft">VARCHAR(20)</span></td><td><span class="fo">选填</span></td><td>最近推送状态：SUCCESS / FAILED / TIMEOUT</td></tr>
+            <tr><td><span class="fn">created_at</span></td><td><span class="ft">DATETIME</span></td><td><span class="fr">必填</span></td><td>创建时间</td></tr>
+            <tr><td><span class="fn">updated_at</span></td><td><span class="ft">DATETIME</span></td><td><span class="fr">必填</span></td><td>更新时间</td></tr>
+        </tbody></table></div>
+    </div>
+</section>
+
+<!-- 6. 管理页面 -->
+<section class="sec" id="sec6">
+    <h2 class="sec-title"><i class="ri-layout-grid-line"></i> 6. 管理页面需求</h2>
+
+    <div class="sub-title" id="sec6-1">6.1 结算单查询增强</div>
+    <div class="hbox blue">
+        <h4><i class="ri-map-pin-line"></i> 菜单位置</h4>
+        <ul><li><i class="ri-arrow-right-line" style="color:var(--primary)"></i> 清算管理 → 计费管理 → <strong>结算单查询</strong>（在现有页面基础上增强）</li></ul>
+    </div>
+    <div class="card">
+        <h3><i class="ri-search-line"></i> 新增查询条件</h3>
+        <table class="dtable">
+            <thead><tr><th>筛选项</th><th>类型</th><th>选项值</th><th>说明</th></tr></thead>
+            <tbody>
+                <tr><td>结算类型</td><td>下拉框（新增选项）</td><td>新增「【定向】计费扣收」(200001)</td><td>选择后仅展示定向计费单</td></tr>
+                <tr><td>计费单号</td><td>文本输入</td><td>—</td><td>按 BSO 单号精确查询</td></tr>
+                <tr><td>计费商户号</td><td>文本输入</td><td>—</td><td>按计费商户号 B 筛选</td></tr>
+                <tr><td>计费单状态</td><td>下拉框</td><td>全部/待处理/扣收中/已结算/扣收失败/已作废</td><td>定向计费单专属状态</td></tr>
+                <tr><td>计费方式</td><td>下拉框</td><td>全部/按比例/按笔固定/阶梯计费</td><td>按 fee_type 筛选</td></tr>
+                <tr><td>失败原因</td><td>下拉框</td><td>全部/余额不足/账户冻结/其他</td><td>快速定位异常原因</td></tr>
+                <tr><td>重试状态</td><td>下拉框</td><td>全部/可重试/已达上限/无需重试</td><td>retry_count vs max_retry</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="card">
+        <h3><i class="ri-table-line"></i> 新增表格列</h3>
+        <table class="dtable">
+            <thead><tr><th>列名</th><th>数据来源</th><th>说明</th></tr></thead>
+            <tbody>
+                <tr><td>计费单号</td><td>order_no</td><td>蓝色等宽字体，可点击跳转详情</td></tr>
+                <tr><td>计费方式/费率</td><td>fee_type + fee_rate</td><td>如"0.60% 按比例"</td></tr>
+                <tr><td>扣收状态</td><td>status + fail_reason</td><td>标签式展示：扣收成功/余额不足/等待扣收</td></tr>
+                <tr><td>重试</td><td>retry_count / max_retry</td><td>如"1/3"，达上限标红</td></tr>
+            </tbody>
+        </table>
+        <p style="margin-top:8px;font-size:.88rem;color:var(--text2)">定向计费单行使用<strong>浅蓝背景</strong>高亮区分，客户名称后附加「计费户」标签。</p>
+    </div>
+
+    <div class="sub-title" id="sec6-2">6.2 操作功能说明</div>
+    <div class="card">
+        <table class="dtable">
+            <thead><tr><th>操作</th><th>权限标识</th><th>适用状态</th><th>交互说明</th></tr></thead>
+            <tbody>
+                <tr><td><strong>详情</strong></td><td>billing_settlement_order_query</td><td>全部</td><td>弹窗展示完整信息：基本信息、计费信息、余额与扣收、失败原因</td></tr>
+                <tr><td><strong>重试扣收</strong></td><td>billing_settlement_order_retry</td><td>FAILED 且 retry_count &lt; max_retry</td><td>确认弹窗 → 调用重试接口 → 刷新列表</td></tr>
+                <tr><td><strong>作废</strong></td><td>billing_settlement_order_void</td><td>PENDING / FAILED</td><td>弹窗填写作废原因（必填）→ 确认 → 调用作废接口 → 刷新列表</td></tr>
+                <tr><td><strong>查看明细</strong></td><td>billing_settlement_order_query</td><td>全部</td><td>弹窗展示关联交易明细列表（来源 billing_settlement_detail 表）</td></tr>
+                <tr><td><strong>批量重试</strong></td><td>billing_settlement_order_retry</td><td>选中的 FAILED 行</td><td>勾选多行 → 批量确认 → 逐条调用重试</td></tr>
+                <tr><td><strong>批量作废</strong></td><td>billing_settlement_order_void</td><td>选中的 PENDING/FAILED 行</td><td>勾选多行 → 填写统一作废原因 → 批量作废</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="sub-title" id="sec6-3">6.3 交互说明</div>
+    <div class="card">
+        <table class="dtable">
+            <thead><tr><th>交互场景</th><th>说明</th></tr></thead>
+            <tbody>
+                <tr><td>定向计费单查询区域</td><td>独立折叠面板，默认展开，可点击收起。面板内条件仅对「定向计费扣收」类型生效</td></tr>
+                <tr><td>详情弹窗</td><td>模态弹窗，宽度 800px，分三个区块：基本信息、计费信息、余额与扣收。底部操作按钮：重试扣收、作废、查看明细、关闭</td></tr>
+                <tr><td>作废确认</td><td>弹窗包含必填文本域"作废原因"，提交前校验非空</td></tr>
+                <tr><td>汇总统计</td><td>底部汇总区域新增一行，展示定向计费单专项统计：计费单数、扣收成功数、扣收失败数</td></tr>
+                <tr><td>列表排序</td><td>支持按结算日期、金额、手续费倒序/正序排列</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="sub-title" id="sec6-4">6.4 结算明细报表与SFTP推送</div>
+    <div class="hbox blue">
+        <h4><i class="ri-file-excel-2-line"></i> 功能概述</h4>
+        <ul>
+            <li><i class="ri-arrow-right-line" style="color:var(--primary)"></i> 系统每日自动为已开启报表配置的计费商户号 B 生成结算明细报表</li>
+            <li><i class="ri-arrow-right-line" style="color:var(--primary)"></i> 报表包含当日定向计费单的汇总信息及关联交易明细</li>
+            <li><i class="ri-arrow-right-line" style="color:var(--primary)"></i> 支持通过 SFTP 协议自动或手动推送报表文件至 B 指定的远程服务器</li>
+        </ul>
+    </div>
+    <div class="card">
+        <h3><i class="ri-file-paper-2-line"></i> 报表内容说明</h3>
+        <table class="dtable">
+            <thead><tr><th>报表类型</th><th>文件名规则</th><th>内容说明</th></tr></thead>
+            <tbody>
+                <tr><td><strong>汇总报表</strong></td><td>{merchantNo}_{date}_summary.csv</td><td>当日定向计费单汇总：计费单号、结算日期、交易笔数、交易总金额、适用费率、应扣手续费、实扣金额、扣收状态、扣收时间</td></tr>
+                <tr><td><strong>明细报表</strong></td><td>{merchantNo}_{date}_detail.csv</td><td>关联交易逐笔明细：交易流水号、资金方商户号、交易时间、交易类型、交易金额、手续费金额</td></tr>
+            </tbody>
+        </table>
+        <p style="margin-top:10px;font-size:.88rem;color:var(--text2)">报表文件格式支持 CSV / Excel / JSON，由 billing_report_config.report_format 配置决定。</p>
+    </div>
+    <div class="card">
+        <h3><i class="ri-upload-cloud-2-line"></i> SFTP 推送机制</h3>
+        <table class="dtable">
+            <thead><tr><th>机制项</th><th>说明</th></tr></thead>
+            <tbody>
+                <tr><td><strong>自动推送</strong></td><td>日终批处理完成后，按 billing_report_config.push_time 配置的时间自动触发推送。默认推送时间为次日 06:00</td></tr>
+                <tr><td><strong>手动推送</strong></td><td>运营人员在管理页面选择指定计费商户号，点击「手动推送」按钮即时生成并推送报表</td></tr>
+                <tr><td><strong>认证方式</strong></td><td>支持密码认证（sftp_password_enc 加密存储）和密钥认证（sftp_private_key）两种方式，二选一</td></tr>
+                <tr><td><strong>推送重试</strong></td><td>推送失败后自动重试，最多 3 次，间隔 5/15/30 分钟。全部失败后标记为 FAILED，需运营手动介入</td></tr>
+                <tr><td><strong>推送日志</strong></td><td>每次推送记录：推送时间、文件路径、文件大小、推送结果、失败原因。存储于 billing_report_push_log 表</td></tr>
+                <tr><td><strong>连接测试</strong></td><td>配置 SFTP 信息时，页面提供「测试连接」按钮，验证服务器可达性和认证有效性</td></tr>
+                <tr><td><strong>安全要求</strong></td><td>SFTP 密码和私钥在数据库中加密存储（AES-256）；传输过程使用 SFTP 加密通道；日志中脱敏显示认证信息</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="card">
+        <h3><i class="ri-settings-3-line"></i> SFTP 配置管理页面</h3>
+        <p style="margin-bottom:10px">菜单位置：清算管理 → 计费管理 → <strong>报表推送配置</strong></p>
+        <table class="dtable">
+            <thead><tr><th>功能项</th><th>说明</th></tr></thead>
+            <tbody>
+                <tr><td><strong>配置列表</strong></td><td>展示所有已配置报表推送的计费商户号，含：商户号、商户名称、推送状态、报表格式、最近推送时间、最近推送结果</td></tr>
+                <tr><td><strong>新增配置</strong></td><td>弹窗表单：选择计费商户号 → 填写 SFTP 连接信息（地址/端口/用户名/密码或私钥/远程路径）→ 设置报表格式和推送方式 → 测试连接 → 保存</td></tr>
+                <tr><td><strong>编辑配置</strong></td><td>修改已有配置，密码/私钥字段为空时保留原值不覆盖</td></tr>
+                <tr><td><strong>启用/停用</strong></td><td>切换 report_enabled 状态，停用后不再生成和推送报表</td></tr>
+                <tr><td><strong>手动推送</strong></td><td>选择日期范围 → 生成报表 → 推送至 SFTP → 展示推送结果</td></tr>
+                <tr><td><strong>推送日志</strong></td><td>点击查看该商户号的全部推送历史记录，含时间、文件名、状态、失败原因</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="hbox orange">
+        <h4><i class="ri-error-warning-line"></i> 报表推送约束</h4>
+        <ul>
+            <li><i class="ri-close-circle-line" style="color:var(--orange)"></i> 仅对 <strong>report_enabled = 1</strong> 的计费商户号生成报表</li>
+            <li><i class="ri-close-circle-line" style="color:var(--orange)"></i> 同一商户号同一日期<strong>不重复生成</strong>报表，手动推送时复用已有报表文件</li>
+            <li><i class="ri-close-circle-line" style="color:var(--orange)"></i> SFTP 连接超时阈值为 <strong>30 秒</strong>，超时视为推送失败</li>
+            <li><i class="ri-close-circle-line" style="color:var(--orange)"></i> 报表文件在本地保留 <strong>90 天</strong>，超期自动清理</li>
+        </ul>
+    </div>
+</section>
+
+<!-- 7. 接口需求 -->
+<section class="sec" id="sec7">
+    <h2 class="sec-title"><i class="ri-code-s-slash-line"></i> 7. 接口需求</h2>
+    <div class="card">
+        <table class="dtable">
+            <thead><tr><th>接口</th><th>方法</th><th>路径</th><th>说明</th></tr></thead>
+            <tbody>
+                <tr><td>查询定向计费单列表</td><td><span class="tag post">POST</span></td><td>/sftweb/billingorder/search.dsr</td><td>支持分页，支持全部查询条件</td></tr>
+                <tr><td>查询计费单详情</td><td><span class="tag get">GET</span></td><td>/sftweb/billingorder/detail.dsr?orderNo={orderNo}</td><td>返回完整计费单信息</td></tr>
+                <tr><td>查询关联交易明细</td><td><span class="tag post">POST</span></td><td>/sftweb/billingorder/trades.dsr</td><td>按 orderNo 查询 billing_settlement_detail</td></tr>
+                <tr><td>重试扣收</td><td><span class="tag post">POST</span></td><td>/sftweb/billingorder/retryDeduct.dsr</td><td>参数：orderNo。校验状态和重试次数</td></tr>
+                <tr><td>批量重试</td><td><span class="tag post">POST</span></td><td>/sftweb/billingorder/batchRetry.dsr</td><td>参数：orderNos（逗号分隔）</td></tr>
+                <tr><td>作废计费单</td><td><span class="tag post">POST</span></td><td>/sftweb/billingorder/void.dsr</td><td>参数：orderNo, voidReason（必填）</td></tr>
+                <tr><td>批量作废</td><td><span class="tag post">POST</span></td><td>/sftweb/billingorder/batchVoid.dsr</td><td>参数：orderNos, voidReason</td></tr>
+                <tr><td>导出计费单</td><td><span class="tag get">GET</span></td><td>/sftweb/billingorder/export.dsr</td><td>按当前查询条件导出 Excel</td></tr>
+                <tr><td>查询报表推送配置</td><td><span class="tag post">POST</span></td><td>/sftweb/billingreport/config/search.dsr</td><td>分页查询 billing_report_config 列表</td></tr>
+                <tr><td>保存报表推送配置</td><td><span class="tag post">POST</span></td><td>/sftweb/billingreport/config/save.dsr</td><td>新增或修改 SFTP 配置和报表参数</td></tr>
+                <tr><td>测试 SFTP 连接</td><td><span class="tag post">POST</span></td><td>/sftweb/billingreport/config/testConnect.dsr</td><td>参数：host, port, username, password/key。返回连通性结果</td></tr>
+                <tr><td>切换启用/停用</td><td><span class="tag post">POST</span></td><td>/sftweb/billingreport/config/toggle.dsr</td><td>参数：billingMerchantNo, reportEnabled(0/1)</td></tr>
+                <tr><td>手动推送报表</td><td><span class="tag post">POST</span></td><td>/sftweb/billingreport/push.dsr</td><td>参数：billingMerchantNo, startDate, endDate。即时生成并推送</td></tr>
+                <tr><td>查询推送日志</td><td><span class="tag post">POST</span></td><td>/sftweb/billingreport/pushLog/search.dsr</td><td>按商户号分页查询推送历史</td></tr>
+                <tr><td>下载本地报表</td><td><span class="tag get">GET</span></td><td>/sftweb/billingreport/download.dsr?merchantNo={no}&date={date}&type={summary|detail}</td><td>下载本地留存的报表文件</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- 8. 非功能性需求 -->
+<section class="sec" id="sec8">
+    <h2 class="sec-title"><i class="ri-speed-line"></i> 8. 非功能性需求</h2>
+    <div class="card">
+        <table class="dtable">
+            <thead><tr><th>需求项</th><th>要求</th></tr></thead>
+            <tbody>
+                <tr><td><strong>性能</strong></td><td>日终批处理需在 30 分钟内完成全部计费单生成与扣收（预估峰值 5000 个计费商户号）</td></tr>
+                <tr><td><strong>幂等性</strong></td><td>同一 B 同一结算日只能生成一张计费单，重复触发不重复生成</td></tr>
+                <tr><td><strong>并发控制</strong></td><td>扣收操作需加分布式锁，防止同一 B 的计费单被并发扣收</td></tr>
+                <tr><td><strong>数据一致性</strong></td><td>余额扣减与计费单状态更新需在同一事务中完成</td></tr>
+                <tr><td><strong>日志</strong></td><td>所有操作（生成、扣收、重试、作废）需记录完整操作日志</td></tr>
+                <tr><td><strong>监控告警</strong></td><td>扣收失败超过 max_retry 时，触发告警通知运营人员</td></tr>
+                <tr><td><strong>权限控制</strong></td><td>查询/重试/作废分别对应独立权限标识，支持角色配置</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- 9. 影响范围 -->
+<section class="sec" id="sec9">
+    <h2 class="sec-title"><i class="ri-links-line"></i> 9. 影响范围与兼容性</h2>
+    <div class="card">
+        <table class="dtable">
+            <thead><tr><th>影响模块</th><th>影响说明</th><th>兼容性</th></tr></thead>
+            <tbody>
+                <tr><td><strong>清算管理 - 计费管理</strong></td><td>新增定向计费单数据表与查询功能</td><td>新增功能，不影响现有</td></tr>
+                <tr><td><strong>清算管理 - 结算单查询</strong></td><td>新增结算类型、查询条件、表格列、操作按钮</td><td>向后兼容，原有功能不变</td></tr>
+                <tr><td><strong>账户账务</strong></td><td>B 的余额扣收需调用账户系统扣款接口</td><td>复用现有扣款接口</td></tr>
+                <tr><td><strong>客户管理</strong></td><td>无需修改。B 的商户类型和日结配置已存在</td><td>完全兼容</td></tr>
+                <tr><td><strong>交易管理</strong></td><td>无需修改。交易流程不受影响</td><td>完全兼容</td></tr>
+                <tr><td><strong>报表管理</strong></td><td>后续可新增定向计费单统计报表（本期暂不涉及）</td><td>后续迭代</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- 10. 验收标准 -->
+<section class="sec" id="sec10">
+    <h2 class="sec-title"><i class="ri-checkbox-circle-line"></i> 10. 验收标准</h2>
+    <div class="card">
+        <table class="dtable">
+            <thead><tr><th>#</th><th>验收项</th><th>预期结果</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td>上送计费商户号 B（日结），日终触发计费单生成</td><td>生成一张汇总计费单，状态 PENDING，金额 = 当日交易总额 × B 的费率</td></tr>
+                <tr><td>2</td><td>B 余额充足，自动扣收</td><td>计费单状态 → SUCCESS，B 余额减少对应金额，账户明细新增扣收记录</td></tr>
+                <tr><td>3</td><td>B 余额不足，扣收失败</td><td>计费单状态 → FAILED，欠费台账新增记录，A 的交易不受影响</td></tr>
+                <tr><td>4</td><td>次日日终自动重试</td><td>retry_count +1，若 B 已充值则扣收成功</td></tr>
+                <tr><td>5</td><td>运营手动重试</td><td>点击重试后触发扣收，成功则状态更新为 SUCCESS</td></tr>
+                <tr><td>6</td><td>超过最大重试次数</td><td>retry_count = 3，不再自动重试，需运营人工介入</td></tr>
+                <tr><td>7</td><td>运营手动作废</td><td>填写原因后作废，状态 → VOID，不可恢复</td></tr>
+                <tr><td>8</td><td>月结配置的 B 不受影响</td><td>月结 B 不生成定向计费单，走原有月结流程</td></tr>
+                <tr><td>9</td><td>"自定义用户"为空</td><td>按 A 的默认计费逻辑处理，不触发定向计费单</td></tr>
+                <tr><td>10</td><td>结算单查询页面增强</td><td>可按新增条件筛选定向计费单，可查看详情/重试/作废/明细</td></tr>
+                <tr><td>11</td><td>为计费商户号 B 配置报表推送</td><td>配置 SFTP 信息后，测试连接成功；保存后报表推送配置列表展示该商户</td></tr>
+                <tr><td>12</td><td>日终自动生成并推送报表</td><td>次日 06:00 自动为 enabled 的 B 生成汇总+明细报表，推送至 SFTP，推送日志记录 SUCCESS</td></tr>
+                <tr><td>13</td><td>SFTP 推送失败重试</td><td>推送失败后自动重试 3 次（间隔 5/15/30 分钟），全部失败后状态标记 FAILED</td></tr>
+                <tr><td>14</td><td>手动触发报表推送</td><td>选择日期范围后手动推送，报表文件生成并成功上传至 SFTP 远程目录</td></tr>
+                <tr><td>15</td><td>未配置报表的 B 不受影响</td><td>report_enabled=0 或未配置 billing_report_config 的 B 不生成报表，不影响其他功能</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- 11. 修订记录 -->
+<section class="sec" id="sec11">
+    <h2 class="sec-title"><i class="ri-history-line"></i> 11. 修订记录</h2>
+    <div class="card">
+        <table class="rev-table">
+            <thead><tr><th>版本</th><th>日期</th><th>修订内容</th><th>作者</th></tr></thead>
+            <tbody>
+                <tr><td>V1.0</td><td>2026-09-28</td><td>初始版本，包含完整需求定义</td><td>—</td></tr>
+                <tr><td>V1.1</td><td>2026-09-28</td><td>新增 6.4 结算明细报表与SFTP推送功能：报表生成规则、SFTP 配置管理、自动/手动推送机制；新增 billing_report_config 数据表；新增 8 个报表相关接口；新增 6 条验收标准</td><td>—</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+</div>
+</body>
+</html>

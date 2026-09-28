@@ -1,0 +1,245 @@
+function tcapicom(validdata)
+{
+	var CAPICOM_CURRENT_USER_STORE = 2
+	var CAPICOM_MY_STORE = "my"
+	var CAPICOM_STORE_OPEN_READ_ONLY = 0
+	var CAPICOM_STORE_OPEN_EXISTING_ONLY = 128
+	var CAPICOM_CERTIFICATE_FIND_KEY_USAGE = 12
+	var CAPICOM_DIGITAL_SIGNATURE_KEY_USAGE = 128
+	var CAPICOM_CERT_INFO_SUBJECT_EMAIL_NAME = 2
+	var CAPICOM_HASH_ALGORITHM_SHA1 = 0 
+	var CAPICOM_VERIFY_SIGNATURE_AND_CERTIFICATE = 1
+	var CAPICOM_CERT_INFO_SUBJECT_SIMPLE_NAME = 0
+	var CAPICOM_CERT_INFO_ISSUER_SIMPLE_NAME = 1
+	var CAPICOM_CERT_INFO_SUBJECT_EMAIL_NAME = 2
+	var CAPICOM_CERT_INFO_ISSUER_EMAIL_NAME = 3
+	var CAPICOM_ENCODE_BASE64 = 0;
+	var CAPICOM_VERIFY_SIGNATURE_ONLY = 0;
+	//创建CAPICOM控件
+	try
+	{
+		var oStore = new ActiveXObject("CAPICOM.Store");
+		var oStoreCerts = new ActiveXObject("CAPICOM.Certificate");
+		var oSignedData = new ActiveXObject("CAPICOM.SignedData");
+		var oSigner = new ActiveXObject("CAPICOM.Signer");
+	}
+	catch(e)
+	{
+		layer.open({
+            closeBtn: 0,
+            move: false,
+            title: '控件检查失败',
+			content: '<div class="row">' +
+				'<li>UKEY用户请用360兼容模式/搜狗兼容模式/IE11浏览器，并下载<a href="' + webPath + '/AllinpaySecure.exe">浏览器安全软件</a></li>' +
+				'<li>已经安装控件的请检查浏览器是否按要求设置，<a href="' + webPath + '/html/loginhelp.html" target="_blank">如何设置？</a></li>' +
+				'</div>',
+            zIndex: layer.zIndex, //重点1
+            success: function(layero){
+                layer.setTop(layero); //重点2
+            }
+		});
+        return null;
+		//alert("创建CAPICOM失败,请检查控件是否安装正确!\r\n错误详情:\r\n"+e.toString());
+		//alert("创建控件失败, 请检查控件是否安装正确!");
+	}
+	try
+	{
+		oStore.Open(CAPICOM_CURRENT_USER_STORE,CAPICOM_MY_STORE,CAPICOM_STORE_OPEN_READ_ONLY | CAPICOM_STORE_OPEN_EXISTING_ONLY);
+		var oStoreCerts = oStore.Certificates;
+		oStoreCerts = oStoreCerts.Select();//弹出证书选择框
+		var oCert = oStoreCerts (1);
+		oSigner.Certificate = oCert;
+		oSignedData.Content = validdata;
+		var SignedResult = oSignedData.Sign(oSigner, false, CAPICOM_ENCODE_BASE64);
+	}
+	catch(e)
+	{
+		layer.msg("签名失败,请检查控件是否安装正确!\r\n错误详情:\r\n"+e.toString());
+		//alert("创建控件失败, 请检查控件是否安装正确!");
+		return null;
+	}
+	return SignedResult;
+}
+
+function isIEBrowser(){
+	const isIE = !!window.ActiveXObject || "ActiveXObject" in window;
+	return isIE;
+}
+
+function nonIEtcapicom(action, signdata, callback){
+	var data = {
+		"action" : action,
+		"data" : signdata
+	};
+	$.post("https://127.0.0.1:19253/", JSON.stringify(data), function(response) {
+	    try {
+            var localcode = response.code;
+            var localdata = response.data;
+			if (localdata.message && localdata.message === '签名异常，请切换IE使用') {
+				localdata.message = '签名异常，请选择证书';
+			}
+            if(localcode == 'SUCCESS'){
+                if (typeof callback == 'function')
+                    callback(localdata);
+                return localdata;
+            }else{
+                if (typeof($("#filesubmit")) != 'undefined' && $("#filesubmit") != null) {
+                    $("#filesubmit").attr("disabled", false);
+                    $("#show_msg").hide();
+                }
+                alert(localdata);
+            }
+        } catch (e) {
+            layer.alert("签名失败,请检查控件是否安装正确!\r\n错误详情:\r\n"+e.toString());
+        }
+	}).fail(function(jqXHR, textStatus, e) {
+		var msg = '<div class="row">' + '提交交易时请先打开已下载的签名控件sft-cst（提交过程不要关闭）'; '</div>';
+		if (action == 'loginsign') {
+			msg = '<div class="row">' +
+				'<li>UKEY用户非IE浏览器下，请下载<a href="' + webPath + '/cst-installer.exe">通联证书签名控件</a></li>' +
+				'<li>已下载的请手动打开该控件，插入ukey进行签名验证</li>' +
+				'</div>';
+		}
+
+        layer.open({
+            closeBtn: 0,
+            move: false,
+            title: '控件检查失败',
+            content: msg,
+            zIndex: layer.zIndex,
+            success: function(layero){
+                layer.setTop(layero);
+            }
+        });
+	});
+}
+
+function createSm2Request(params, callback) {
+	// 参数校验
+	if (!params.userid || !params.action) {
+		callback({success: false, message: '缺少用户参数，请刷新页面后重试！'});
+		return;
+	}
+
+	// 统一初始化参数流程
+	$.post(_getRootPath()+"/cert/initParam.dsr", {userId: params.userid}, function(res) {
+		var result = eval("("+res+")");
+		if(result.code !== "0") {
+			callback({success: false, message: result.message});
+			return;
+		}
+
+		// 合并基础参数，兼容IE8的对象合并
+		var baseParams = {
+			version: "00",
+			username: result.message,
+			action: params.action,
+			signalg: params.signalg
+		};
+		if (params.hasOwnProperty('srctext')) {
+			baseParams['srctext'] = params['srctext'];
+		}
+
+		// 发送请求
+		$.post("http://localhost:19353/", JSON.stringify(baseParams), function(response) {
+			callback({
+				success: response.code === '00',
+				data: response.data,
+				username: baseParams.username,
+				srctext: baseParams.srctext || ''
+			});
+		}).fail(handleRequestError);
+	});
+}
+
+// 错误处理统一封装
+function handleRequestError(jqXHR, textStatus, error) {
+	var errorMsg = {
+		'00': '证书颁发失败，请检查服务状态',
+		'01': '签名服务不可用，请确认控件已运行'
+	}[textStatus] || ('网络错误:'+ textStatus);
+
+	layer.alert(errorMsg);
+	console.error('请求失败:', jqXHR, textStatus, error);
+}
+
+function sha256X16Str(inputStr) {
+	var wordArray = CryptoJS.enc.Utf8.parse(inputStr); // 转成 UTF-8 字节数组
+	var hash = CryptoJS.SHA256(wordArray);             // SHA-256
+	return hash.toString(CryptoJS.enc.Hex);            // 转为十六进制
+}
+
+
+function sha256X16StrFromArrayBuffer(arrayBuffer) {
+	var wordArray = arrayBufferToWordArray(arrayBuffer); // 转 CryptoJS 支持的格式
+	var hash = CryptoJS.SHA256(wordArray);               // SHA-256 计算
+	return hash.toString(CryptoJS.enc.Hex);              // 转成 16 进制字符串
+}
+
+function arrayBufferToWordArray(ab) {
+	var i8a = new Uint8Array(ab);
+	var words = [];
+	for (var i = 0; i < i8a.length; i += 4) {
+		words.push(
+			((i8a[i] << 24) | (i8a[i + 1] << 16) | (i8a[i + 2] << 8) | (i8a[i + 3])) >>> 0
+		);
+	}
+	return CryptoJS.lib.WordArray.create(words, i8a.length);
+}
+
+// 对文件进行sha256加密，返回16进制字符串
+function sha256File(file, callback) {
+	if (file.files && file.files.length > 0) {  // 处理DOM元素参数
+		file = file.files[0];
+	} else if (!(file instanceof Blob)) {      // 类型校验
+		callback(new Error('无效的文件参数类型'));
+		return;
+	}
+
+	var reader = new FileReader();
+
+	reader.onload = function (e) {
+		try {
+			var arrayBuffer = e.target.result;
+			var hash = sha256X16StrFromArrayBuffer(arrayBuffer);
+			callback(null, hash);
+		} catch (err) {
+			callback(err);
+		}
+	};
+
+	reader.onerror = function(err) {
+		callback(err);
+	};
+
+	reader.readAsArrayBuffer(file); // 直接读二进制内容
+};
+
+// 封装端口检测函数（兼容IE）
+function checkPort(port, callback) {
+	var xhr = new XMLHttpRequest();
+	var url = 'http://localhost:' + port;
+	var isOpen = false;
+
+	try {
+		// 同步请求
+		xhr.open("GET", url, false); // 第三个参数改为false表示同步
+		xhr.send();
+		isOpen = xhr.status === 200;
+	} catch(e) {
+		// 捕获跨域/网络错误
+		isOpen = false;
+	} finally {
+		// 确保只回调一次
+		callback(isOpen);
+	}
+}
+
+function _getRootPath(){
+	var strFullPath=window.document.location.href;
+	var strPath=window.document.location.pathname;
+	var pos=strFullPath.indexOf(strPath);
+	var prePath=strFullPath.substring(0,pos);
+	var postPath=strPath.substring(0,strPath.substr(1).indexOf('/')+1);
+	return prePath+postPath;
+}

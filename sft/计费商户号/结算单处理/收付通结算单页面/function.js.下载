@@ -1,0 +1,378 @@
+
+/**
+ * 功能说明：页面查询  (异步查询)
+ * @param url            查询请求url
+ * @param searchFormId   查询框form 的ID
+ * @param ignorePage     是否忽略分页栏参数(true,false)
+ * @return
+ */
+function _after(){};
+function queryAjaxFun(url,searchFormId,ignorePage,afterhaddle,contentID)
+{
+	var pageparam_pageSize = $("#pageparam_pageSize").val();
+	if (pageparam_pageSize > 1000) {
+		alert("每页查询数不能超过1000");
+		return;
+	}
+	var params = 'queryFlag=true';
+	var searchParam = getFormData(searchFormId);
+	if(searchParam!=null && searchParam!='')
+	{
+		params+='&'+searchParam;
+	}
+    var userid = $(".head_username").html();
+    var key = "QRYFILTER_" + JSUtil.MD5(userid+url+params);
+    if (!hasCookie(key)) {
+        setCookie(key,1,10);
+    } else {
+        layer.msg('后台正在查询，请耐心等候...');
+        return;
+    }
+
+	aipgUtil.popupDiv();
+	$.ajax({
+          type:"POST",
+          url:url,
+          cache: false,
+          data:params,//形如"queryString=value"格式数据
+          dateType:'text',
+          success:function(data){//查询操作成功时返回数据
+		  	 aipgUtil.hideDiv();
+		  	 delCookie(key);
+		      var reg=/^\{code:1,message:\'[\s\S]*\'\}$/;
+		      if(reg.test(data))
+		      {
+			   	  var json=eval('('+data+')');
+		    	  if(json.code==0)
+		    	  {
+		    		  $('#content').html(data);
+		    	  }else{
+                      if (data.indexOf("登录超时") > -1) {
+                          alert("登录超时，请重新登录");
+                          top.location.href = webPath + "/welcome.dsr";
+                          return;
+                      } else {
+                          alert(json.message);
+                      }
+		    	  }
+		      }else{
+		    	  var begin=data.indexOf('<body>');
+		    	  var end=data.indexOf('</body>');
+		    	  if(begin>=0 && end>begin)
+		    	  {
+		    		  data=data.substring(begin+6,end);
+			    	  if(contentID!=null&&contentID!='undefined'){
+		    			  $('#'+contentID).html(data);
+		    		  }else{
+		    			  $('#content').html(data);
+		    		  }
+			    	  
+		    	  }else{
+		    		  alert('返回数据无法解析');
+		    	  }
+		      }
+		      try{
+		    	  fillPageParam();
+		      }
+		      catch(e){
+		      }
+		      try{
+		    	  if(afterhaddle){
+		    		  _after = afterhaddle;
+		    		  _after();
+		    	  }
+		      }catch(e){}
+          },
+          error: function(data) {
+//        	  if (url.indexOf("tranxrecord")>-1 || url.indexOf("tranxfile")>-1 || url.indexOf("signature")>-1 || url.indexOf("tranxstatis")>-1 || url.indexOf("searchForMatch")>-1 || url.indexOf("agreement")>-1) {
+//        		  queryAjaxFun(url,searchFormId,ignorePage,afterhaddle);
+//        	  } else {
+        		  aipgUtil.hideDiv();
+        		  alert('查询超时，请稍候再试');
+			  delCookie(key);
+//        	  }
+          }
+    });
+}
+
+function setCookie(key,value,time,unit){
+	var Unit = unit==null?1000:unit; //默认秒为单位
+    var exp  = new Date();
+    exp.setTime(exp.getTime() + time*Unit);
+    document.cookie = key + "="+ escape (value) + ";expires=" + exp.toGMTString();
+};
+function hasCookie(key){
+    return document.cookie.indexOf(key) == -1?false:true;
+};
+//删除cookie
+function delCookie(key) {
+    //document.cookie = key+"=;expires="+(new Date(0)).toGMTString();
+	setCookie(key, 0, -1)
+}
+
+function getCookie(name) {
+	var arr = document.cookie.match(new RegExp("(^| )" + name + "=([^;]*)(;|$)"));
+	if (arr != null) return unescape(arr[2]);
+	return null;
+
+}
+
+
+function fillPageParam(){
+	var pageparamdiv = $("#page_param_div");
+	var pageCount = pageparamdiv.find("input[id='pageCount']");
+	if(pageCount[0]){
+		$("#pageparam_pageCount")[0].value=pageCount.val();
+		$("#pageparam_pageCount_span").html(pageCount.val());
+	}
+	var itemCount = pageparamdiv.find("input[id='itemCount']");
+	if(itemCount[0]){
+		$("#pageparam_itemCount_span").html(itemCount.val());
+	}
+	var pageSize = pageparamdiv.find("input[id='pageSize']");
+	if(pageSize[0]){
+		$("#pageparam_pageSize")[0].value=pageSize.val();
+	}
+	var pageIndex = pageparamdiv.find("input[id='pageIndex']");
+	if(pageIndex[0]){
+		$("#pageparam_pageIndex")[0].value=pageIndex.val();
+	}
+}
+
+/**
+ * 功能说明：删除列表某行记录
+ * @param url  删除请求url
+ * @param param   传递参数
+ * @param searchForm  查询框form ID
+ * @param confTips   删除前提示信息，如果为null或''则不弹出提示窗口
+ * @param successTips  删除成功后提示信息,为null或''时则删除成功，不会有提示
+ * @return
+ */
+function deleteAjaxFun(url,param,refreshUrl,searchForm,confTips,successTips)
+{
+	if(confTips!=null && confTips!='')
+	{
+		if(!confirm(confTips)){
+			return;
+		}
+	}
+   
+	$.post(url,param,function(data){
+		try{
+			data = eval('('+data+')');
+			if(data.code=='1'){
+				alert(data.message);
+			}else{
+				if(refreshUrl!=null)
+				{
+					queryAjaxFun(refreshUrl,searchForm,false);
+				}
+				if(successTips!=null && successTips!='')
+				{
+					alert(successTips);
+				}
+			}
+		}catch(e){
+			alert("删除失败");
+		}
+	});
+}
+
+/*
+ * 获取form里面的参数，并对其进行封装后台可处理的格式
+ * return :是一个id:1|name:mo格式字符串
+ */
+function queryFormData(formId)
+{
+	var queryString = $('#'+formId).formSerialize(); 
+       var params='';
+       var arr=queryString.split('&');
+       for(var i=0,len=arr.length;i<len;++i)
+       {
+	       var sub_arr=arr[i].split('=');
+	       if(sub_arr[1]!=null && sub_arr[1]!='')
+	       {
+	          params += sub_arr[0]+":"+sub_arr[1]+"|";
+	       }
+       }
+       if(params!='' && params.length>1)
+       {
+    	   params=params.substring(0,params.length-1); 
+       }
+    return params;
+}
+
+function getSelectedValue(selectId){
+	var obj = document.getElementById(selectId);
+	var index = obj.selectedIndex;
+	var value = obj.options[index].value;
+	return value;
+}
+/*
+ * 获取form里面的参数，并对其进行封装后台可处理的格式
+ * return :是一个id=1&name=mo格式字符串
+ */
+function getFormData(formId)
+{
+	return $('#'+formId).formSerialize(); 
+}
+
+function getFormObjData(formId){
+	var forms = $("#"+formId).serializeArray();
+	var obj = new Object();
+	$.each(forms,function(){
+		if(this.name){
+           obj[this.name] = this.value;
+		}
+	})
+	$("#"+formId).find("select").each(function(){
+		var name = $(this).attr("name");
+		var id = $(this).attr("id");
+		var value = getSelectedValue(id);
+		console.log("获取select值"+name + "value="+value);
+		if(!obj[name]){
+			obj[name] =value;
+		}
+	})
+
+	return obj;
+
+}
+
+function checkFieldNull(formId){
+	var flag = true;
+	$("#"+formId).find(".checknull").each(function(){
+		if(!$.trim($(this).val())){
+			art.dialog.alert('请录入必填项！');
+			flag = false;
+			return false;
+		}
+	})
+	return flag;
+}
+
+/**
+ * 			idTypeMap.put("0","身份证");
+ idTypeMap.put("1","户口簿");
+ idTypeMap.put("2","护照");
+ idTypeMap.put("3","军官证");
+ idTypeMap.put("4","士兵证");
+ idTypeMap.put("5","港澳通行证");
+ idTypeMap.put("6","台湾通行证");
+ idTypeMap.put("7","临时身份证");
+ idTypeMap.put("8","外国人居留证");
+ idTypeMap.put("9","警官证");
+ idTypeMap.put("X","其他证件");
+ * @type {{"1": string}}
+ */
+var idTypeToNameMap={
+	"0":"身份证",
+    "1":"户口簿",
+	"2":"护照",
+    "3":"军官证",
+    "4":"士兵证",
+	"5":"港澳通行证",
+    "6":"台湾通行证",
+    "7":"临时身份证",
+    "8":"外国人居留证",
+    "9":"警官证",
+    "X":"其他证件"
+};
+var blackTypeToNameMap={
+    "1":"银联异常卡名单",
+    "2":"断卡黑名单"
+};
+var idNameToTypeMap={
+    "身份证":"0",
+    "户口簿":"1",
+    "护照":"2",
+    "军官证":"3",
+    "士兵证":"4",
+    "港澳通行证":"5",
+    "台湾通行证":"6",
+    "临时身份证":"7",
+    "外国人居留证":"8",
+    "警官证":"9",
+    "其他证件":"X"
+}
+function getIdType(idTypeOrName){
+	if(!idTypeOrName){
+		return ""
+	}
+    if("0123456789X".indexOf(idTypeOrName) > -1){
+    	return idTypeToNameMap[idTypeOrName] ? idTypeOrName : "";
+	}else if(JSUtil.hasChinese(idTypeOrName)){
+    	return idNameToTypeMap[idTypeOrName] || "";
+	}
+}
+function postHref(url,param) {
+    if(!url){
+        return false;
+    }
+    var hiddenForm=$('<form></form>');
+    hiddenForm.attr('id','hidden');
+    hiddenForm.attr('style','display:none');
+    hiddenForm.attr('action',url);
+    hiddenForm.attr("method","post");
+    if(param && param.target){
+        hiddenForm.attr("target",param.target);
+    }
+    for (var name in param){
+        var input = document.createElement('input');
+        input.name = name;
+        input.value = param[name];
+        input.hidden = true;
+        hiddenForm.append(input);
+    }
+    $('body').append(hiddenForm);
+    hiddenForm.submit();
+    hiddenForm.remove();
+}
+/* div可在body中拖动 */
+function dragFunc(id) {
+    var Drag = document.getElementById(id);
+    Drag.onmousedown = function(event) {
+        var ev = event || window.event;
+        event.stopPropagation();
+        var disX = ev.clientX - Drag.offsetLeft;
+        var disY = ev.clientY - Drag.offsetTop;
+        document.onmousemove = function(event) {
+            var ev = event || window.event;
+            var x = ev.clientX - disX;
+            var y = ev.clientY - disY;
+            // 移动的边界判断
+            x = x <= 0 ? 0 : x;
+            y = y <= 0 ? 0 : y;
+            if (window.innerWidth - ev.clientX + disX < Drag.offsetWidth + 16) {
+                x = window.innerWidth - Drag.offsetWidth;
+            }
+            if (ev.clientY > window.innerHeight - Drag.offsetHeight + disY) {
+                y = window.innerHeight - Drag.offsetHeight;
+            }
+            Drag.style.left = x + "px";
+            Drag.style.top = y + "px";
+            Drag.style.cursor = "move";
+        };
+    };
+
+    Drag.onmouseup = function() {
+        document.onmousemove = null;
+        document.onmouseup = null;
+        this.style.cursor = "default";
+    };
+};
+
+function parseJsonData(data) {
+	try {
+		// 尝试使用 JSON.parse 解析
+		return JSON.parse(data);
+	} catch (e) {
+		// 如果 JSON.parse 失败，尝试使用 eval 解析
+		try {
+			return eval('(' + data + ')');
+		} catch (e) {
+			console.error('数据解析失败', e);
+			return null;  // 解析失败时返回 null 或其他错误处理方式
+		}
+	}
+};

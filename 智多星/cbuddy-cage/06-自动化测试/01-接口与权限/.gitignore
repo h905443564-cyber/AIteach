@@ -1,0 +1,7 @@
+# 真实凭据不入库
+zdx.env
+*.env
+!zdx.env.example
+
+# 原始报文可能包含敏感业务数据
+raw/

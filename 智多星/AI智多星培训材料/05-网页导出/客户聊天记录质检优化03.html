@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能客服质检与优化工单系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+        
+        /* 聊天气泡样式 */
+        .chat-bubble { max-width: 85%; padding: 12px 16px; border-radius: 12px; font-size: 14px; line-height: 1.6; }
+        .chat-user { background-color: #f3f4f6; color: #1f2937; border-bottom-left-radius: 2px; }
+        .chat-ai { background-color: #eff6ff; color: #1e40af; border: 1px solid #dbeafe; border-bottom-right-radius: 2px; }
+        
+        /* 弹窗动画 */
+        .modal-enter { opacity: 0; transform: scale(0.95) translate(-50%, -55%); }
+        .modal-active { opacity: 1; transform: scale(1) translate(-50%, -50%); transition: all 0.2s ease-out; }
+        
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 h-screen flex overflow-hidden">
+
+    <aside class="w-64 bg-slate-900 text-white flex flex-col shadow-xl z-20">
+        <div class="p-6 text-xl font-bold flex items-center border-b border-slate-700">
+            <i class="fas fa-shield-halved text-blue-400 mr-3"></i> 质检管理后台
+        </div>
+        <nav class="flex-1 p-4 space-y-2">
+            <a href="#" class="flex items-center p-3 rounded-lg bg-blue-600 text-white shadow-md">
+                <i class="fas fa-list-check w-6 text-center"></i>
+                <span class="ml-2">会话质检列表</span>
+            </a>
+            <a href="#" class="flex items-center p-3 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-all">
+                <i class="fas fa-ticket-alt w-6 text-center"></i>
+                <span class="ml-2">优化工单池</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="flex-1 flex flex-col min-w-0">
+        <header class="bg-white border-b px-8 py-4 flex justify-between items-center shadow-sm">
+            <div>
+                <h2 class="text-lg font-bold text-gray-800">会话质检列表</h2>
+                <p class="text-xs text-gray-500 mt-1">对 AI 会话记录进行标注分类，针对有问题记录登记优化工单。</p>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span class="text-sm text-gray-400">当前操作员：质检专家A</span>
+                <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white text-xs">QA</div>
+            </div>
+        </header>
+
+        <div class="p-6 pb-0">
+            <div class="bg-white rounded-lg border p-4 flex flex-wrap gap-4 items-end shadow-sm">
+                <div class="w-40">
+                    <label class="block text-xs font-medium text-gray-500 mb-1">审核状态</label>
+                    <select class="w-full bg-gray-50 border rounded px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                        <option>全部</option>
+                        <option>待审核</option>
+                        <option>已审核</option>
+                    </select>
+                </div>
+                <div class="w-40">
+                    <label class="block text-xs font-medium text-gray-500 mb-1">归属系统</label>
+                    <select class="w-full bg-gray-50 border rounded px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                        <option>全部系统</option>
+                        <option>收银宝</option>
+                        <option>收付通</option>
+                        <option>云商通</option>
+                    </select>
+                </div>
+                <div class="flex-1">
+                    <label class="block text-xs font-medium text-gray-500 mb-1">关键词搜索</label>
+                    <input type="text" placeholder="搜索标题、内容或会话ID..." class="w-full bg-gray-50 border rounded px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+                <button class="bg-blue-600 text-white px-6 py-2 rounded text-sm hover:bg-blue-700 transition">查询</button>
+            </div>
+        </div>
+
+        <div class="flex-1 p-6 overflow-hidden flex flex-col">
+            <div class="bg-white border rounded-lg shadow-sm flex-1 overflow-auto custom-scroll relative">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-gray-50 sticky top-0 z-10 text-xs font-bold text-gray-500 uppercase tracking-wider border-b">
+                        <tr>
+                            <th class="p-4 w-28">状态</th>
+                            <th class="p-4 w-48">会话标题</th>
+                            <th class="p-4">最新提问</th>
+                            <th class="p-4">模型回答</th>
+                            <th class="p-4 w-32">AI初筛标签</th>
+                            <th class="p-4 w-32">归属系统</th>
+                            <th class="p-4 w-24">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100 text-sm" id="mainTableBody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div id="modalOverlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-30 hidden opacity-0 transition-opacity duration-200" onclick="closeModal()"></div>
+    <div id="evaluationModal" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-[55%] w-[850px] max-h-[90vh] bg-white shadow-2xl z-40 rounded-xl flex flex-col hidden transition-all duration-200 opacity-0">
+        
+        <div class="px-6 py-4 border-b flex justify-between items-center bg-gray-50 rounded-t-xl">
+            <div class="flex items-center space-x-3">
+                <span id="modalSystemBadge" class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded text-xs font-bold">系统</span>
+                <h3 class="font-bold text-gray-800 text-lg" id="modalTitle">会话评估处置</h3>
+            </div>
+            <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 transition">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto custom-scroll flex">
+            <div class="w-3/5 p-6 bg-slate-50 border-r overflow-y-auto">
+                <div class="flex justify-between items-center mb-4">
+                    <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider">会话上下文</h4>
+                    <span class="text-xs text-gray-400" id="modalSessionId">ID: ---</span>
+                </div>
+                <div class="space-y-4" id="chatContainer">
+                    </div>
+            </div>
+
+            <div class="w-2/5 p-6 flex flex-col space-y-6">
+                <section class="space-y-4">
+                    <h4 class="text-sm font-bold text-gray-700 border-l-4 border-blue-500 pl-2">人工核验标注</h4>
+                    
+                    <div>
+                        <label class="block text-xs text-gray-500 mb-2">所属系统</label>
+                        <select id="modalSystemSelect" class="w-full border rounded-lg px-3 py-2 text-sm bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="收银宝">收银宝</option>
+                            <option value="收付通">收付通</option>
+                            <option value="云商通">云商通</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-gray-500 mb-2">质检结论</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="setAuditResult(true)" id="btnPass" class="flex items-center justify-center py-2 border rounded-lg text-sm hover:bg-green-50 transition">
+                                <i class="fas fa-check-circle mr-2 text-green-500"></i>通过
+                            </button>
+                            <button onclick="setAuditResult(false)" id="btnFail" class="flex items-center justify-center py-2 border-2 border-red-200 bg-red-50 rounded-lg text-sm font-bold text-red-600 transition">
+                                <i class="fas fa-exclamation-circle mr-2"></i>有问题
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="failureForm" class="space-y-4">
+                        <div>
+                            <label class="block text-xs text-gray-500 mb-1">错误分类</label>
+                            <select id="errorType" class="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option>知识库缺失</option>
+                                <option>事实性错误/幻觉</option>
+                                <option>逻辑理解偏差</option>
+                                <option>服务态度/语气不当</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-500 mb-1">优化建议 / 备注</label>
+                            <textarea id="remark" class="w-full border rounded-lg px-3 py-2 text-sm h-24 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="请详细描述问题，以便后续优化..."></textarea>
+                        </div>
+                        <div class="flex items-center p-3 bg-orange-50 rounded-lg border border-orange-100">
+                            <input type="checkbox" id="syncOrder" checked class="h-4 w-4 text-orange-600">
+                            <label for="syncOrder" class="ml-2 text-xs font-bold text-orange-700">同步至问题工单池进行闭环优化</label>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div class="p-4 border-t bg-gray-50 flex justify-end space-x-3 rounded-b-xl">
+            <button onclick="closeModal()" class="px-6 py-2 border border-gray-300 rounded-lg text-sm hover:bg-white transition">取消</button>
+            <button onclick="submitAudit()" class="px-8 py-2 bg-blue-600 text-white rounded-lg text-sm font-bold hover:bg-blue-700 shadow-lg transition">提交评估</button>
+        </div>
+    </div>
+
+    <script>
+        // 模拟数据结构更新
+        const mockData = [
+            {
+                id: "req-9901",
+                status: "待审核",
+                title: "收银宝跨行手续费咨询",
+                question: "收银宝现在跨行转账手续费是多少？",
+                answer: "根据最新政策，收银宝企业用户跨行转账手续费已降至0.1%...",
+                tags: ["语义匹配"],
+                system: "收银宝",
+                history: [
+                    { role: "user", content: "收银宝现在跨行转账手续费是多少？" },
+                    { role: "ai", content: "根据最新政策，收银宝企业用户跨行转账手续费已降至0.1%，单笔封顶20元。具体以APP端展示为准。" }
+                ]
+            },
+            {
+                id: "req-9902",
+                status: "待审核",
+                title: "云商通入口找不到问题",
+                question: "云商通入口在哪？我找不到了",
+                answer: "抱歉，我目前无法在系统中找到云商通的入口指引，建议您联系人工客服。",
+                tags: ["知识库缺失"],
+                system: "云商通",
+                history: [
+                    { role: "user", content: "云商通入口在哪？我找不到了" },
+                    { role: "ai", content: "抱歉，我目前无法在系统中找到云商通的入口指引，建议您联系人工客服。" }
+                ]
+            },
+            {
+                id: "req-9903",
+                status: "已审核",
+                title: "收付通商户进件流程",
+                question: "个人商户怎么在收付通进件？",
+                answer: "您好，收付通个人商户进件需要准备身份证、银行卡及经营场所照片...",
+                tags: ["回答详细"],
+                system: "收付通",
+                history: [
+                    { role: "user", content: "个人商户怎么在收付通进件？" },
+                    { role: "ai", content: "您好，收付通个人商户进件需要准备身份证、银行卡及经营场所照片，通过小程序提交审核即可。" }
+                ]
+            }
+        ];
+
+        function renderTable() {
+            const tbody = document.getElementById('mainTableBody');
+            tbody.innerHTML = '';
+            mockData.forEach(item => {
+                const statusColor = item.status === '待审核' ? 'text-orange-600 bg-orange-50' : 'text-gray-400 bg-gray-100';
+                const tagColor = item.tags[0] === '知识库缺失' ? 'bg-red-50 text-red-600 border-red-100' : 'bg-blue-50 text-blue-600 border-blue-100';
+                
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-blue-50/50 transition cursor-pointer border-b border-gray-50";
+                tr.onclick = () => openModal(item);
+                tr.innerHTML = `
+                    <td class="p-4"><span class="px-2 py-1 rounded-full text-xs font-medium ${statusColor}">${item.status}</span></td>
+                    <td class="p-4 font-medium text-gray-700">${item.title}</td>
+                    <td class="p-4 text-gray-600 truncate max-w-[200px]">${item.question}</td>
+                    <td class="p-4 text-gray-400 truncate max-w-[250px]">${item.answer}</td>
+                    <td class="p-4"><span class="border px-2 py-0.5 rounded text-xs ${tagColor}">${item.tags[0]}</span></td>
+                    <td class="p-4 text-gray-500 font-semibold">${item.system}</td>
+                    <td class="p-4"><button class="text-blue-600 hover:underline font-bold">去处置</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        let currentActiveItem = null;
+
+        function openModal(item) {
+            currentActiveItem = item;
+            const modal = document.getElementById('evaluationModal');
+            const overlay = document.getElementById('modalOverlay');
+            
+            // 填充数据
+            document.getElementById('modalTitle').innerText = item.title;
+            document.getElementById('modalSystemBadge').innerText = item.system;
+            document.getElementById('modalSessionId').innerText = `ID: ${item.id}`;
+            document.getElementById('modalSystemSelect').value = item.system;
+
+            // 渲染对话
+            const chatContainer = document.getElementById('chatContainer');
+            chatContainer.innerHTML = item.history.map(msg => `
+                <div class="flex flex-col ${msg.role === 'user' ? 'items-start' : 'items-end'}">
+                    <span class="text-[10px] text-gray-400 mb-1 uppercase tracking-widest">${msg.role === 'user' ? '用户提问' : '模型回答'}</span>
+                    <div class="chat-bubble ${msg.role === 'user' ? 'chat-user' : 'chat-ai'} shadow-sm">
+                        ${msg.content}
+                    </div>
+                </div>
+            `).join('');
+
+            // 动画显示
+            overlay.classList.remove('hidden');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                overlay.classList.add('opacity-100');
+                modal.classList.add('modal-active');
+                modal.classList.remove('opacity-0');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('evaluationModal');
+            const overlay = document.getElementById('modalOverlay');
+            modal.classList.remove('modal-active');
+            modal.classList.add('opacity-0');
+            overlay.classList.remove('opacity-100');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                overlay.classList.add('hidden');
+            }, 200);
+        }
+
+        function setAuditResult(isPass) {
+            const btnPass = document.getElementById('btnPass');
+            const btnFail = document.getElementById('btnFail');
+            const failureForm = document.getElementById('failureForm');
+
+            if (isPass) {
+                btnPass.className = "flex items-center justify-center py-2 border-2 border-green-200 bg-green-50 rounded-lg text-sm font-bold text-green-600 transition";
+                btnFail.className = "flex items-center justify-center py-2 border rounded-lg text-sm hover:bg-red-50 transition";
+                failureForm.classList.add('hidden');
+            } else {
+                btnFail.className = "flex items-center justify-center py-2 border-2 border-red-200 bg-red-50 rounded-lg text-sm font-bold text-red-600 transition";
+                btnPass.className = "flex items-center justify-center py-2 border rounded-lg text-sm hover:bg-green-50 transition";
+                failureForm.classList.remove('hidden');
+            }
+        }
+
+        function submitAudit() {
+            alert(`审核已完成！\n归属系统已确认为：${document.getElementById('modalSystemSelect').value}\n状态已更新。`);
+            closeModal();
+        }
+
+        // 初始化
+        renderTable();
+    </script>
+</body>
+</html>

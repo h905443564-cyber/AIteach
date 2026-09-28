@@ -1,0 +1,1213 @@
+/**
+ * 根据客户号获取客户名称
+ */
+aipgUtil.getcusname = function (cusid) {
+	if (cusid == null || cusid == '') {
+		return '';
+	}
+	var cusText = $.ajax({
+		type: "post",
+		async: false,
+		cache: false,
+		data: { cusid: cusid },
+		url: _getRootPath() + "/unauth/getcusname.dsr",
+		dataType: "json"
+	}).responseText;
+	if (cusText != null && cusText != '') {
+		cusText = eval('(' + cusText + ')');
+	}
+	return cusText.cusname;
+};
+
+/**
+ * 根据银行代码获取银行名称
+ */
+aipgUtil.getbankname = function (bankcode) {
+	var bankText = $.ajax({
+		async: false,
+		url: _getRootPath() + "/unauth/getbankname.dsr",
+		data: { bankcode: bankcode }
+	}).responseText;
+	bankText = eval('(' + bankText + ')');
+	return bankText.bankname;
+};
+
+/**
+ * 根据产品主交易类型获取交易名称
+ */
+aipgUtil.getmtrxcode = function (pidmtrxcodes) {
+	var pmtrxcodeText = $.ajax({
+		async: false,
+		url: _getRootPath() + "/unauth/getmtrxcode.dsr",
+		data: { pidmtrxcodes: pidmtrxcodes }
+	}).responseText;
+	pmtrxcodeText = eval('(' + pmtrxcodeText + ')');
+	return pmtrxcodeText.pmtrxcodes;
+};
+
+/**
+ * 根据文件交易状态获取状态名称
+ */
+aipgUtil.getfilestate = function (filestate) {
+	var filestateText = $.ajax({
+		async: false,
+		url: _getRootPath() + "/unauth/getstatename.dsr",
+		data: { filestate: filestate }
+	}).responseText;
+	filestateText = eval('(' + filestateText + ')');
+	return filestateText.statename;
+};
+
+/**
+ * 根据支付行号获取支付行名称
+ */
+aipgUtil.getnetbankname = function (netbankcode) {
+	var bankText = $.ajax({
+		async: false,
+		url: _getRootPath() + "/unauth/getnetbankname.dsr",
+		data: { netbankcode: netbankcode }
+	}).responseText;
+	bankText = eval('(' + bankText + ')');
+	return bankText.bankname;
+};
+
+/**
+ * 导出Excel报表，传入表格的id，可以数组的形式或者单个id形式
+ */
+aipgUtil.exportExcel = function (tableids) {
+	var contents = "";
+	if (typeof tableids == 'object' && typeof tableids.sort == 'function' && typeof tableids.length == 'number') {
+		for (var i = 0; i < tableids.length; i++) {
+			var curTbl = $("#" + tableids[i]);
+			var curTbl_clone = curTbl.clone();
+			var _obj = $("<div/>");
+			_obj.append(curTbl_clone);
+			contents += _obj.html();
+		}
+	} else {
+		var curTbl = $("#" + tableids);
+		var _obj = $("<div/>");
+		var curTbl_clone = curTbl.clone();
+		_obj.append(curTbl_clone);
+		contents = _obj.html();
+	}
+	if (contents == "") {
+		return;
+	}
+	var iframe = $("<iframe/>");
+	iframe.css("display", "none").attr("name", "Excel_Exports_Frame");
+	iframe.appendTo($("body"));
+	var form = $("<form method='post'/>");
+	//	if($.support.msie){
+	//		form.attr('target','Excel_Exports_Frame');
+	//	}else{
+	form.attr('target', '_bank');
+	//	}
+	form.css("display", "none").attr("action", _getRootPath() + "/unauth/exportExcel.dsr");
+	$("<input type='hidden'/>").attr("name", "contents").val(contents).appendTo(form);
+	form.appendTo($("body"));
+	form.submit();
+	iframe.remove();
+	form.remove();
+
+};
+
+aipgUtil.obj2str = function (o) {
+	var r = [];
+	if (typeof o == "string") return "\"" + o.replace(/([\'\"\\])/g, "\\$1").replace(/(\n)/g, "\\n").replace(/(\r)/g, "\\r").replace(/(\t)/g, "\\t") + "\"";
+	if (typeof o == "undefined") return "undefined";
+	if (typeof o == "object") {
+		if (o === null) return "null";
+		else if (!o.sort) {
+			for (var i in o)
+				r.push(i + ":" + aipgUtil.obj2str(o[i]));
+			r = "{" + r.join() + "}";
+		} else {
+			for (var i = 0; i < o.length; i++)
+				r.push(aipgUtil.obj2str(o[i]));
+			r = "[" + r.join() + "]";
+		}
+		return r;
+	}
+	return o.toString();
+};
+
+/**
+ * 判断时间间隔 时间格式yyyy-MM-dd或yyyyMMdd
+ */
+aipgUtil.timeSplitLimit = function (DateOne, DateTwo, date) {
+	if (!DateOne) {
+		return false;
+	}
+	if (!DateTwo) {
+		DateTwo = JSUtil.getSysDate();
+	}
+	DateOne = DateOne.replace(new RegExp("-", "gm"), "");
+	DateTwo = DateTwo.replace(new RegExp("-", "gm"), "");
+	if (DateTwo.length < 8 || DateOne.length < 8) {
+		return false;
+	}
+	var OneMonth = DateOne.substring(4, 6);
+	var OneDay = DateOne.substring(6, 8);
+	var OneYear = DateOne.substring(0, 4);
+
+	var TwoMonth = DateTwo.substring(4, 6);
+	var TwoDay = DateTwo.substring(6, 8);
+	var TwoYear = DateTwo.substring(0, 4);
+
+	var cha = ((Date.parse(TwoMonth + '/' + TwoDay + '/' + TwoYear) - Date.parse(OneMonth + '/' + OneDay + '/' + OneYear)) / 86400000);
+	if (cha > date) {
+		return false;
+	} else {
+		return true;
+	}
+};
+
+/**
+ * 判断时间间隔 时间格式yyyy-MM-dd HH:mm:ss
+ */
+aipgUtil.timeSplitLimit2 = function (DateOne, DateTwo, limit, type) {
+	limit = limit || 0;
+	type = type || 0;
+	if (!DateOne) {
+		return false;
+	}
+	if (!DateTwo) {
+		DateTwo = JSUtil.getSysTime();
+	}
+	DateOne = DateOne.replace(new RegExp("-", "gm"), "");
+	DateTwo = DateTwo.replace(new RegExp("-", "gm"), "");
+	if (DateTwo.length < 8 || DateOne.length < 8) {
+		return false;
+	}
+	var OneMonth = DateOne.substring(4, 6);
+	var OneDay = DateOne.substring(6, 8);
+	var OneYear = DateOne.substring(0, 4);
+
+	var TwoMonth = DateTwo.substring(4, 6);
+	var TwoDay = DateTwo.substring(6, 8);
+	var TwoYear = DateTwo.substring(0, 4);
+
+	var cha = 0;
+	if (type == 0) { // day
+		cha = ((Date.parse(TwoMonth + '/' + TwoDay + '/' + TwoYear) - Date.parse(OneMonth + '/' + OneDay + '/' + OneYear)) / 86400000);
+	} else if (type == 1) { // min
+		cha = ((Date.parse(TwoMonth + '/' + TwoDay + '/' + TwoYear + " " + DateTwo.substring(10, 19)) - Date.parse(OneMonth + '/' + OneDay + '/' + OneYear + " " + DateOne.substring(10, 19))) / 60 / 1000);
+	}
+
+	if (cha < 0 || cha > limit) {
+		return false;
+	} else {
+		return true;
+	}
+};
+
+aipgUtil.popupDiv = function (msg, img) {
+	var tipdiv = $("<div class='tlt_pop_div'/>").css("position", "fixed").css("width", "200px").css("height", "40px")
+		.css("top", "40%").css("left", "40%").css("border", "2px solid #D8D8D8")
+		.css("backgroundColor", "F6F6F6").css("fontWeight", "bolder")
+		.css("paddingTop", "10px").css("textAlign", "center");
+	if (img != false) {
+		tipdiv.append($("<img/>").css("verticalAlign", "middle").attr("src", _getRootPath() + "/images/loading.gif"));
+	}
+	tipdiv.append(msg ? msg : "正在加载，请耐心等候...");
+	tipdiv.appendTo("body");
+};
+aipgUtil.hideDiv = function () {
+	if ($(".tlt_pop_div")[0]) {
+		$(".tlt_pop_div").each(function (i) { $(this).fadeOut("normal", function () { $(this).remove(); }); });
+	}
+};
+
+aipgUtil.setCookie = function (name, value, days) {
+	var Days = days == null ? 30 : days; //此 cookie 将被保存 30 天
+	var exp = new Date();    //new Date("December 31, 9998");
+	exp.setTime(exp.getTime() + Days * 24 * 60 * 60 * 1000);
+	document.cookie = name + "=" + escape(value) + ";expires=" + exp.toGMTString();
+};
+aipgUtil.getCookie = function (name) {
+	var arr = document.cookie.match(new RegExp("(^| )" + name + "=([^;]*)(;|$)"));
+	if (arr != null) return unescape(arr[2]); return null;
+};
+
+/**
+ * 调用动态令牌口令输入窗口
+ */
+aipgUtil.callOTPdialog = function (param) {
+	var contentHtml = '请输入动态口令：<input style="width:80px;" id="otp_code" onkeyup="JSUtil.limitNum(this)"/>';
+	$.prompt(contentHtml, { top: "30%", submit: function () { param.callback($("#otp_code").val()); } });
+};
+
+aipgUtil.dataExportTip = function (itemCount) {
+	var count = 0;
+	try {
+		count = parseInt(itemCount);
+	} catch (e) {
+	}
+	if (count > 20000) {
+		if (!confirm('数据量超过2万条，为保证系统稳定性，只导出前2万条记录，是否确定导出?')) {
+			return false;
+		} else {
+			return true;
+		}
+	} else {
+		return true;
+	}
+};
+aipgUtil.checkboxChoises = function (checkboxName) {
+	var param = [];
+	$("input[name='" + checkboxName + "']").each(function () {
+		if ($(this)[0].checked) {
+			param.push($(this).val());
+		}
+	});
+	return param.join();
+};
+
+
+aipgUtil.getFileName = function (url) {
+
+	var pos = url.lastIndexOf("/");
+	if (pos == -1) {
+		pos = url.lastIndexOf("\\");
+	}
+
+	var filename = url.substr(pos + 1);
+
+	return filename;
+};
+
+function _getRootPath() {
+	var strFullPath = window.document.location.href;
+	var strPath = window.document.location.pathname;
+	var pos = strFullPath.indexOf(strPath);
+	var prePath = strFullPath.substring(0, pos);
+	var postPath = strPath.substring(0, strPath.substr(1).indexOf('/') + 1);
+	return prePath + postPath;
+};
+
+aipgUtil.hideProdMenu = function (tabId, trxcode) {
+
+	// #50578 支持分公司付款类产品展示“风险参数配置”tab和页面
+	if (trxcode == "100002" || trxcode == "100014") {
+
+		var $tab = $("#" + tabId);
+		$tab.find("#profittr").remove();
+		$tab.find("#routertr").remove();
+		//$tab.find("#risktr").remove();
+		$tab.find("#relatetr").remove();
+		//$tab.find("#paytr").remove();
+		$tab.find("#trefund").remove();
+		$tab.find("#mcctr").remove();
+	}
+
+};
+
+
+aipgUtil.fmoney = function (s, n) {
+	n = n > 0 && n <= 20 ? n : 2;
+	s = parseFloat((s + "").replace(/[^\d\.-]/g, "")).toFixed(n) + "";
+	var l = s.split(".")[0].split("").reverse(), r = s.split(".")[1];
+	t = "";
+	for (i = 0; i < l.length; i++) {
+		t += l[i] + ((i + 1) % 3 == 0 && (i + 1) != l.length ? "," : "");
+	}
+	return t.split("").reverse().join("") + "." + r;
+};
+
+aipgUtil.formatDate = function (date, format) {
+	if (!date) {
+		date = new Date();
+	}
+	if (!format) {
+		format = "yyyyMMdd";
+	}
+	var o = {
+		"M+": date.getMonth() + 1,                 //月份
+		"d+": date.getDate(),                    //日
+		"h+": date.getHours(),                   //小时
+		"m+": date.getMinutes(),                 //分
+		"s+": date.getSeconds(),                 //秒
+		"q+": Math.floor((date.getMonth() + 3) / 3), //季度
+		"S": date.getMilliseconds()             //毫秒
+	};
+	if (/(y+)/.test(format))
+		format = format.replace(RegExp.$1, (date.getFullYear() + "").substr(4 - RegExp.$1.length));
+	for (var k in o)
+		if (new RegExp("(" + k + ")").test(format))
+			format = format.replace(RegExp.$1, (RegExp.$1.length == 1) ? (o[k]) : (("00" + o[k]).substr(("" + o[k]).length)));
+
+	return format;
+}
+
+aipgUtil.clearForm = function (formid) {
+	$("#" + formid).find("select").each(function () {
+		$(this).val("");
+	})
+	$("#" + formid).find("input").each(function () {
+		if ($(this).attr("type") == "text") {
+			$(this).val("");
+		}
+	})
+	$("#" + formid).find("textarea").each(function () {
+		$(this).val("");
+	})
+	$("#" + formid).submit();
+}
+
+
+//打开新便签页
+aipgUtil.opentab = function (url) {
+	$(parent.document.getElementById(url)).click();
+};
+
+aipgUtil.loadcusattach = function (cusid) {
+	$.post(_getRootPath() + '/cus/loadcusattach.dsr', { cusid: cusid }, function (data) {
+		try {
+			data = eval('(' + data + ')');
+			if (data.code == '0') {
+				tabNav.creatPage(data.reqsn, '查看客户详情')
+			} else {
+				layer.alert(data.message, { closeBtn: 0 }, function (index) {
+					layer.close(index);
+				});
+			}
+		} catch (e) {
+			layer.alert("获取跳转链接失败");
+		}
+	});
+};
+
+aipgUtil.viewAgrStatus = function (cusid, ofcid, ofcsn) {
+
+	var contentHtml =
+		'<form id="viewAgrStatus">' +
+		'<input type="hidden" value="' + cusid + '" name="cusid"/>' +
+		'<input type="hidden" value="' + ofcid + '" name="ofcid"/>' +
+		'<input type="hidden" value="' + ofcsn + '" name="ofcsn"/>' +
+		'<div id="contentagr"></div>' +
+		'</form>';
+	$("body").ShowDialog({
+		Title: '交易协议状态',
+		Contents: contentHtml,
+		Width: 800,
+		Height: 400
+	});
+
+	var url = _getRootPath() + '/agreement/viewAgrStatus.dsr';
+	queryAjaxFun(url, 'viewAgrStatus', false, false, 'contentagr');
+}
+
+aipgUtil.countDecimalPlaces = function (num) {
+	var decimalPart = num.toString().split('.')[1];
+	if (decimalPart) {
+		return decimalPart.length;
+	} else {
+		return 0;
+	}
+}
+
+// 1. 修改getAISignUrl方法，支持query参数
+aipgUtil.getAISignUrl = function (callback, params) {
+	// 向后兼容处理：如果第二个参数是字符串，认为是旧的pageType
+	var requestParams = {};
+	if (typeof params === 'string') {
+		requestParams = { pageType: params };
+	} else if (params && typeof params === 'object') {
+		requestParams = params;
+	}
+
+	$.post(_getRootPath() + '/unauth/getAISignUrl.dsr', requestParams, function (data) {
+		try {
+			if (data.indexOf("登录超时") > -1) {
+				alert("登录超时，请重新登录");
+				top.location.href = webPath + "/welcome.dsr";
+				return;
+			}
+			//callback('https://ai.allinpay.com/testweb/ai/page?token=M89WDWABRH16BZ7GWCOHL0PCX0X66117',null)
+
+			data = eval('(' + data + ')');
+			if (data.code == '0') {
+				callback(data.reqsn, null);
+			} else {
+				callback(null, data.message);
+			}
+		} catch (e) {
+			callback(null, "获取服务链接失败");
+		}
+	}).fail(function () {
+		callback(null, "获取服务链接失败");
+	});
+}
+
+// 全局状态管理
+window.aipgUtil = window.aipgUtil || {};
+window.aipgUtil.aiWindowState = {
+	currentLayerIndex: null,
+	currentParams: null,
+	isVisible: false,
+	keepAliveTimer: null,         // session保活定时器
+	hideDestroyTimer: null,       // 隐藏弹窗销毁定时器
+	currentTargetUrl: null,
+	lastActiveTime: null,
+	sessionDuration: 600000,      // 10分钟session有效期
+	hideDestroyThreshold: 900000, // 15分钟隐藏后销毁
+	isRefreshing: false           // 防止重复刷新
+};
+
+// 辅助函数 - 清理已有弹窗
+aipgUtil.destroyExistingAIWindow = function () {
+	var topWindow = window.top || window;
+	var state = topWindow.aipgUtil.aiWindowState;
+	var $top = topWindow.$ || $;
+
+	if (state.currentLayerIndex && topWindow.layer) {
+		try {
+			// 清理观察者
+			var layero = $top('#layui-layer' + state.currentLayerIndex);
+			if (layero.length) {
+				var observer = layero.data('resizeObserver');
+				if (observer) {
+					observer.disconnect();
+				}
+			}
+
+			// 关闭弹窗
+			topWindow.layer.close(state.currentLayerIndex);
+			console.log('已销毁现有AI弹窗');
+		} catch (e) {
+			console.warn('销毁弹窗时发生错误:', e);
+		}
+	}
+
+	// 停止所有定时器
+	if (state.keepAliveTimer) {
+		topWindow.clearInterval(state.keepAliveTimer);
+		state.keepAliveTimer = null;
+	}
+	if (state.hideDestroyTimer) {
+		topWindow.clearTimeout(state.hideDestroyTimer);
+		state.hideDestroyTimer = null;
+	}
+
+	// 重置状态
+	state.currentLayerIndex = null;
+	state.currentParams = null;
+	state.isVisible = false;
+	state.currentTargetUrl = null;
+	state.lastActiveTime = null;
+	state.isRefreshing = false;
+
+	delete topWindow.aipgUtil.reloadAISignUrl;
+	$top(window).off('resize.layerResize');
+};
+
+// 2. 新增直接创建AI弹窗的方法
+aipgUtil.openAIWindow = function (options) {
+	// 先销毁已有的弹窗（不管是否隐藏）
+	aipgUtil.destroyExistingAIWindow();
+
+	// 调用toggleAIWindowCommon创建新弹窗
+	return aipgUtil.toggleAIWindowCommon(options);
+};
+
+// 3. 修改toggleAIWindowCommon方法，支持params参数
+aipgUtil.toggleAIWindowCommon = function (options) {
+	var topWindow = window.top || window;
+	var state = topWindow.aipgUtil.aiWindowState;
+	var $top = topWindow.$ || $;
+
+	// 处理参数：向后兼容，如果传入pageType则转为params
+	var params = {};
+	if (options.pageType) {
+		params = { pageType: options.pageType };
+	} else if (options.params) {
+		params = options.params;
+	}
+
+	var position = options.position || {};
+	var popupWidth = position.width || 800;
+	var popupHeight = position.height || 600;
+	var leftPos = position.left || 200;
+	var topPos = position.top || 50;
+	var indexLevel = position.zindex || 19999999;
+
+	// ==================== 辅助函数 ====================
+
+	function getLoadingHtml(message) {
+		return '<div style="text-align:center;padding:40px 20px;color:#333;border-radius:8px;">' +
+			'<div style="font-size:24px;margin-bottom:20px;font-weight:bold;color:#2c3e50;">通联智多星</div>' +
+			'<div style="font-size:16px;margin-bottom:30px;color:#7f8c8d;">' + (message || 'AI智能助手正在启动中...') + '</div>' +
+			'<div class="loading-spinner" style="width:40px;height:40px;margin:0 auto;border:4px solid #ecf0f1;border-radius:50%;border-top-color:#3498db;animation:spin 1s ease-in-out infinite;"></div>' +
+			'<style>@keyframes spin{to{transform:rotate(360deg);}}</style>' +
+			'</div>';
+	}
+
+	// 启动隐藏销毁定时器（弹窗隐藏30分钟后自动销毁）
+	function startHideDestroyTimer() {
+		stopHideDestroyTimer();
+
+		state.hideDestroyTimer = topWindow.setTimeout(function () {
+			console.log('弹窗隐藏超过30分钟，自动销毁');
+			aipgUtil.destroyExistingAIWindow();
+		}, state.hideDestroyThreshold);
+
+		console.log('启动隐藏销毁定时器，30分钟后自动销毁');
+	}
+
+	// 停止隐藏销毁定时器
+	function stopHideDestroyTimer() {
+		if (state.hideDestroyTimer) {
+			topWindow.clearTimeout(state.hideDestroyTimer);
+			state.hideDestroyTimer = null;
+		}
+	}
+
+	// 智能保活策略
+	function startSmartKeepAlive() {
+		stopKeepAlive();
+
+		// 每分钟检查一次是否需要保活
+		state.keepAliveTimer = topWindow.setInterval(function () {
+			if (!state.currentLayerIndex || !state.currentTargetUrl) {
+				return;
+			}
+			// 检查弹窗DOM是否存在（确保弹窗未被销毁）
+			var layero = $top('#layui-layer' + state.currentLayerIndex);
+			if (!layero.length) {
+				console.log('弹窗DOM不存在，可能已被销毁，停止保活检查');
+				stopKeepAlive();
+				return;
+			}
+
+			// 防止重复刷新
+			if (state.isRefreshing) {
+				console.log('正在刷新中，跳过本次检查');
+				return;
+			}
+
+			var currentTime = Date.now();
+			var inactiveTime = currentTime - (state.lastActiveTime || currentTime);
+
+			// 弹窗显示时，如果超过10分钟无活动则触发保活
+			if (inactiveTime >= state.sessionDuration) {
+				console.log('检测到长时间无活动，执行保活续期');
+				performKeepAlive();
+			}
+		}, 60000);
+	}
+
+	// 执行保活操作 - 核心修复：获取新的targetUrl
+	function performKeepAlive() {
+		if (!state.currentLayerIndex || !state.currentParams) {
+			return;
+		}
+
+		// 设置刷新标志
+		state.isRefreshing = true;
+
+		// 1. 获取新的targetUrl
+		topWindow.aipgUtil.getAISignUrl(function (newTargetUrl, error) {
+			if (newTargetUrl) {
+				console.log('获取到新的targetUrl，准备更新session');
+				state.currentTargetUrl = newTargetUrl;
+				state.lastActiveTime = Date.now();
+
+				// 2. 创建隐藏的iframe使用新targetUrl续期session
+				preloadForSessionRenewal(newTargetUrl, function () {
+					console.log('session续期完成');
+					state.isRefreshing = false;
+				});
+			} else {
+				console.error('获取新的targetUrl失败:', error);
+				state.isRefreshing = false;
+			}
+		}, {}); // 保活操作不传递参数
+	}
+
+	// 预加载新targetUrl来续期session
+	function preloadForSessionRenewal(targetUrl, callback) {
+		var topWindow = window.top || window;
+		var preloadIframe = topWindow.document.createElement('iframe');
+		preloadIframe.style.display = 'none';
+		preloadIframe.style.position = 'absolute';
+		preloadIframe.style.left = '-9999px';
+		preloadIframe.style.width = '1px';
+		preloadIframe.style.height = '1px';
+		preloadIframe.src = targetUrl;
+
+		var isCallbackCalled = false;
+
+		preloadIframe.onload = function () {
+			console.log('预加载iframe加载完成，session应已续期');
+			if (!isCallbackCalled) {
+				isCallbackCalled = true;
+				safeCleanup(preloadIframe);
+				if (callback) callback();
+			}
+		};
+
+		preloadIframe.onerror = function () {
+			console.warn('预加载iframe加载失败');
+			if (!isCallbackCalled) {
+				isCallbackCalled = true;
+				safeCleanup(preloadIframe);
+				if (callback) callback();
+			}
+		};
+
+		// 设置超时，防止长时间等待
+		topWindow.setTimeout(function () {
+			if (!isCallbackCalled) {
+				console.log('预加载超时，继续执行后续操作');
+				isCallbackCalled = true;
+				safeCleanup(preloadIframe);
+				if (callback) callback();
+			}
+		}, 5000);
+
+		topWindow.document.body.appendChild(preloadIframe);
+	}
+
+	// 安全清理iframe
+	function safeCleanup(iframe) {
+		var topWindow = window.top || window;
+		topWindow.setTimeout(function () {
+			if (iframe && iframe.parentNode) {
+				topWindow.document.body.removeChild(iframe);
+			}
+		}, 1000);
+	}
+
+	// 停止保活机制
+	function stopKeepAlive() {
+		if (state.keepAliveTimer) {
+			topWindow.clearInterval(state.keepAliveTimer);
+			state.keepAliveTimer = null;
+		}
+		state.isRefreshing = false;
+	}
+
+	// 检查是否需要重新获取token
+	function shouldRefreshToken() {
+		if (!state.lastActiveTime || !state.currentTargetUrl) return true;
+
+		var currentTime = Date.now();
+		var inactiveTime = currentTime - state.lastActiveTime;
+
+		console.log('检查token是否过期，无活动时间:', Math.floor(inactiveTime / 1000), '秒，阈值:', state.sessionDuration / 1000, '秒');
+
+		return inactiveTime >= state.sessionDuration;
+	}
+
+	function loadAIContent(layerIndex, loadParams, showLoading, forceRefresh) {
+		var layero = $top('#layui-layer' + layerIndex);
+		if (!layero.length) return;
+
+		if (showLoading !== false) {
+			layero.find('.layui-layer-content').html(getLoadingHtml());
+		}
+
+		var needNewToken = shouldRefreshToken() || forceRefresh;;
+		// 如果有强制刷新标记，清除现有targetUrl
+		if (forceRefresh) {
+			state.currentTargetUrl = null;
+			state.lastActiveTime = null;
+			console.log('强制刷新，重新获取token链接');
+		}
+		if (!needNewToken && state.currentTargetUrl) {
+			console.log('使用现有的targetUrl');
+			createIframe(layero, state.currentTargetUrl, layerIndex);
+		} else {
+			topWindow.aipgUtil.getAISignUrl(function (targetUrl, error) {
+				if (targetUrl) {
+					state.currentTargetUrl = targetUrl;
+					state.lastActiveTime = Date.now();
+
+					createIframe(layero, targetUrl, layerIndex);
+
+					// 启动智能保活
+					startSmartKeepAlive();
+				} else {
+					showError(layero, error);
+				}
+			}, loadParams);
+		}
+	}
+
+	// 创建iframe
+	function createIframe(layero, targetUrl, layerIndex) {
+		var sandboxAttributes = 'allow-scripts allow-forms allow-popups allow-same-origin allow-downloads allow-top-navigation-by-user-activation';
+		var iframeHtml = '<iframe allow="local-network-access; camera; microphone; geolocation" src="' + targetUrl + '" ' +
+			'style="width:100%;height:100%;border:none;" ' +
+			'id="ai-content-iframe" ' +
+			'sandbox="' + sandboxAttributes + '" ' +
+			'referrerpolicy="no-referrer-when-downgrade" ' +
+			'></iframe>';
+
+		layero.find('.layui-layer-content').html(iframeHtml);
+
+		var iframe = layero.find('iframe')[0];
+		if (iframe) {
+			iframe.setAttribute('sandbox', sandboxAttributes);
+			iframe.setAttribute('crossorigin', 'anonymous');
+
+			$top(iframe).on('load', function () {
+				console.log('iframe加载完成');
+				state.lastActiveTime = Date.now();
+			});
+		}
+	}
+
+	function showError(layero, error) {
+		var errorHtml = '<div style="text-align:center;padding:40px 20px;color:#333;">' +
+			'<div style="font-size:16px;color:#e74c3c;margin-bottom:30px;line-height:1.5;">' + (error || "获取AI服务链接失败") + '</div>' +
+			'<button style="background:#3498db;color:white;border:none;padding:10px 20px;border-radius:5px;cursor:pointer;font-size:14px;" onclick="window.top.aipgUtil.reloadAISignUrl(' + state.currentLayerIndex + ')">重新加载</button>' +
+			'</div>';
+		layero.find('.layui-layer-content').html(errorHtml);
+	}
+
+	function createReloadFunction(layerIndex, loadingHtml) {
+		topWindow.aipgUtil.reloadAISignUrl = function (layerIndex) {
+			var targetLayero = $top('#layui-layer' + layerIndex);
+			if (targetLayero.length) {
+				targetLayero.find('.layui-layer-content').html(loadingHtml);
+				loadAIContent(layerIndex, state.currentParams, false);
+			}
+		};
+	}
+
+	function createNewAIWindow(options) {
+		var loadingHtml = getLoadingHtml();
+
+		if (typeof topWindow.layer !== 'undefined') {
+			var layerIndex = topWindow.layer.open({
+				type: 1,
+				skin: 'layui-layer-AI',
+				shade: 0,
+				closeBtn: 1,
+				resize: true,
+				area: [options.width + 'px', options.height + 'px'],
+				offset: [options.top + 'px', options.left + 'px'],
+				content: loadingHtml,
+				zIndex: options.zindex,
+				success: function (layero, index) {
+					layero.css('z-index', options.zindex);
+
+					createReloadFunction(index, loadingHtml);
+					loadAIContent(index, options.params);
+
+					// 动态调整内容区域高度的函数
+					function adjustLayerContent() {
+						var titleHeight = layero.find('.layui-layer-title').outerHeight() || 0;
+						var btnHeight = layero.find('.layui-layer-btn').outerHeight() || 0;
+						var layerHeight = layero.height();
+
+						// 计算内容区域高度 = 弹窗总高度 - 标题高度 - 按钮区域高度
+						var contentHeight = layerHeight - titleHeight - btnHeight;
+
+						// 确保最小内容区域高度，但不能小于0
+						contentHeight = Math.max(contentHeight, 0);
+
+						// 找到内容容器
+						var $content = layero.find('.layui-layer-content');
+						$content.css({
+							'height': contentHeight + 'px',
+							'overflow': 'auto'
+						});
+
+						// 对内嵌iframe进行特殊处理
+						if ($content.find('iframe').length) {
+							$content.find('iframe').css({
+								'width': '100%',
+								'height': '100%',
+								'border': 'none',
+								'display': 'block'
+							});
+						}
+
+						// 对普通HTML内容进行处理
+						else {
+							$content.find('> *').css({
+								'width': '100%',
+								'height': '100%',
+								'box-sizing': 'border-box'
+							});
+						}
+					}
+
+					// 初始化时调整一次
+					adjustLayerContent();
+
+					var minHeight = 400;
+					var isResizing = false;
+
+					// 监听layer内部的重置大小事件
+					if (topWindow.layer.on) {
+						topWindow.layer.on('resize', function (layer) {
+							if (layer.index === index) {
+								adjustLayerContent();
+							}
+						});
+					}
+
+					layero.find('.layui-layer-resize').on('mousedown', function (e) {
+						var startY = e.clientY;
+						var startHeight = layero.height();
+
+						var mouseMoveHandler = function (e) {
+							isResizing = true;
+							var currentHeight = startHeight + (e.clientY - startY);
+
+							// 应用最小高度
+							if (currentHeight < minHeight) {
+								currentHeight = minHeight;
+							}
+
+							// 更新弹窗高度
+							topWindow.layer.style(index, {
+								height: currentHeight + 'px'
+							});
+
+							// 实时调整内容区域
+							setTimeout(function () {
+								adjustLayerContent();
+							}, 0);
+						};
+
+						var mouseUpHandler = function () {
+							isResizing = false;
+
+							// 拖拽结束后确保调整内容区域
+							setTimeout(function () {
+								adjustLayerContent();
+							}, 10);
+
+							$top(document).off('mousemove', mouseMoveHandler);
+							$top(document).off('mouseup', mouseUpHandler);
+						};
+
+						$top(document).on('mousemove', mouseMoveHandler);
+						$top(document).on('mouseup', mouseUpHandler);
+					});
+
+					$top(window).on('resize.layerResize', function () {
+						if (!isResizing) {
+							var currentHeight = layero.height();
+
+							// 如果弹窗高度小于最小高度，则调整
+							if (currentHeight < minHeight) {
+								topWindow.layer.style(index, {
+									height: minHeight + 'px'
+								});
+							}
+
+							// 延迟调整，确保layer已经响应了窗口变化
+							setTimeout(function () {
+								adjustLayerContent();
+							}, 100);
+						}
+					});
+
+					// 添加防抖函数，优化性能
+					function debounce(func, wait) {
+						var timeout;
+						return function () {
+							var context = this, args = arguments;
+							clearTimeout(timeout);
+							timeout = setTimeout(function () {
+								func.apply(context, args);
+							}, wait);
+						};
+					}
+
+					// 防抖版本的内容调整
+					var debouncedAdjust = debounce(adjustLayerContent, 50);
+
+					// 监听iframe加载完成（如果有）
+					var $iframe = layero.find('.layui-layer-content iframe');
+					if ($iframe.length) {
+						$iframe.on('load', function () {
+							setTimeout(function () {
+								adjustLayerContent();
+							}, 200);
+						});
+					}
+
+					// 监听弹窗内容变化（如果内容动态加载）
+					var observer = new MutationObserver(function (mutations) {
+						debouncedAdjust();
+					});
+
+					// 观察内容区域的变化
+					var contentElement = layero.find('.layui-layer-content')[0];
+					if (contentElement) {
+						observer.observe(contentElement, {
+							childList: true,
+							subtree: true,
+							attributes: true,
+							attributeFilter: ['style', 'class']
+						});
+					}
+
+					// 保存观察者，以便在弹窗销毁时清理
+					layero.data('resizeObserver', observer);
+				},
+				end: function () {
+					console.log('弹窗完全销毁，重置所有状态');
+
+					// 清理观察者
+					var layero = topWindow.layer.getChildFrame('', state.currentLayerIndex);
+					if (layero) {
+						var observer = layero.data('resizeObserver');
+						if (observer) {
+							observer.disconnect();
+						}
+					}
+
+					// 停止所有定时器
+					stopKeepAlive();
+					stopHideDestroyTimer();
+
+					state.currentLayerIndex = null;
+					state.currentParams = null;
+					state.isVisible = false;
+					state.currentTargetUrl = null;
+					state.lastActiveTime = null;
+					state.isRefreshing = false;
+
+					delete topWindow.aipgUtil.reloadAISignUrl;
+					$top(window).off('resize.layerResize');
+				}
+			});
+
+			state.currentLayerIndex = layerIndex;
+			state.currentParams = options.params;
+			state.isVisible = true;
+
+			return layerIndex;
+		}
+		return null;
+	}
+
+	var layerExists = state.currentLayerIndex !== null &&
+		$top('#layui-layer' + state.currentLayerIndex).length > 0;
+
+	// 情况1：弹窗存在且可见
+	if (layerExists && state.isVisible) {
+		$top('#layui-layer' + state.currentLayerIndex).hide();
+		state.isVisible = false;
+		// 启动隐藏销毁定时器（30分钟后自动销毁）
+		startHideDestroyTimer();
+		return;
+	}
+
+	// 情况2：弹窗存在但隐藏
+	if (layerExists && !state.isVisible) {
+		// 停止隐藏销毁定时器
+		stopHideDestroyTimer();
+
+		// 如果参数不同，则重新加载内容
+		if (JSON.stringify(state.currentParams) !== JSON.stringify(params)) {
+			state.currentParams = params;
+			// 调用loadAIContent并强制刷新
+			loadAIContent(state.currentLayerIndex, params, false, true);
+		}
+
+		$top('#layui-layer' + state.currentLayerIndex).show();
+		state.isVisible = true;
+
+		// 确保保活机制在运行即可
+		startSmartKeepAlive();
+		return;
+	}
+
+	// 情况3：弹窗不存在，创建新弹窗
+	return createNewAIWindow({
+		params: params,
+		width: popupWidth,
+		height: popupHeight,
+		left: leftPos,
+		top: topPos,
+		zindex: indexLevel
+	});
+};
+
+function aipgUtil() { }
+
+// ========== 安全图片预览器（透明遮罩弹窗 + 放大缩小旋转全屏 + 防另存为/复制） ==========
+(function () {
+	var _previewStyleInjected = false;
+	function _injectPreviewStyle() {
+		if (_previewStyleInjected) return;
+		_previewStyleInjected = true;
+		var css = ''
+			+ '.abc-pv-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.75);z-index:29999999;display:flex;align-items:center;justify-content:center;flex-direction:column;}'
+			+ '.abc-pv-close{position:absolute;top:18px;right:28px;width:36px;height:36px;cursor:pointer;color:#fff;font-size:28px;line-height:36px;text-align:center;border-radius:50%;background:rgba(255,255,255,.15);transition:background .2s;}'
+			+ '.abc-pv-close:hover{background:rgba(255,255,255,.35);}'
+			+ '.abc-pv-canvas-wrap{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;width:100%;user-select:none;-webkit-user-select:none;-moz-user-select:none;}'
+			+ '.abc-pv-canvas-wrap canvas{max-width:90vw;max-height:80vh;cursor:grab;pointer-events:auto;}'
+			+ '.abc-pv-toolbar{height:52px;display:flex;align-items:center;justify-content:center;gap:18px;background:rgba(0,0,0,.45);border-radius:26px;padding:0 28px;margin-bottom:24px;}'
+			+ '.abc-pv-btn{width:36px;height:36px;cursor:pointer;color:#fff;font-size:18px;line-height:36px;text-align:center;border-radius:50%;background:rgba(255,255,255,.12);border:none;outline:none;transition:background .2s;user-select:none;font-family:Arial,sans-serif;}'
+			+ '.abc-pv-btn:hover{background:rgba(255,255,255,.3);}'
+			+ '.abc-pv-btn svg{width:20px;height:20px;fill:#fff;vertical-align:middle;}'
+			+ '.abc-pv-loading{color:#fff;font-size:16px;}'
+			+ '.abc-pv-error{color:#ff6b6b;font-size:16px;}';
+		var style = document.createElement('style');
+		style.textContent = css;
+		document.head.appendChild(style);
+	}
+
+	/**
+	 * 安全预览图片（Canvas渲染 + 防复制/另存为）
+	 * @param {string} previewUrl 后端水印预览地址
+	 * @param {string} fileName  文件名（用于标题显示）
+	 */
+	window._abcSecurePreview = function (previewUrl, fileName) {
+		_injectPreviewStyle();
+
+		// 防止重复打开
+		if (document.getElementById('abc-pv-overlay')) return;
+
+		var scale = 1, rotate = 0;
+		var overlay = document.createElement('div');
+		overlay.className = 'abc-pv-overlay';
+		overlay.id = 'abc-pv-overlay';
+
+		// 阻止右键菜单
+		overlay.oncontextmenu = function (e) { e.preventDefault(); return false; };
+
+		// 关闭按钮
+		var closeBtn = document.createElement('div');
+		closeBtn.className = 'abc-pv-close';
+		closeBtn.innerHTML = '&times;';
+		closeBtn.title = '关闭';
+		closeBtn.onclick = function () { _closePreview(); };
+		overlay.appendChild(closeBtn);
+
+		// Canvas容器
+		var canvasWrap = document.createElement('div');
+		canvasWrap.className = 'abc-pv-canvas-wrap';
+		var loadingEl = document.createElement('div');
+		loadingEl.className = 'abc-pv-loading';
+		loadingEl.textContent = '加载中...';
+		canvasWrap.appendChild(loadingEl);
+		overlay.appendChild(canvasWrap);
+
+		// 底部工具栏
+		var toolbar = document.createElement('div');
+		toolbar.className = 'abc-pv-toolbar';
+		var btnDefs = [
+			{ title: '左旋转', icon: '&#8634;', action: function () { rotate = (rotate - 90) % 360; _renderCanvas(); } },
+			{ title: '右旋转', icon: '&#8635;', action: function () { rotate = (rotate + 90) % 360; _renderCanvas(); } },
+			{ title: '1:1', icon: '1:1', action: function () { scale = 1; rotate = 0; _renderCanvas(); } },
+			{ title: '全屏查看', icon: '&#x26F6;', action: function () { _toggleFullscreen(); } }
+		];
+		for (var bi = 0; bi < btnDefs.length; bi++) {
+			(function (def) {
+				var btn = document.createElement('button');
+				btn.className = 'abc-pv-btn';
+				btn.title = def.title;
+				btn.innerHTML = def.icon;
+				btn.onclick = def.action;
+				toolbar.appendChild(btn);
+			})(btnDefs[bi]);
+		}
+		overlay.appendChild(toolbar);
+
+		document.body.appendChild(overlay);
+
+		// ESC关闭
+		var escHandler = function (e) {
+			if (e.keyCode === 27) _closePreview();
+		};
+		document.addEventListener('keydown', escHandler);
+
+		// 点击遮罩关闭（不点canvas和toolbar时）
+		overlay.addEventListener('click', function (e) {
+			if (e.target === overlay || e.target === canvasWrap) _closePreview();
+		});
+
+		// 注入全局防保存拦截（Ctrl+S）
+		var saveHandler = function (e) {
+			if ((e.ctrlKey || e.metaKey) && e.keyCode === 83) {
+				e.preventDefault();
+				return false;
+			}
+		};
+		document.addEventListener('keydown', saveHandler);
+
+		var canvas = null;
+		var imgObj = null;
+
+		// 加载图片并用Canvas绘制
+		var img = new Image();
+		img.crossOrigin = 'use-credentials';
+		img.onload = function () {
+			imgObj = img;
+			canvasWrap.removeChild(loadingEl);
+			canvas = document.createElement('canvas');
+			// 阻止canvas上的拖拽、右键
+			canvas.oncontextmenu = function (e) { e.preventDefault(); return false; };
+			canvas.ondragstart = function (e) { e.preventDefault(); return false; };
+			canvasWrap.appendChild(canvas);
+			_renderCanvas();
+		};
+		img.onerror = function () {
+			// 不是图片（如PDF或其他文件），降级为 iframe 内嵌预览
+			canvasWrap.removeChild(loadingEl);
+			toolbar.style.display = 'none'; // 非图片隐藏缩放/旋转工具栏
+			var iframeEl = document.createElement('iframe');
+			iframeEl.src = previewUrl;
+			iframeEl.style.cssText = 'width:90vw;height:85vh;border:none;background:#fff;border-radius:4px;';
+			iframeEl.oncontextmenu = function (e) { e.preventDefault(); return false; };
+			canvasWrap.appendChild(iframeEl);
+		};
+		img.src = previewUrl;
+
+		function _renderCanvas() {
+			if (!canvas || !imgObj) return;
+			var w = imgObj.width * scale;
+			var h = imgObj.height * scale;
+			var isRotated = (Math.abs(rotate) % 180 !== 0);
+			canvas.width = isRotated ? h : w;
+			canvas.height = isRotated ? w : h;
+			canvas.style.maxWidth = '90vw';
+			canvas.style.maxHeight = '80vh';
+			var ctx = canvas.getContext('2d');
+			ctx.clearRect(0, 0, canvas.width, canvas.height);
+			ctx.save();
+			ctx.translate(canvas.width / 2, canvas.height / 2);
+			ctx.rotate(rotate * Math.PI / 180);
+			ctx.drawImage(imgObj, -w / 2, -h / 2, w, h);
+			ctx.restore();
+		}
+
+		function _toggleFullscreen() {
+			if (!canvas) return;
+			if (document.fullscreenElement || document.webkitFullscreenElement) {
+				(document.exitFullscreen || document.webkitExitFullscreen).call(document);
+			} else {
+				(canvasWrap.requestFullscreen || canvasWrap.webkitRequestFullscreen).call(canvasWrap);
+			}
+		}
+
+		function _closePreview() {
+			document.removeEventListener('keydown', escHandler);
+			document.removeEventListener('keydown', saveHandler);
+			var el = document.getElementById('abc-pv-overlay');
+			if (el) el.parentNode.removeChild(el);
+		}
+
+		// 鼠标滚轮缩放
+		overlay.addEventListener('wheel', function (e) {
+			e.preventDefault();
+			if (e.deltaY < 0) {
+				scale = Math.min(5, scale + 0.15);
+			} else {
+				scale = Math.max(0.1, scale - 0.15);
+			}
+			_renderCanvas();
+		}, { passive: false });
+	};
+})();

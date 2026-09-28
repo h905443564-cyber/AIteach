@@ -1,0 +1,126 @@
+{
+  "shard": "09-新增题目-batch-A11",
+  "batch": "A",
+  "module_scope": "客户管理",
+  "case_lib_version": "2.1.0",
+  "question_id_range": "Q-078 ~ Q-081",
+  "knowledge_covered": ["K-016"],
+  "questions": [
+    {
+      "question_id": "Q-078",
+      "knowledge_id": "K-016",
+      "knowledge_ids": ["K-016"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "short_answer",
+      "difficulty": "basic",
+      "question": "收付通运营端管理平台的客户参数配置项较多，按作用面可以划分为哪几类配置簇？请说明每簇覆盖的参数大类。",
+      "standard_answer": "可分为三类配置簇：计费与结算簇，覆盖手续费参数、分润参数、内部计价、退款参数、手续费套餐、商户提现控制；接入与渠道簇，覆盖接口配置、受理渠道配置、直清模式配置、MCC 参数、授权源、协议验证参数；风控与业务属性簇，覆盖风控参数、商户出资方、关联扣款账户、对私对公、划款自动入账、智扣规则、产品合同信息。",
+      "rubric": [
+        {"point_id": "P1", "point": "答出计费与结算簇及其覆盖的参数类别", "points": 35, "must_have": true},
+        {"point_id": "P2", "point": "答出接入与渠道簇及其覆盖的参数类别", "points": 35, "must_have": true},
+        {"point_id": "P3", "point": "答出风控与业务属性簇及其覆盖的参数类别", "points": 30, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "二、客户管理 › 2.2 客户参数配置",
+        "block_id": "BLK-SFT-017",
+        "snippet": "本组六类参数共同决定商户的资金流出与收入侧成本；其中提现控制、套餐欠费状态同时具备资金安全与财务风控属性。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-concept 基础题，考参数配置的分类框架，属结构化认知题。"
+    },
+    {
+      "question_id": "Q-079",
+      "knowledge_id": "K-016",
+      "knowledge_ids": ["K-016"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "short_answer",
+      "difficulty": "basic",
+      "question": "计费与结算簇的客户参数共同决定商户的资金流出与收入侧成本。请列出该簇包含的参数类别，并说明其中哪一项同时具备资金安全属性。",
+      "standard_answer": "该簇包含六类参数：手续费参数（费率、计费方式、封顶保底）、分润参数、内部计价、退款参数、手续费套餐、商户提现控制。其中商户提现控制（提现限额、提现频次、提现时间窗口）与手续费套餐的欠费状态同时具备资金安全与财务风控属性。",
+      "rubric": [
+        {"point_id": "P1", "point": "列出该簇参数：手续费参数、分润参数、内部计价、退款参数、手续费套餐、商户提现控制", "points": 60, "must_have": true},
+        {"point_id": "P2", "point": "指出商户提现控制与手续费套餐的欠费状态同时具备资金安全与财务风控属性", "points": 40, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "二、客户管理 › 2.2 客户参数配置",
+        "block_id": "BLK-SFT-017",
+        "snippet": "商户提现控制用于配置提现限额、提现频次、提现时间窗口，保障资金安全。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-rule 基础题，考计费与结算簇构成及资金安全属性。"
+    },
+    {
+      "question_id": "Q-080",
+      "knowledge_id": "K-016",
+      "knowledge_ids": ["K-016"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "short_answer",
+      "difficulty": "intermediate",
+      "question": "接入与渠道簇的客户参数共同决定商户如何接入、能接什么以及走向哪个渠道。请列出该簇包含的参数类别，并指出其中会传导到费率与路由结果的两项参数。",
+      "standard_answer": "该簇包含六类参数：接口配置（通信地址、加密方式、密钥信息）、受理渠道配置（可受理的支付渠道与支付方式）、直清模式配置、MCC 参数、授权源、协议验证参数。其中 MCC 参数会传导到交易费率，受理渠道配置会传导到渠道结果，二者均与费率与路由相关；直清模式配置、MCC 参数、协议验证参数的修改需审批。",
+      "rubric": [
+        {"point_id": "P1", "point": "列出该簇参数：接口配置、受理渠道配置、直清模式配置、MCC 参数、授权源、协议验证参数", "points": 60, "must_have": true},
+        {"point_id": "P2", "point": "指出 MCC 与受理渠道会传导到费率与路由结果", "points": 40, "must_have": false, "acceptable_variants": ["MCC 影响费率、受理渠道影响渠道选择"]}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "二、客户管理 › 2.2 客户参数配置",
+        "block_id": "BLK-SFT-018",
+        "snippet": "本组六类参数共同决定「商户如何接入、能接什么、走向哪个渠道」；其中 MCC 与受理渠道均会传导到费率与路由结果。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-rule 中阶题，考接入与渠道簇构成及传导关系。"
+    },
+    {
+      "question_id": "Q-081",
+      "knowledge_id": "K-016",
+      "knowledge_ids": ["K-016", "K-019"],
+      "dimension_l1": "B",
+      "dimension_l2": "B1",
+      "question_type": "scenario",
+      "difficulty": "advanced",
+      "context": "某商户向运营反馈两件事：一是它申请提现时被系统拦下，二是商户后台提示存在欠费，担心影响后续交易。运营人员需要在商户参数配置中找到对应的配置项并给出处理方向。",
+      "question": "请说明这两件事分别与哪一类配置簇的哪些参数有关、这些参数的作用是什么，并指出排查与处置时需要注意的审批要求。",
+      "standard_answer": "两件事均落在计费与结算簇。提现被拦：与商户提现控制有关，该参数用于配置提现限额、提现频次与提现时间窗口，用于保障资金安全；需先核对是否超出限额、频次或处于非允许的时间窗口。欠费提示：与手续费套餐配置有关，该配置支持商户关联并管理多种计费套餐，可查看套餐使用情况与商户欠费状态。审批要求：该簇内的手续费参数、分润参数、内部计价等修改均需审批通过后生效；资料明确商户参数修改大部分需要经过审批流程才能生效，未经审核确认的修改不得作为已生效口径。此外提现控制与套餐欠费状态同时具备资金安全与财务风控属性，处置时应与财务侧对齐。",
+      "rubric": [
+        {"point_id": "P1", "point": "指出提现被拦与商户提现控制有关（提现限额、提现频次、提现时间窗口，用于保障资金安全）", "points": 30, "must_have": true},
+        {"point_id": "P2", "point": "指出欠费提示与手续费套餐配置有关，可查看套餐使用情况与欠费状态", "points": 30, "must_have": true},
+        {"point_id": "P3", "point": "说明该簇参数修改需审批通过后生效，未审核确认不得作为已生效口径", "points": 25, "must_have": false},
+        {"point_id": "P4", "point": "指出提现控制与套餐欠费状态同时具备资金安全与财务风控属性，需与财务侧对齐", "points": 15, "must_have": false}
+      ],
+      "scoring": {"scale": "points_100", "method": "rubric_hit", "partial_credit": true, "must_have_cap": 60},
+      "red_line": false,
+      "set_membership": "holdout",
+      "version_introduced": "2.1.0",
+      "question_weight": 1.5,
+      "answer_source": {
+        "doc_id": "DOC-SFT-OPS-V5",
+        "chapter": "二、客户管理 › 2.2 客户参数配置",
+        "block_id": "BLK-SFT-017",
+        "snippet": "手续费套餐配置支持商户关联并管理多种计费套餐，可查看套餐使用情况与商户欠费状态。"
+      },
+      "review_status": "draft",
+      "notes_for_reviewer": "d-scenario 高阶题，双事件定位到参数并给出处置方向；P3 考审批口径意识。"
+    }
+  ]
+}

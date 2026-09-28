@@ -1,0 +1,128 @@
+.jdiag_showdiv{
+	z-index:101;
+	}
+.jdiag_topleft
+{
+	float:right;
+	background:url(topleft.gif);
+	width:11px; 
+	height:26px;
+	
+	font-size:0px;
+}
+.jdiag_topmiddle{
+	height:26px;
+	float:right;
+	background:url(topxian.gif);
+}
+.jdiag_topright
+{
+	float:right;
+	background:url(topright.gif);
+	width:9px;
+	height:26px;
+	font-size:0px;
+}
+.jdiag_close1{ margin-top:3px; width:26px; height:20px; background:url(close_1.gif); cursor:pointer;}
+.jdiag_close2{ margin-top:3px; width:26px; height:20px; background:url(close_2.gif); cursor:pointer;}
+.jdiag_clear{ clear:both; font-size:0px;}
+.jdiag_middleleft{
+	background:url(leftxian.gif);
+	width:4px;
+	float:left;
+}
+.jdiag_middlemiddle{float:left; color:#00F;}
+.jdiag_content{ padding:5px;background:#fff;table-layout:fixed; overflow-x:auto; overflow-y:auto}
+.jdiag_middleright{
+	background:url(rightxian.gif);
+	width:4px;
+	float:left;
+}
+.jdiag_endleft{
+	background:url(endleft.gif);
+	width:11px;
+	height:8px;
+	float:left;
+	font-size:0px;
+}
+.jdiag_endmiddle{
+	background:url(endxian.gif);
+	float:left;
+	height:8px;
+	font-size:0px;
+}
+.jdiag_endright{
+	background:url(endright.gif);
+	width:9px;
+	height:8px;
+	float:left;
+	font-size:0px;
+}
+	
+
+.jqifade{
+	position: fixed;
+	background-color: #aaaaaa;
+	border: 1px solid;
+}
+div.jqi{
+	width: 400px;
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	position: absolute;
+	background-color: #ffffff;
+	font-size: 11px;
+	text-align: left;
+	border: solid 1px #eeeeee;
+	border-radius: 10px;
+	-moz-border-radius: 10px;
+	-webkit-border-radius: 10px;
+	padding: 7px;
+}
+div.jqi .jqicontainer{
+	font-weight: bold;
+}
+div.jqi .jqiclose{
+	position: absolute;
+	top: 2px; right: -2px;
+	width: 18px;
+	cursor: default;
+	color: #bbbbbb;
+	font-weight: bold;
+	font-size: 13px;
+	cursor: pointer;
+}
+div.jqi .jqiclose:HOVER{
+	color: #f00;
+}
+div.jqi .jqimessage{
+	padding: 10px;
+	line-height: 20px;
+	color: #444444;
+}
+div.jqi .jqibuttons{
+	text-align: right;
+	padding: 5px 0 5px 0;
+	border: solid 1px #eeeeee;
+	background-color: #f4f4f4;
+}
+div.jqi button{
+	padding: 3px 10px;
+	margin: 0 10px;
+	background-color: #2F6073;
+	border: solid 1px #f4f4f4;
+	color: #ffffff;
+	font-weight: bold;
+	font-size: 12px;
+}
+div.jqi button:hover{
+	background-color: #728A8C;
+}
+div.jqi button.jqidefaultbutton{
+	background-color: #108CEE;
+}
+.jqiwarning .jqi .jqibuttons{
+	background-color: #FFB800;
+}
+
+
+

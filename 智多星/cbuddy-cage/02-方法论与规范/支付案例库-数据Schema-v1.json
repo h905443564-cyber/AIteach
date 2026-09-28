@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pay-case-lib-schema-v1",
+  "title": "第三方支付领域案例库数据 Schema v1",
+  "description": "两层结构：meta(文件头元数据) + knowledge[] + questions[]。question 引用 knowledge_id，预留 LLM/Agent 评测字段。",
+  "type": "object",
+  "required": ["meta", "knowledge", "questions"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "description": "文件头元数据，记录库与流水线信息，便于溯源。",
+      "required": ["case_lib_id", "case_lib_name", "version", "domain", "purpose", "source_docs", "pipeline", "created_at"],
+      "properties": {
+        "case_lib_id": { "type": "string", "description": "案例库唯一 ID，如 paylib-20260907-001" },
+        "case_lib_name": { "type": "string", "description": "案例库名称，如 计费与手续费套餐-案例库" },
+        "version": { "type": "string", "description": "案例库版本，如 1.0.0" },
+        "domain": { "const": "third_party_payment", "description": "领域固定为第三方支付" },
+        "purpose": { "const": "llm_agent_eval", "description": "用途固定为 LLM/Agent 能力评测" },
+        "source_docs": {
+          "type": "array",
+          "description": "来源资料清单，每项含 doc_id/名称/版本/可信层级",
+          "items": {
+            "type": "object",
+            "required": ["doc_id", "title", "version", "trust_level"],
+            "properties": {
+              "doc_id": { "type": "string" },
+              "title": { "type": "string" },
+              "version": { "type": "string" },
+              "trust_level": { "enum": ["authoritative", "review_draft", "meeting_note"], "description": "authoritative=权威规范; review_draft=评审稿; meeting_note=讨论纪要" }
+            }
+          }
+        },
+        "pipeline": { "type": "string", "description": "生成方法版本，如 支付案例库方法论-SOP-v1" },
+        "created_at": { "type": "string", "description": "生成时间 ISO8601" },
+        "note": { "type": "string", "description": "备注（可选），如演示用途/抽样复核比例" }
+      }
+    },
+    "knowledge": {
+      "type": "array",
+      "description": "知识数组：每条是可判定、可背书的支付业务论断。评测时绝不注入被测对象。",
+      "items": {
+        "$ref": "#/$defs/knowledge"
+      }
+    },
+    "questions": {
+      "type": "array",
+      "description": "题目数组：引用 knowledge_id。",
+      "items": {
+        "$ref": "#/$defs/question"
+      }
+    }
+  },
+  "$defs": {
+    "sourceRef": {
+      "type": "object",
+      "description": "原文回链：题/知识 → 文档章节 → 块 → 摘录。摘录仅供人工复核。",
+      "required": ["doc_id", "chapter", "block_id", "snippet"],
+      "properties": {
+        "doc_id": { "type": "string", "description": "来源文档 ID，与 meta.source_docs 对齐" },
+        "chapter": { "type": "string", "description": "章节定位，如 3.2.1 计费口径" },
+        "block_id": { "type": "string", "description": "块 ID，如 B-计费-03" },
+        "snippet": { "type": "string", "description": "原文摘录（短引用），供人工核对，不进入评测题面" }
+      }
+    },
+    "knowledge": {
+      "type": "object",
+      "description": "知识要素齐备：陈述体 content、边界 boundary、来源 source、类型、分级、关键词、别名。",
+      "required": ["knowledge_id", "title", "type", "level", "content", "source"],
+      "properties": {
+        "knowledge_id": { "type": "string", "pattern": "^K-[0-9]{3,}$", "description": "知识 ID，如 K-001" },
+        "title": { "type": "string", "description": "知识标题（用规范术语）" },
+        "type": {
+          "enum": ["concept", "role", "rule", "process", "pricing", "operation", "exception", "interface", "risk"],
+          "description": "知识类型"
+        },
+        "level": { "enum": ["core", "regular", "edge"], "description": "知识分级" },
+        "content": { "type": "string", "description": "陈述体：以资料为依据的自洽论断，使用规范术语" },
+        "boundary": { "type": "string", "description": "适用/不适用条件、例外、默认值（可为空字符串表示无）" },
+        "keywords": { "type": "array", "items": { "type": "string" }, "description": "检索关键词（可选）" },
+        "aliases": { "type": "array", "items": { "type": "string" }, "description": "别名（由术语表归并，可选）" },
+        "source": { "$ref": "#/$defs/sourceRef" },
+        "derivation": {
+          "type": "string",
+          "enum": ["doc", "doc_plus_industry"],
+          "default": "doc",
+          "description": "doc=纯资料; doc_plus_industry=内容含行业通用常识辅助（仅限题干场景搭建用，答案仍以资料为准）"
+        }
+      }
+    },
+    "question": {
+      "type": "object",
+      "description": "题目：题干自包含可独立作答；带评测字段（维度/难度/评分要点/参考答案/回链）。",
+      "required": ["question_id", "knowledge_id", "dimension", "type", "difficulty", "question", "reference_answer", "key_points", "answer_source"],
+      "properties": {
+        "question_id": { "type": "string", "pattern": "^Q-[0-9]{3,}$", "description": "题目 ID，如 Q-001" },
+        "knowledge_id": { "type": "string", "description": "指向 knowledge 数组中的 knowledge_id" },
+        "dimension": {
+          "enum": ["d-concept", "d-rule", "d-process", "d-role", "d-scenario", "d-calc", "d-compare", "d-exception"],
+          "description": "提问维度（八维度）"
+        },
+        "type": {
+          "enum": ["short_answer", "scenario", "decision", "choice"],
+          "description": "题型：简答/场景分析为主，decision=判断，choice=单选（辅助）"
+        },
+        "difficulty": { "enum": ["basic", "intermediate", "advanced"], "description": "难度" },
+        "context": { "type": "string", "description": "可选：场景铺垫文本（仅支付行业通用语境），无则省略" },
+        "question": { "type": "string", "description": "题干：自包含、无'根据资料/如上'等依赖措辞" },
+        "reference_answer": { "type": "string", "description": "参考答案：结论+依据链；资料未覆盖处标注（行业补充）" },
+        "key_points": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "评分要点（2-5 条），供人工判分或 LLM-judge 使用"
+        },
+        "answer_source": { "$ref": "#/$defs/sourceRef" },
+        "notes_for_reviewer": { "type": "string", "description": "给复核/评审的备注（可选）" },
+        "status": {
+          "enum": ["draft", "machine_passed", "human_passed", "revised", "rejected"],
+          "default": "draft",
+          "description": "质检状态机：机审通过→抽样人工通过/修订/驳回"
+        }
+      }
+    }
+  }
+}

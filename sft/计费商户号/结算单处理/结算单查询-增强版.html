@@ -1,0 +1,617 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>结算单查询（含定向计费单）</title>
+<link rel="stylesheet" type="text/css" href="./智多星API - 通联智多星 - 通联核心产品文档中心_files/stylesub.css">
+<link rel="stylesheet" type="text/css" href="./智多星API - 通联智多星 - 通联核心产品文档中心_files/css.css">
+<link rel="stylesheet" type="text/css" href="./智多星API - 通联智多星 - 通联核心产品文档中心_files/reset.css">
+<link rel="stylesheet" type="text/css" href="./智多星API - 通联智多星 - 通联核心产品文档中心_files/layout.css">
+<link rel="stylesheet" type="text/css" href="./智多星API - 通联智多星 - 通联核心产品文档中心_files/common.css">
+<link rel="stylesheet" type="text/css" href="./智多星API - 通联智多星 - 通联核心产品文档中心_files/home.css">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+    /* 增强样式 */
+    .billing-tag { display: inline-block; background: linear-gradient(135deg, #1a73e8, #4a90e2); color: white; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin-left: 6px; vertical-align: middle; }
+    .billing-row { background: #f8fbff !important; }
+    .billing-row:hover { background: #eef5ff !important; }
+    .status-tag { display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: 12px; font-weight: 500; }
+    .status-tag.success { background: #e8f5e9; color: #2e7d32; }
+    .status-tag.pending { background: #fff8e1; color: #f57f17; }
+    .status-tag.failed { background: #fce4ec; color: #c62828; }
+    .status-tag.processing { background: #e3f2fd; color: #1565c0; }
+    .status-tag.void { background: #f5f5f5; color: #616161; }
+    .status-tag.settled { background: #e8f5e9; color: #2e7d32; }
+    .status-tag.unsettled { background: #fff8e1; color: #f57f17; }
+    .btn-billing { background: #1a73e8; color: white; border: none; padding: 4px 10px; border-radius: 4px; font-size: 12px; cursor: pointer; margin: 1px; }
+    .btn-billing:hover { background: #1557b0; }
+    .btn-billing.danger { background: #ea4335; }
+    .btn-billing.danger:hover { background: #c62828; }
+    .btn-billing.success { background: #34a853; }
+    .btn-billing.success:hover { background: #2e7d32; }
+    .fee-rate { color: #9c27b0; font-weight: 500; }
+    .retry-count { display: inline-block; background: #fff3e0; color: #e65100; padding: 1px 6px; border-radius: 8px; font-size: 11px; }
+    .retry-count.max { background: #fce4ec; color: #c62828; }
+
+    /* 弹窗样式 */
+    .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; }
+    .modal-content { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; border-radius: 8px; width: 800px; max-height: 80vh; overflow-y: auto; box-shadow: 0 8px 32px rgba(0,0,0,0.2); }
+    .modal-header { padding: 16px 20px; border-bottom: 1px solid #e8eaed; display: flex; align-items: center; }
+    .modal-header h3 { flex: 1; font-size: 16px; color: #202124; }
+    .modal-close { width: 32px; height: 32px; border: none; background: none; font-size: 20px; cursor: pointer; color: #5f6368; border-radius: 50%; }
+    .modal-close:hover { background: #f1f3f4; }
+    .modal-body { padding: 20px; }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .detail-field { display: flex; flex-direction: column; gap: 4px; }
+    .detail-field .label { font-size: 12px; color: #5f6368; }
+    .detail-field .value { font-size: 14px; font-weight: 500; color: #202124; }
+    .detail-divider { grid-column: 1 / -1; height: 1px; background: #e8eaed; margin: 8px 0; }
+    .detail-section-title { grid-column: 1 / -1; font-size: 14px; font-weight: 600; color: #1a73e8; margin-top: 8px; }
+    .modal-footer { padding: 12px 20px; border-top: 1px solid #e8eaed; text-align: right; }
+    .modal-footer button { margin-left: 8px; }
+
+    /* 作废弹窗 */
+    .void-reason-input { width: 100%; padding: 8px 12px; border: 1px solid #e8eaed; border-radius: 6px; font-size: 14px; margin-top: 8px; }
+
+    /* 关联明细表格 */
+    .detail-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+    .detail-table th { background: #f8f9fa; padding: 8px 12px; text-align: left; font-weight: 600; color: #5f6368; border-bottom: 2px solid #e8eaed; }
+    .detail-table td { padding: 8px 12px; border-bottom: 1px solid #e8eaed; }
+    .detail-table tr:hover { background: #f5f8ff; }
+
+    /* 查询区域增强 */
+    .search-section-title { font-size: 13px; color: #1a73e8; font-weight: 600; padding: 8px 0; border-bottom: 1px dashed #e8eaed; margin-bottom: 8px; }
+    .search-section-title i { margin-right: 4px; }
+    .highlight-tip { background: linear-gradient(135deg, #e8f5e9, #f1f8e9); border: 1px solid #a5d6a7; border-radius: 6px; padding: 8px 12px; font-size: 12px; color: #2e7d32; margin-bottom: 10px; }
+    .highlight-tip i { margin-right: 4px; }
+</style>
+<script type="text/javascript" src="./智多星API - 通联智多星 - 通联核心产品文档中心_files/jquery-3.6.0.min.js.下载"></script>
+
+<script type="text/javascript">
+    // ========== 定向计费单操作函数 ==========
+
+    // 查看计费单详情
+    function viewBillingDetail(orderNo) {
+        $('#modalOverlay').fadeIn(200);
+        // 模拟数据加载
+        $('#detailOrderNo').text(orderNo);
+    }
+
+    // 重试扣收
+    function retryBillingDeduct(orderNo) {
+        if (!confirm('确认对计费单 ' + orderNo + ' 发起重试扣收？\n系统将重新校验计费商户号余额并执行扣收。')) {
+            return;
+        }
+        // 模拟API调用
+        alert('重试请求已发送：' + orderNo);
+    }
+
+    // 作废计费单
+    function voidBillingOrder(orderNo) {
+        var content =
+            '<div style="padding: 20px;">' +
+            '<p style="margin-bottom: 12px; font-size: 14px;">确认作废计费单 <strong>' + orderNo + '</strong> ？</p>' +
+            '<p style="margin-bottom: 8px; font-size: 13px; color: #5f6368;">作废原因（必填）：</p>' +
+            '<textarea id="voidReasonInput" class="void-reason-input" rows="3" placeholder="请输入作废原因..."></textarea>' +
+            '</div>';
+        $('body').ShowDialog({
+            Title: '作废定向计费单',
+            Contents: content,
+            Width: 450,
+            Height: 220
+        });
+    }
+
+    // 提交作废
+    function submitVoidOrder(orderNo) {
+        var reason = $('#voidReasonInput').val();
+        if (!reason || reason.trim() === '') {
+            alert('请输入作废原因');
+            return;
+        }
+        if (!confirm('确认作废？作废后不可恢复。')) {
+            return;
+        }
+        // 模拟API调用
+        alert('作废请求已提交：' + orderNo + '，原因：' + reason);
+        $.fn.HideDialog();
+    }
+
+    // 查看关联交易明细
+    function viewBillingTrades(orderNo) {
+        var content =
+            '<div style="padding: 16px; max-height: 400px; overflow-y: auto;">' +
+            '<table class="detail-table">' +
+            '<thead><tr><th>交易流水号</th><th>资金方商户号</th><th>交易时间</th><th>交易类型</th><th>交易金额</th><th>手续费</th></tr></thead>' +
+            '<tbody>' +
+            '<tr><td style="font-family:monospace">T20260928150233001</td><td>M000001</td><td>2026-09-28 09:15</td><td>代收</td><td style="text-align:right">¥5,200.00</td><td style="text-align:right">¥26.00</td></tr>' +
+            '<tr><td style="font-family:monospace">T20260928150233002</td><td>M000001</td><td>2026-09-28 09:32</td><td>协议支付</td><td style="text-align:right">¥1,800.00</td><td style="text-align:right">¥9.00</td></tr>' +
+            '<tr><td style="font-family:monospace">T20260928150233003</td><td>M000005</td><td>2026-09-28 10:05</td><td>代收</td><td style="text-align:right">¥12,600.00</td><td style="text-align:right">¥63.00</td></tr>' +
+            '<tr><td style="font-family:monospace">T20260928150233004</td><td>M000001</td><td>2026-09-28 11:22</td><td>代收</td><td style="text-align:right">¥8,500.00</td><td style="text-align:right">¥42.50</td></tr>' +
+            '<tr><td style="font-family:monospace">T20260928150233005</td><td>M000003</td><td>2026-09-28 14:18</td><td>协议支付</td><td style="text-align:right">¥3,200.00</td><td style="text-align:right">¥16.00</td></tr>' +
+            '</tbody></table>' +
+            '<p style="text-align: center; color: #5f6368; font-size: 12px; margin-top: 12px;">共 89 笔，仅显示前 5 笔</p>' +
+            '</div>';
+        $('body').ShowDialog({
+            Title: '计费单关联交易明细 - ' + orderNo,
+            Contents: content,
+            Width: 750,
+            Height: 450
+        });
+    }
+
+    // 关闭弹窗
+    function closeModal() {
+        $('#modalOverlay').fadeOut(200);
+    }
+
+    $(document).ready(function() {
+        // 切换计费单查询区域
+        $('#toggleBillingSearch').click(function() {
+            $('#billingSearchArea').slideToggle(200);
+            $(this).find('i').toggleClass('ri-arrow-down-s-line ri-arrow-up-s-line');
+        });
+    });
+</script>
+</head>
+<body>
+<div class="main-area">
+    <div class="main">
+        <div class="content-wrap">
+            <div class="detail3">
+                <div class="form-container">
+                    <form action="#" method="post">
+                    <div id="searchform" class="searchform">
+                        <div class="statusline1">欢迎你，[<span id="bold">zhouyh1</span>] 当前位置：结算单查询 <span class="billing-tag"><i class="ri-receipt-line"></i> 含定向计费单</span></div>
+                        <div class="statusline2" id="statusline2">
+                            <img src="./refresh.png" onclick="location.replace(location.href)" title="刷新" style="width: 20px; height: 20px;">
+                        </div>
+
+                        <!-- 原有查询区域 -->
+                        <div class="searchtablecon" style="display: block;">
+                            <div class="search-section-title"><i class="ri-search-line"></i> 基础查询条件</div>
+                            <table class="searchtable" border="0" cellspacing="5" cellpadding="0">
+                                <tbody>
+                                    <tr>
+                                        <td>客&nbsp;户：</td>
+                                        <td><input name="cusid" id="cusid" style="width:150px" value="" placeholder="输入客户号"></td>
+                                        <td>结算类型：</td>
+                                        <td>
+                                            <select name="cleartype" id="cleartype">
+                                                <option value="">全部</option>
+                                                <option value="100031">代收划款</option>
+                                                <option value="100041">代付失败退款</option>
+                                                <option value="100042">代付退票退款</option>
+                                                <option value="100051">分润划款</option>
+                                                <option value="100061">分账结算</option>
+                                                <!-- 新增：定向计费扣收 -->
+                                                <option value="200001" style="color:#1a73e8;font-weight:bold">【定向】计费扣收</option>
+                                            </select>
+                                        </td>
+                                        <td>结算单状态：</td>
+                                        <td>
+                                            <select name="isclear" id="isclear">
+                                                <option value="">全部</option>
+                                                <option value="01">未结算</option>
+                                                <option value="05">正在结算</option>
+                                                <option value="08">结算失败</option>
+                                                <option value="09">已结算</option>
+                                                <option value="10">其他结算方式</option>
+                                                <option value="11">冻结不结算</option>
+                                                <option value="12">已被合并</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>结算批次：</td>
+                                        <td><input name="clearbatch" id="clearbatch" value=""></td>
+                                        <td>是否需要结算：</td>
+                                        <td>
+                                            <select name="needsett" id="needsett">
+                                                <option value="">全部</option>
+                                                <option value="1">是</option>
+                                                <option value="0">否</option>
+                                            </select>
+                                        </td>
+                                        <td>交易日期：</td>
+                                        <td>
+                                            <input name="startDate" style="width:98px;" value="2026-09-27">
+                                            至
+                                            <input name="endDate" id="endDate" style="width:105px" value="2026-09-28">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>结算处理时段</td>
+                                        <td><input name="dealhour" style="width:30px;" value=""></td>
+                                        <td>错误类型：</td>
+                                        <td>
+                                            <select name="errorflag" id="errorflag">
+                                                <option value="">全部</option>
+                                                <option value="1">客户银行账户参数设置错误</option>
+                                                <option value="3">清算金额为负数</option>
+                                                <option value="4">找不到清算路由</option>
+                                            </select>
+                                        </td>
+                                        <td></td>
+                                        <td><input type="submit" value="查询" class="button" style="width: 50px;"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- 新增：定向计费单专用查询区域 -->
+                        <div class="searchtablecon" style="display: block; margin-top: 10px; border-top: 2px dashed #1a73e8; padding-top: 10px;">
+                            <div class="search-section-title" id="toggleBillingSearch" style="cursor: pointer;">
+                                <i class="ri-arrow-down-s-line"></i> 定向计费单查询条件（点击展开/收起）
+                            </div>
+                            <div id="billingSearchArea">
+                                <div class="highlight-tip">
+                                    <i class="ri-information-line"></i>
+                                    以下筛选条件仅对「定向计费扣收」类型的结算单生效。可快速定位计费商户号的日结扣收单及异常记录。
+                                </div>
+                                <table class="searchtable" border="0" cellspacing="5" cellpadding="0">
+                                    <tbody>
+                                        <tr>
+                                            <td>计费单号：</td>
+                                            <td><input name="billingOrderNo" style="width:180px" placeholder="BSO..." value=""></td>
+                                            <td>计费商户号：</td>
+                                            <td><input name="billingMerchantNo" style="width:150px" placeholder="计费商户号B" value=""></td>
+                                            <td>计费单状态：</td>
+                                            <td>
+                                                <select name="billingStatus" id="billingStatus">
+                                                    <option value="">全部</option>
+                                                    <option value="PENDING">待处理</option>
+                                                    <option value="PROCESSING">扣收中</option>
+                                                    <option value="SUCCESS">已结算</option>
+                                                    <option value="FAILED">扣收失败</option>
+                                                    <option value="VOID">已作废</option>
+                                                </select>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>计费方式：</td>
+                                            <td>
+                                                <select name="feeType">
+                                                    <option value="">全部</option>
+                                                    <option value="RATIO">按比例</option>
+                                                    <option value="FIXED">按笔固定</option>
+                                                    <option value="STEP">阶梯计费</option>
+                                                </select>
+                                            </td>
+                                            <td>失败原因：</td>
+                                            <td>
+                                                <select name="failReason">
+                                                    <option value="">全部</option>
+                                                    <option value="BALANCE_INSUFFICIENT">余额不足</option>
+                                                    <option value="ACCOUNT_FROZEN">账户冻结</option>
+                                                    <option value="OTHER">其他</option>
+                                                </select>
+                                            </td>
+                                            <td>重试状态：</td>
+                                            <td>
+                                                <select name="retryStatus">
+                                                    <option value="">全部</option>
+                                                    <option value="CAN_RETRY">可重试（未达上限）</option>
+                                                    <option value="MAX_RETRY">已达上限</option>
+                                                    <option value="NO_RETRY">无需重试</option>
+                                                </select>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 数据表格 -->
+                    <div style="color: rgb(134, 193, 51); width: 100%; margin: 10px auto; font-size: 12px;">温馨提示：双击表头可设置显示的列 | <span style="color:#1a73e8">蓝色背景行</span>为定向计费单</div>
+                    <div class="divtable">
+                        <table cellspacing="0" cellpadding="0" class="tablestyle1">
+                            <tbody>
+                                <tr>
+                                    <td class="data-th"><input type="checkbox" id="table_select_all"></td>
+                                    <td class="data-th">编号</td>
+                                    <td class="data-th">结算批次号</td>
+                                    <td class="data-th">客户号</td>
+                                    <td class="data-th">客户名称</td>
+                                    <td class="data-th">结算类型</td>
+                                    <td class="data-th">结算单生成时间</td>
+                                    <td class="data-th">交易日期</td>
+                                    <td class="data-th">金额</td>
+                                    <td class="data-th">手续费</td>
+                                    <td class="data-th">结算金额</td>
+                                    <td class="data-th">笔数</td>
+                                    <td class="data-th">结算单状态</td>
+                                    <td class="data-th">结算渠道</td>
+                                    <!-- 新增列：定向计费单专属 -->
+                                    <td class="data-th" style="background: #e3f2fd; color: #1a73e8;">计费单号</td>
+                                    <td class="data-th" style="background: #e3f2fd; color: #1a73e8;">计费方式/费率</td>
+                                    <td class="data-th" style="background: #e3f2fd; color: #1a73e8;">扣收状态</td>
+                                    <td class="data-th" style="background: #e3f2fd; color: #1a73e8;">重试</td>
+                                    <td class="data-th">操作</td>
+                                </tr>
+
+                                <!-- 普通结算单行1 -->
+                                <tr>
+                                    <td></td>
+                                    <td>2260407</td>
+                                    <td>2821848</td>
+                                    <td>200000000007485</td>
+                                    <td>MS10收款类回归</td>
+                                    <td>代收划款</td>
+                                    <td>2026-09-28 02:05:41</td>
+                                    <td>2026-09-27</td>
+                                    <td style="text-align: right;">2,500.50</td>
+                                    <td style="text-align: right;">1.00</td>
+                                    <td style="text-align: right;">2,499.50</td>
+                                    <td>1</td>
+                                    <td id="iscleared_td_2260407"><span class="status-tag settled">已结算</span></td>
+                                    <td>银联渠道</td>
+                                    <td>—</td>
+                                    <td>—</td>
+                                    <td>—</td>
+                                    <td>—</td>
+                                    <td></td>
+                                </tr>
+
+                                <!-- 定向计费单行1：已结算 -->
+                                <tr class="billing-row">
+                                    <td></td>
+                                    <td>2260501</td>
+                                    <td>2821900</td>
+                                    <td style="color:#1a73e8;font-weight:500">M100002</td>
+                                    <td>XX科技有限公司</td>
+                                    <td style="color:#1a73e8;font-weight:500">定向计费扣收</td>
+                                    <td>2026-09-28 23:30:15</td>
+                                    <td>2026-09-28</td>
+                                    <td style="text-align: right;">523,600.00</td>
+                                    <td style="text-align: right; color:#ea4335; font-weight:600">3,141.60</td>
+                                    <td style="text-align: right; color:#ea4335">-3,141.60</td>
+                                    <td>156</td>
+                                    <td><span class="status-tag success">已结算</span></td>
+                                    <td>内部扣收</td>
+                                    <td style="font-family:monospace;font-size:12px;color:#1a73e8">BSO2026092800000001</td>
+                                    <td><span class="fee-rate">0.60%</span> 按比例</td>
+                                    <td><span class="status-tag success">扣收成功</span></td>
+                                    <td>—</td>
+                                    <td>
+                                        <input type="button" class="btn-billing" value="详情" onclick="viewBillingDetail('BSO2026092800000001')">
+                                        <input type="button" class="btn-billing" value="明细" onclick="viewBillingTrades('BSO2026092800000001')">
+                                    </td>
+                                </tr>
+
+                                <!-- 定向计费单行2：扣收失败 -->
+                                <tr class="billing-row">
+                                    <td><input type="checkbox" class="row_selector" value="2260502"></td>
+                                    <td>2260502</td>
+                                    <td>2821901</td>
+                                    <td style="color:#1a73e8;font-weight:500">M100003</td>
+                                    <td>YY平台技术公司</td>
+                                    <td style="color:#1a73e8;font-weight:500">定向计费扣收</td>
+                                    <td>2026-09-28 23:30:18</td>
+                                    <td>2026-09-28</td>
+                                    <td style="text-align: right;">215,800.00</td>
+                                    <td style="text-align: right; color:#ea4335; font-weight:600">1,079.00</td>
+                                    <td style="text-align: right; color:#ea4335">-1,079.00</td>
+                                    <td>89</td>
+                                    <td><span class="status-tag failed">扣收失败</span></td>
+                                    <td>内部扣收</td>
+                                    <td style="font-family:monospace;font-size:12px;color:#1a73e8">BSO2026092800000002</td>
+                                    <td><span class="fee-rate">0.50%</span> 按比例</td>
+                                    <td><span class="status-tag failed">余额不足</span></td>
+                                    <td><span class="retry-count">1/3</span></td>
+                                    <td>
+                                        <input type="button" class="btn-billing" value="详情" onclick="viewBillingDetail('BSO2026092800000002')">
+                                        <input type="button" class="btn-billing success" value="重试扣收" onclick="retryBillingDeduct('BSO2026092800000002')">
+                                        <input type="button" class="btn-billing danger" value="作废" onclick="voidBillingOrder('BSO2026092800000002')">
+                                        <input type="button" class="btn-billing" value="明细" onclick="viewBillingTrades('BSO2026092800000002')">
+                                    </td>
+                                </tr>
+
+                                <!-- 定向计费单行3：待处理 -->
+                                <tr class="billing-row">
+                                    <td><input type="checkbox" class="row_selector" value="2260503"></td>
+                                    <td>2260503</td>
+                                    <td>2821902</td>
+                                    <td style="color:#1a73e8;font-weight:500">M100004</td>
+                                    <td>ZZ电子商务有限公司</td>
+                                    <td style="color:#1a73e8;font-weight:500">定向计费扣收</td>
+                                    <td>2026-09-28 23:30:22</td>
+                                    <td>2026-09-28</td>
+                                    <td style="text-align: right;">1,087,200.00</td>
+                                    <td style="text-align: right; color:#ea4335; font-weight:600">4,131.36</td>
+                                    <td style="text-align: right; color:#ea4335">-4,131.36</td>
+                                    <td>312</td>
+                                    <td><span class="status-tag pending">待处理</span></td>
+                                    <td>内部扣收</td>
+                                    <td style="font-family:monospace;font-size:12px;color:#1a73e8">BSO2026092800000003</td>
+                                    <td><span class="fee-rate">0.38%</span> 按比例</td>
+                                    <td><span class="status-tag pending">等待扣收</span></td>
+                                    <td>—</td>
+                                    <td>
+                                        <input type="button" class="btn-billing" value="详情" onclick="viewBillingDetail('BSO2026092800000003')">
+                                        <input type="button" class="btn-billing danger" value="作废" onclick="voidBillingOrder('BSO2026092800000003')">
+                                    </td>
+                                </tr>
+
+                                <!-- 定向计费单行4：已达重试上限 -->
+                                <tr class="billing-row">
+                                    <td><input type="checkbox" class="row_selector" value="2260504"></td>
+                                    <td>2260504</td>
+                                    <td>2821850</td>
+                                    <td style="color:#1a73e8;font-weight:500">M100005</td>
+                                    <td>AA网络科技有限公司</td>
+                                    <td style="color:#1a73e8;font-weight:500">定向计费扣收</td>
+                                    <td>2026-09-27 23:30:10</td>
+                                    <td>2026-09-27</td>
+                                    <td style="text-align: right;">98,500.00</td>
+                                    <td style="text-align: right; color:#ea4335; font-weight:600">541.75</td>
+                                    <td style="text-align: right; color:#ea4335">-541.75</td>
+                                    <td>45</td>
+                                    <td><span class="status-tag failed">扣收失败</span></td>
+                                    <td>内部扣收</td>
+                                    <td style="font-family:monospace;font-size:12px;color:#1a73e8">BSO2026092700000004</td>
+                                    <td><span class="fee-rate">0.55%</span> 按比例</td>
+                                    <td><span class="status-tag failed">余额不足</span></td>
+                                    <td><span class="retry-count max">3/3</span></td>
+                                    <td>
+                                        <input type="button" class="btn-billing" value="详情" onclick="viewBillingDetail('BSO2026092700000004')">
+                                        <input type="button" class="btn-billing danger" value="作废" onclick="voidBillingOrder('BSO2026092700000004')">
+                                        <input type="button" class="btn-billing" value="明细" onclick="viewBillingTrades('BSO2026092700000004')">
+                                    </td>
+                                </tr>
+
+                                <!-- 普通结算单行2 -->
+                                <tr>
+                                    <td><input type="checkbox" class="row_selector" value="2260408"></td>
+                                    <td>2260408</td>
+                                    <td>2821848</td>
+                                    <td>200000000007486</td>
+                                    <td>MS11付款类回归</td>
+                                    <td>代付失败退款</td>
+                                    <td>2026-09-28 02:05:41</td>
+                                    <td>2026-09-27</td>
+                                    <td style="text-align: right;">3,999.00</td>
+                                    <td style="text-align: right;">0.00</td>
+                                    <td style="text-align: right;">3,999.00</td>
+                                    <td>1</td>
+                                    <td><span class="status-tag unsettled">未结算</span></td>
+                                    <td>银联渠道</td>
+                                    <td>—</td>
+                                    <td>—</td>
+                                    <td>—</td>
+                                    <td>—</td>
+                                    <td>
+                                        <input type="button" class="button" value="结算" onclick="clearTradeManual('2260408')">
+                                        <input type="button" class="button" value="其他方式结算">
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 批量操作 -->
+                    <div class="divtable2btn">
+                        <input type="button" value="批量结算" class="button" onclick="clearTradeManualBatch();">
+                        <input type="button" value="批量重试扣收" class="button" style="background:#1a73e8;color:white;border-color:#1a73e8" onclick="batchRetryBilling()">
+                        <input type="button" value="批量作废" class="button" style="background:#ea4335;color:white;border-color:#ea4335" onclick="batchVoidBilling()">
+                    </div>
+
+                    <!-- 汇总 -->
+                    <div class="divtable2btn">
+                        <table class="form2" id="form2">
+                            <tbody>
+                                <tr style="border-bottom: 1px #7777aa dotted; font-weight: bold;">
+                                    <td class="info-th2" colspan="8">页内交易结果汇总</td>
+                                </tr>
+                                <tr>
+                                    <td class="info-th2">笔数合计:</td>
+                                    <td class="info-td">603</td>
+                                    <td class="info-th2">金额合计:</td>
+                                    <td class="info-td">2,047,100.50</td>
+                                    <td class="info-th2">手续费合计:</td>
+                                    <td class="info-td" style="color:#ea4335">8,893.71</td>
+                                    <td class="info-th2">结算金额合计:</td>
+                                    <td class="info-td">2,038,206.79</td>
+                                </tr>
+                                <tr style="background:#f8fbff">
+                                    <td class="info-th2" colspan="2" style="color:#1a73e8">其中定向计费单：</td>
+                                    <td class="info-th2" style="color:#1a73e8">计费单数:</td>
+                                    <td class="info-td" style="color:#1a73e8">4</td>
+                                    <td class="info-th2" style="color:#1a73e8">扣收成功:</td>
+                                    <td class="info-td" style="color:#34a853">1</td>
+                                    <td class="info-th2" style="color:#1a73e8">扣收失败:</td>
+                                    <td class="info-td" style="color:#ea4335">2</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 分页 -->
+                    <div class="pagebar">
+                        <input type="hidden" name="pageCount" id="pageparam_pageCount" value="1">
+                        共<span id="pageparam_itemCount_span"> 128</span> 条记录，共 <span id="pageparam_pageCount_span">7</span> 页
+                        <input type="text" name="pageSize" id="pageparam_pageSize" value="20" style="text-align: center; width:40px;height:19px;background:#fff;border:1px solid;" maxlength="4"> 条记录 / 页
+                        <input type="button" class="button" value="第一页">
+                        <input type="button" class="button" value="上一页">
+                        <input type="button" class="button" value="下一页">
+                        <input type="button" class="button" value="最后页">
+                    </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 详情弹窗 -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3><i class="ri-receipt-line" style="color:#1a73e8;margin-right:8px"></i> 计费单详情 — <span id="detailOrderNo">BSO2026092800000002</span></h3>
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="detail-grid">
+                <div class="detail-section-title"><i class="ri-information-line"></i> 基本信息</div>
+                <div class="detail-field"><span class="label">计费单号</span><span class="value" style="font-family:monospace">BSO2026092800000002</span></div>
+                <div class="detail-field"><span class="label">生成时间</span><span class="value">2026-09-28 23:30:15</span></div>
+                <div class="detail-field"><span class="label">计费商户号</span><span class="value" style="color:#1a73e8">M100003</span></div>
+                <div class="detail-field"><span class="label">商户名称</span><span class="value">YY平台技术公司（计费户）</span></div>
+                <div class="detail-field"><span class="label">结算日期</span><span class="value">2026-09-28</span></div>
+                <div class="detail-field"><span class="label">重试次数</span><span class="value"><span class="retry-count">1/3</span></span></div>
+
+                <div class="detail-divider"></div>
+                <div class="detail-section-title"><i class="ri-money-cny-circle-line"></i> 计费信息</div>
+                <div class="detail-field"><span class="label">关联交易笔数</span><span class="value">89 笔</span></div>
+                <div class="detail-field"><span class="label">关联交易总金额</span><span class="value">¥215,800.00</span></div>
+                <div class="detail-field"><span class="label">适用费率</span><span class="value fee-rate">0.50%</span></div>
+                <div class="detail-field"><span class="label">计费方式</span><span class="value">按比例（RATIO）</span></div>
+                <div class="detail-field"><span class="label">应扣手续费</span><span class="value" style="color:#ea4335;font-size:16px">¥1,079.00</span></div>
+                <div class="detail-field"><span class="label">实际扣收金额</span><span class="value" style="color:#5f6368">—</span></div>
+
+                <div class="detail-divider"></div>
+                <div class="detail-section-title"><i class="ri-wallet-3-line"></i> 余额与扣收</div>
+                <div class="detail-field"><span class="label">扣收前 B 余额</span><span class="value">¥680.00</span></div>
+                <div class="detail-field"><span class="label">扣收后 B 余额</span><span class="value" style="color:#5f6368">—（未扣收）</span></div>
+                <div class="detail-field"><span class="label">扣收时间</span><span class="value" style="color:#5f6368">—</span></div>
+                <div class="detail-field"><span class="label">扣收流水号</span><span class="value" style="color:#5f6368">—</span></div>
+                <div class="detail-field"><span class="label">失败原因</span><span class="value" style="color:#ea4335">余额不足（余额 ¥680.00 < 应扣 ¥1,079.00）</span></div>
+                <div class="detail-field"><span class="label">下次重试日期</span><span class="value">2026-09-29</span></div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <input type="button" class="btn-billing success" value="重试扣收" onclick="retryBillingDeduct('BSO2026092800000002'); closeModal();">
+            <input type="button" class="btn-billing danger" value="作废" onclick="closeModal(); voidBillingOrder('BSO2026092800000002');">
+            <input type="button" class="btn-billing" value="查看交易明细" onclick="closeModal(); viewBillingTrades('BSO2026092800000002');">
+            <button class="button" onclick="closeModal()">关闭</button>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    function batchRetryBilling() {
+        var ids = [];
+        $('.row_selector:checked').each(function() { ids.push($(this).val()); });
+        if (ids.length === 0) { alert('请先选择需要重试的计费单'); return; }
+        if (!confirm('确认对选中的 ' + ids.length + ' 条计费单发起批量重试扣收？')) return;
+        alert('批量重试请求已发送：' + ids.join(','));
+    }
+    function batchVoidBilling() {
+        var ids = [];
+        $('.row_selector:checked').each(function() { ids.push($(this).val()); });
+        if (ids.length === 0) { alert('请先选择需要作废的计费单'); return; }
+        voidBillingOrder(ids.join(','));
+    }
+    function clearTradeManual(id) {
+        if (!confirm('是否发起结算交易:' + id + '?')) return;
+        alert('结算请求已发送');
+    }
+    function clearTradeManualBatch() {
+        var ids = [];
+        $('.row_selector:checked').each(function() { ids.push($(this).val()); });
+        if (ids.length === 0) { alert('请选择结算单'); return; }
+        clearTradeManual(ids.join(','));
+    }
+</script>
+</body>
+</html>

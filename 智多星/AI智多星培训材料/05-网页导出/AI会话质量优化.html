@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能客服质检与工单优化平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* 模拟聊天气泡 */
+        .chat-bubble { max-width: 80%; padding: 10px 14px; border-radius: 12px; font-size: 14px; line-height: 1.5; position: relative; }
+        .chat-user { background-color: #f3f4f6; color: #1f2937; border-bottom-left-radius: 2px; }
+        .chat-ai { background-color: #eff6ff; color: #1e40af; border: 1px solid #dbeafe; border-bottom-right-radius: 2px; }
+        
+        /* 侧边栏动画 */
+        .drawer-overlay { transition: opacity 0.3s ease; }
+        .drawer-content { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+        
+        /* 自定义滚动条 */
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        .custom-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* 状态标签样式 */
+        .badge-danger { @apply bg-red-50 text-red-600 border border-red-100; }
+        .badge-warning { @apply bg-yellow-50 text-yellow-600 border border-yellow-100; }
+        .badge-success { @apply bg-green-50 text-green-600 border border-green-100; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 h-screen flex overflow-hidden">
+
+    <aside class="w-64 bg-slate-900 text-white flex flex-col shadow-xl z-20">
+        <div class="p-6 text-xl font-bold flex items-center border-b border-slate-700">
+            <i class="fas fa-robot text-blue-400 mr-3"></i> AI 质检中心
+        </div>
+        <nav class="flex-1 p-4 space-y-2">
+            <a href="#" onclick="switchTab('audit')" id="nav-audit" class="flex items-center p-3 rounded-lg bg-blue-600 text-white shadow-md transition-all">
+                <i class="fas fa-comments w-6 text-center"></i>
+                <span class="ml-2">会话质检列表</span>
+                <span class="ml-auto bg-red-500 text-xs px-2 py-0.5 rounded-full">12</span>
+            </a>
+            <a href="#" onclick="switchTab('orders')" id="nav-orders" class="flex items-center p-3 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-all">
+                <i class="fas fa-wrench w-6 text-center"></i>
+                <span class="ml-2">优化工单池</span>
+            </a>
+            <a href="#" class="flex items-center p-3 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-all">
+                <i class="fas fa-chart-line w-6 text-center"></i>
+                <span class="ml-2">质量报表</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-slate-700 text-xs text-slate-400">
+            <div class="flex items-center mb-2"><div class="w-2 h-2 bg-green-500 rounded-full mr-2"></div> AI 模型服务正常</div>
+            <div class="flex items-center"><div class="w-2 h-2 bg-yellow-500 rounded-full mr-2"></div> 待复核数据: 145 条</div>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col min-w-0">
+        <header class="bg-white border-b px-8 py-4 flex justify-between items-center shadow-sm">
+            <div>
+                <h2 class="text-lg font-bold text-gray-800" id="pageTitle">会话质检列表</h2>
+                <p class="text-xs text-gray-500 mt-1">AI 已完成今日 2,304 条会话的自动初筛，请重点关注 <span class="text-red-500 font-bold">低分会话</span>。</p>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="bg-white border px-4 py-2 rounded-lg text-sm hover:bg-gray-50 text-gray-600">
+                    <i class="fas fa-download mr-2"></i>导出报表
+                </button>
+                <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold">
+                    PM
+                </div>
+            </div>
+        </header>
+
+        <div class="p-6 pb-0">
+            <div class="bg-white rounded-lg border p-4 flex flex-wrap gap-4 items-end shadow-sm">
+                <div>
+                    <label class="block text-xs font-medium text-gray-500 mb-1">时间范围</label>
+                    <select class="bg-gray-50 border rounded px-3 py-2 text-sm w-32 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option>近 7 天</option>
+                        <option>今天</option>
+                        <option>昨天</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-500 mb-1">AI 评分区间</label>
+                    <select class="bg-gray-50 border rounded px-3 py-2 text-sm w-40 focus:outline-none focus:ring-2 focus:ring-blue-500 text-red-600 font-medium">
+                        <option>0 - 60分 (高危)</option>
+                        <option>60 - 80分 (疑似)</option>
+                        <option>全部</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-500 mb-1">关键词搜索</label>
+                    <div class="relative">
+                        <i class="fas fa-search absolute left-3 top-2.5 text-gray-400 text-xs"></i>
+                        <input type="text" placeholder="搜用户ID或内容..." class="bg-gray-50 border rounded pl-8 pr-3 py-2 text-sm w-64 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+                <div class="flex-1 text-right">
+                    <button class="bg-blue-600 text-white px-5 py-2 rounded-lg text-sm hover:bg-blue-700 shadow-sm transition">
+                        <i class="fas fa-filter mr-1"></i> 执行筛选
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-1 p-6 overflow-hidden flex flex-col">
+            <div id="view-audit" class="bg-white border rounded-lg shadow-sm flex-1 overflow-auto custom-scroll relative">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-gray-50 sticky top-0 z-10 text-xs font-semibold text-gray-500 uppercase tracking-wider border-b">
+                        <tr>
+                            <th class="p-4 w-20">状态</th>
+                            <th class="p-4 w-24">AI 评分</th>
+                            <th class="p-4 w-1/4">用户提问 (User Input)</th>
+                            <th class="p-4 w-1/4">模型回答 (AI Output)</th>
+                            <th class="p-4 w-32">AI 初筛标签</th>
+                            <th class="p-4 w-32">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100 text-sm" id="auditTableBody">
+                        </tbody>
+                </table>
+            </div>
+
+            <div id="view-orders" class="hidden bg-white border rounded-lg shadow-sm flex-1 overflow-auto custom-scroll">
+                <div class="p-8 text-center text-gray-500" id="emptyOrders">
+                    <i class="fas fa-clipboard-list text-4xl mb-3 text-gray-300"></i>
+                    <p>暂无待处理工单，请从“会话质检列表”中发现问题并提单。</p>
+                </div>
+                <table class="w-full text-left border-collapse hidden" id="ordersTable">
+                    <thead class="bg-gray-50 text-xs font-semibold text-gray-500 uppercase border-b">
+                        <tr>
+                            <th class="p-4">工单编号</th>
+                            <th class="p-4">优先级</th>
+                            <th class="p-4">问题描述</th>
+                            <th class="p-4">关联会话ID</th>
+                            <th class="p-4">当前处理人</th>
+                            <th class="p-4">状态</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100 text-sm" id="ordersTableBody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div id="drawerOverlay" class="fixed inset-0 bg-black/30 backdrop-blur-sm z-30 hidden opacity-0 drawer-overlay" onclick="closeDrawer()"></div>
+    <div id="drawer" class="fixed top-0 right-0 h-full w-[600px] bg-white shadow-2xl z-40 transform translate-x-full drawer-content flex flex-col">
+        
+        <div class="px-6 py-4 border-b flex justify-between items-center bg-gray-50">
+            <div>
+                <h3 class="font-bold text-gray-800">会话详情 & 评估</h3>
+                <span class="text-xs text-gray-400 font-mono" id="drawerSessionId">CID: req-8RgemnHpDCF</span>
+            </div>
+            <button onclick="closeDrawer()" class="text-gray-400 hover:text-gray-600 transition">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto custom-scroll">
+            
+            <div class="p-6 bg-slate-50 border-b">
+                <div class="flex justify-between items-center mb-4">
+                    <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wider">对话还原</h4>
+                    <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded">Token消耗: 417</span>
+                </div>
+                <div class="space-y-4" id="chatHistoryContainer">
+                    </div>
+            </div>
+
+            <div class="p-6">
+                <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-4">人工复核与处置</h4>
+                
+                <div class="bg-white border rounded-lg p-4 mb-4 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium">AI 预评分</span>
+                        <span class="text-xl font-bold text-red-500" id="drawerScore">45 分</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="bg-red-500 h-2 rounded-full" style="width: 45%"></div>
+                    </div>
+                    <p class="text-xs text-red-500 mt-2"><i class="fas fa-exclamation-circle mr-1"></i> 检测到：回答相关性低，可能存在知识库缺失。</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">判定结果</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="cursor-pointer border rounded-lg p-3 hover:bg-green-50 hover:border-green-500 transition flex items-center justify-center">
+                                <input type="radio" name="auditResult" value="pass" class="hidden" onclick="toggleIssueForm(false)">
+                                <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                <span class="text-sm font-medium">通过 (无需处理)</span>
+                            </label>
+                            <label class="cursor-pointer border-2 border-red-100 bg-red-50 rounded-lg p-3 hover:bg-red-100 transition flex items-center justify-center ring-1 ring-red-500">
+                                <input type="radio" name="auditResult" value="fail" class="hidden" checked onclick="toggleIssueForm(true)">
+                                <i class="fas fa-times-circle text-red-500 mr-2"></i>
+                                <span class="text-sm font-medium">不通过 (需优化)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="issueForm" class="space-y-4 animate-fade-in-down">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">问题归类 <span class="text-red-500">*</span></label>
+                            <select id="issueType" class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <option value="knowledge_missing">知识库缺失 (No Data)</option>
+                                <option value="hallucination">事实性错误/幻觉 (Hallucination)</option>
+                                <option value="logic_error">逻辑推理错误 (Logic Error)</option>
+                                <option value="tone_issue">语气/态度不当 (Tone)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">优化建议 / 正确答案</label>
+                            <textarea id="issueSolution" class="w-full border rounded-lg px-3 py-2 text-sm h-24 focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="请填写正确的业务逻辑或需补充的知识点..."></textarea>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="autoOrder" checked class="h-4 w-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500">
+                            <label for="autoOrder" class="ml-2 block text-sm text-gray-900 font-bold">
+                                自动生成优化工单并指派
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-4 border-t bg-gray-50 flex space-x-3">
+            <button onclick="closeDrawer()" class="flex-1 px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-100 transition">取消</button>
+            <button onclick="submitAudit()" class="flex-1 px-4 py-2 bg-blue-600 border border-transparent rounded-lg text-sm font-medium text-white hover:bg-blue-700 shadow-lg transition">
+                <i class="fas fa-paper-plane mr-2"></i>提交处理
+            </button>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-6 right-6 bg-gray-800 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 flex items-center z-50">
+        <i class="fas fa-check-circle text-green-400 mr-3"></i>
+        <span id="toastMsg">操作成功</span>
+    </div>
+
+    <script>
+        // === 模拟数据 ===
+        const mockData = [
+            {
+                id: "req-jvnuszMR8tgmnnqCva9",
+                user: "wangsh3",
+                input: "能跨应用调账吗？比如从收银宝转到云商通？",
+                output: "根据您的问题“能跨应用调账吗”，根据相关本地知识，跨应用调账目前暂不支持。建议您先提现到银行卡。",
+                score: 92,
+                tags: ["逻辑正确", "引用知识库"],
+                status: "待复核",
+                time: "2026-01-12 15:18:55"
+            },
+            {
+                id: "req-mE4QWqbI2xNqjaRDPHI",
+                user: "chenyl7",
+                input: "云商通入口在哪？为什么我找不到菜单了",
+                output: "您好！关于云商通的入口，我目前无法直接提供具体路径。可能是系统更新了，建议您刷新页面试试。",
+                score: 45,
+                tags: ["回答模糊", "无法解决"],
+                status: "AI预警",
+                time: "2026-01-08 16:37:12"
+            },
+            {
+                id: "req-KP2D0dsLgDT0optDDf7",
+                user: "ligh",
+                input: "介绍下收银宝平台费率",
+                output: "收银宝平台的费率是0.38%。",
+                score: 85,
+                tags: ["回答简短"],
+                status: "待复核",
+                time: "2026-01-08 17:43:50"
+            },
+            {
+                id: "req-dWHjemOfgxcpwcFd0f7",
+                user: "hb_liuhq",
+                input: "vsp541是什么支付方式",
+                output: "VSP541 是指微信支付通道的特定错误码，并不是支付方式。请检查商户配置。",
+                score: 88,
+                tags: ["纠正用户"],
+                status: "待复核",
+                time: "2026-01-12 10:26:44"
+            },
+            {
+                id: "req-zb8DcJiYELvH8Ubcm4J",
+                user: "wangad99",
+                input: "武夷山市是福建的吗",
+                output: "是的，武夷山市隶属于福建省南平市。",
+                score: 99,
+                tags: ["事实正确"],
+                status: "待复核",
+                time: "2026-01-08 15:44:59"
+            },
+             {
+                id: "req-AlfpOfgWxF3zW8NKYmr",
+                user: "hblibin",
+                input: "怎么关闭发仔",
+                output: "关闭发仔需要联系管理员进行后台操作，或者拔掉电源。",
+                score: 30,
+                tags: ["高风险建议", "胡言乱语"],
+                status: "AI预警",
+                time: "2026-01-07 11:25:41"
+            }
+        ];
+
+        let orders = []; // 存储生成的工单
+
+        // === 初始化渲染 ===
+        function renderTable() {
+            const tbody = document.getElementById('auditTableBody');
+            tbody.innerHTML = '';
+
+            mockData.forEach(item => {
+                const isWarning = item.score < 60;
+                const scoreColor = item.score < 60 ? 'text-red-500 font-bold' : (item.score > 85 ? 'text-green-500 font-bold' : 'text-yellow-600 font-bold');
+                const rowClass = isWarning ? 'bg-red-50/30' : '';
+                
+                const tagsHtml = item.tags.map(tag => {
+                    if (tag === '无法解决' || tag === '胡言乱语' || tag === '高风险建议') return `<span class="badge-danger px-2 py-0.5 rounded text-xs mr-1 border">${tag}</span>`;
+                    return `<span class="bg-gray-100 text-gray-500 px-2 py-0.5 rounded text-xs mr-1 border border-gray-200">${tag}</span>`;
+                }).join('');
+
+                const tr = document.createElement('tr');
+                tr.className = `hover:bg-blue-50 transition cursor-pointer border-b border-gray-50 ${rowClass}`;
+                tr.onclick = () => openDrawer(item);
+                
+                tr.innerHTML = `
+                    <td class="p-4">
+                        ${isWarning ? '<i class="fas fa-exclamation-triangle text-red-500 mr-1"></i>' : '<i class="far fa-circle text-gray-300 mr-1"></i>'}
+                        <span class="text-xs text-gray-500">${item.status}</span>
+                    </td>
+                    <td class="p-4 ${scoreColor}">${item.score}</td>
+                    <td class="p-4 font-medium text-gray-800 truncate max-w-xs">${item.input}</td>
+                    <td class="p-4 text-gray-500 truncate max-w-xs">${item.output}</td>
+                    <td class="p-4">${tagsHtml}</td>
+                    <td class="p-4">
+                        <button class="text-blue-600 hover:text-blue-800 text-xs font-medium border border-blue-200 bg-blue-50 px-3 py-1 rounded hover:bg-blue-100 transition">
+                            去处置
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function renderOrders() {
+            const tbody = document.getElementById('ordersTableBody');
+            const table = document.getElementById('ordersTable');
+            const empty = document.getElementById('emptyOrders');
+
+            if (orders.length === 0) {
+                table.classList.add('hidden');
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            table.classList.remove('hidden');
+            empty.classList.add('hidden');
+            tbody.innerHTML = '';
+
+            orders.forEach(order => {
+                const tr = document.createElement('tr');
+                tr.className = "border-b border-gray-50 hover:bg-gray-50";
+                tr.innerHTML = `
+                    <td class="p-4 font-mono text-blue-600">${order.code}</td>
+                    <td class="p-4"><span class="badge-danger px-2 py-1 rounded text-xs">P1 高优</span></td>
+                    <td class="p-4 font-medium">${order.desc}</td>
+                    <td class="p-4 text-gray-500 text-xs">${order.chatId}</td>
+                    <td class="p-4 text-sm flex items-center"><div class="w-6 h-6 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center text-xs font-bold mr-2">Dev</div> 研发组</td>
+                    <td class="p-4"><span class="badge-warning px-2 py-1 rounded text-xs">处理中</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // === 交互逻辑 ===
+
+        function switchTab(tabName) {
+            const auditView = document.getElementById('view-audit');
+            const ordersView = document.getElementById('view-orders');
+            const navAudit = document.getElementById('nav-audit');
+            const navOrders = document.getElementById('nav-orders');
+            const title = document.getElementById('pageTitle');
+
+            if (tabName === 'audit') {
+                auditView.classList.remove('hidden');
+                ordersView.classList.add('hidden');
+                navAudit.className = "flex items-center p-3 rounded-lg bg-blue-600 text-white shadow-md transition-all";
+                navOrders.className = "flex items-center p-3 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-all";
+                title.innerText = "会话质检列表";
+            } else {
+                auditView.classList.add('hidden');
+                ordersView.classList.remove('hidden');
+                navAudit.className = "flex items-center p-3 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-all";
+                navOrders.className = "flex items-center p-3 rounded-lg bg-blue-600 text-white shadow-md transition-all";
+                title.innerText = "优化工单中心";
+                renderOrders();
+            }
+        }
+
+        let currentItem = null;
+
+        function openDrawer(item) {
+            currentItem = item;
+            document.getElementById('drawerSessionId').innerText = `CID: ${item.id}`;
+            document.getElementById('drawerScore').innerText = `${item.score} 分`;
+            
+            // 渲染聊天气泡
+            const container = document.getElementById('chatHistoryContainer');
+            container.innerHTML = `
+                <div class="flex flex-col items-start">
+                    <span class="text-xs text-gray-400 mb-1 ml-1">${item.user} (${item.time})</span>
+                    <div class="chat-bubble chat-user shadow-sm">
+                        ${item.input}
+                    </div>
+                </div>
+                <div class="flex flex-col items-end">
+                    <span class="text-xs text-gray-400 mb-1 mr-1">AI 助手 (耗时 0.8s)</span>
+                    <div class="chat-bubble chat-ai shadow-sm">
+                        ${item.output}
+                    </div>
+                </div>
+            `;
+
+            // 抽屉动画
+            const drawer = document.getElementById('drawer');
+            const overlay = document.getElementById('drawerOverlay');
+            overlay.classList.remove('hidden');
+            setTimeout(() => {
+                overlay.classList.remove('opacity-0');
+                drawer.style.transform = 'translateX(0)';
+            }, 10);
+        }
+
+        function closeDrawer() {
+            const drawer = document.getElementById('drawer');
+            const overlay = document.getElementById('drawerOverlay');
+            drawer.style.transform = 'translateX(100%)';
+            overlay.classList.add('opacity-0');
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+            }, 300);
+        }
+
+        function toggleIssueForm(show) {
+            const form = document.getElementById('issueForm');
+            if (show) {
+                form.classList.remove('hidden');
+            } else {
+                form.classList.add('hidden');
+            }
+        }
+
+        function submitAudit() {
+            const isFail = document.querySelector('input[name="auditResult"]:checked').value === 'fail';
+            
+            if (isFail) {
+                const issueType = document.getElementById('issueType').options[document.getElementById('issueType').selectedIndex].text;
+                const solution = document.getElementById('issueSolution').value;
+
+                // 模拟生成工单
+                orders.push({
+                    code: "WO-" + Math.floor(Math.random() * 100000),
+                    desc: `[${issueType}] ${solution ? solution.substring(0,10)+'...' : '需优化'}`,
+                    chatId: currentItem.id
+                });
+                showToast("质检不通过，已自动生成工单并指派！");
+            } else {
+                showToast("复核通过，记录已归档。");
+            }
+            
+            // 从列表中移除或标记（此处仅关闭）
+            closeDrawer();
+            
+            // 如果在工单页面，刷新一下
+            renderOrders();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // 启动
+        renderTable();
+
+    </script>
+</body>
+</html>

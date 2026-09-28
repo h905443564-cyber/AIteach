@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>收付通运营题库 · 版本结构对比看板 v2.0 → v2.1</title>
+<style>
+  :root{
+    --bg:#080b12; --bg2:#0d1220; --card:#111827; --card2:#0f1524;
+    --line:#1f2a3d; --line2:#2a3a55; --text:#e6edf7; --muted:#8b9bb4;
+    --accent:#38bdf8; --accent2:#22d3ee;
+    --up:#22c55e; --down:#f87171; --flat:#94a3b8; --warn:#fbbf24;
+    --b:#38bdf8; --c:#a78bfa; --d:#34d399;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:
+      radial-gradient(1100px 520px at 12% -8%, #12203a 0%, transparent 62%),
+      radial-gradient(900px 460px at 92% 0%, #0e2a32 0%, transparent 58%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    font-size:14px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1240px; margin:0 auto; padding:30px 20px 64px}
+  header{display:flex; flex-wrap:wrap; align-items:flex-end; gap:18px; justify-content:space-between}
+  h1{font-size:23px; margin:0 0 6px; letter-spacing:-.4px}
+  h1 .grad{background:linear-gradient(92deg,var(--accent),var(--accent2) 55%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted); font-size:12.5px}
+  .badges{display:flex; gap:8px; flex-wrap:wrap}
+  .badge{border:1px solid var(--line2); background:#0e1626; color:var(--muted); padding:4px 11px; border-radius:999px; font-size:11.5px; white-space:nowrap}
+  .badge.warn{border-color:#7c5a12; background:#241a06; color:var(--warn)}
+  .badge.ok{border-color:#14532d; background:#08210f; color:var(--up)}
+
+  .toolbar{display:flex; flex-wrap:wrap; gap:18px; align-items:center; margin:22px 0 16px; padding:14px 16px; background:linear-gradient(180deg,var(--card),var(--card2)); border:1px solid var(--line); border-radius:14px}
+  .toolbar label{font-size:11.5px; color:var(--muted); display:block; margin-bottom:5px; letter-spacing:.3px}
+  select{appearance:none; border:1px solid var(--line2); background:#0c1322; border-radius:9px; padding:8px 32px 8px 12px; font-size:13.5px; color:var(--text); cursor:pointer;
+    background-image:linear-gradient(45deg,transparent 50%,#8b9bb4 50%),linear-gradient(135deg,#8b9bb4 50%,transparent 50%);
+    background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%; background-size:5px 5px,5px 5px; background-repeat:no-repeat}
+  select:focus{outline:none; border-color:var(--accent)}
+  .note{margin-left:auto; font-size:11.5px; color:var(--muted); text-align:right; max-width:430px}
+
+  .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(176px,1fr)); gap:12px; margin-bottom:16px}
+  .kpi{background:linear-gradient(180deg,var(--card),var(--card2)); border:1px solid var(--line); border-radius:14px; padding:15px 16px; position:relative; overflow:hidden}
+  .kpi::after{content:""; position:absolute; left:0; top:0; height:2px; width:100%; background:linear-gradient(90deg,var(--accent),transparent)}
+  .kpi .k{font-size:11.5px; color:var(--muted)}
+  .kpi .v{font-size:27px; font-weight:680; letter-spacing:-.8px; margin-top:3px; font-variant-numeric:tabular-nums}
+  .kpi .d{font-size:11.5px; color:var(--muted); margin-top:1px}
+
+  .grid2{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px}
+  @media (max-width:900px){ .grid2{grid-template-columns:1fr} .note{margin-left:0; text-align:left; max-width:none} }
+  .card{background:linear-gradient(180deg,var(--card),var(--card2)); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px}
+  .card h2{font-size:13.5px; margin:0 0 3px; letter-spacing:.2px}
+  .card .hint{font-size:11.5px; color:var(--muted); margin-bottom:12px}
+  canvas{width:100%; display:block}
+  .legend{display:flex; gap:14px; flex-wrap:wrap; font-size:11.5px; color:var(--muted); margin-top:10px}
+  .legend i{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:middle}
+
+  .tablewrap{overflow-x:auto}
+  table{width:100%; border-collapse:collapse; font-size:12.5px; min-width:640px}
+  th,td{text-align:left; padding:8px 10px; border-bottom:1px solid var(--line)}
+  th{font-size:11.5px; color:var(--muted); font-weight:520; white-space:nowrap}
+  tbody tr:hover{background:#0f1a2e}
+  td.num,th.num{text-align:right; font-variant-numeric:tabular-nums}
+  .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--flat)}
+  .tag{font-size:10.5px; padding:2px 8px; border-radius:999px; background:#16233a; color:var(--muted); white-space:nowrap}
+  .tag.l1{background:#0d2740; color:#7dd3fc}
+  .tag.l2{background:#1b1a3a; color:#c4b5fd}
+  .tag.ok{background:#08210f; color:var(--up); border:1px solid #14532d}
+  .tag.warn{background:#241a06; color:var(--warn); border:1px solid #7c5a12}
+  .dimcode{font-weight:640; margin-right:6px}
+  footer{margin-top:26px; font-size:11.5px; color:var(--muted); border-top:1px solid var(--line); padding-top:14px}
+  footer b{color:var(--text); font-weight:560}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1><span class="grad">收付通运营题库 · 版本结构对比看板</span></h1>
+      <div class="sub" id="hSub"></div>
+    </div>
+    <div class="badges" id="hBadges"></div>
+  </header>
+
+  <div class="toolbar">
+    <div><label>当前版本</label><select id="selCur"></select></div>
+    <div><label>对比基线</label><select id="selBase"></select></div>
+    <div class="note" id="hNote"></div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>一级维度题量占比雷达</h2>
+      <div class="hint">口径：该一级维度题量 ÷ 全库题量 ｜ 坐标轴 0–80%（按占比比较，避免题量级差干扰）</div>
+      <canvas id="radar" height="330"></canvas>
+      <div class="legend">
+        <span><i style="background:var(--accent)"></i><span id="lgCur">当前</span></span>
+        <span><i style="background:#64748b"></i><span id="lgBase">基线</span></span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>版本趋势（一级维度占比）</h2>
+      <div class="hint">按版本先后绘制各一级维度题量占比走势，用于观察结构漂移</div>
+      <canvas id="trend" height="330"></canvas>
+      <div class="legend" id="trendLegend"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h2>维度题量明细（一级 / 二级）</h2>
+    <div class="hint">题量为真实计数；占比为「该维度题量 ÷ 该版本全库题量」；趋势按占比变化 ±2 个百分点判定</div>
+    <div class="tablewrap"><table id="dimTable"></table></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h2>覆盖缺口与结构预警</h2>
+    <div class="hint">按评价体系与作业契约的门槛逐项核对，仅呈现真实可核数据</div>
+    <div class="tablewrap"><table id="regTable"></table></div>
+  </div>
+
+  <footer id="hFooter"></footer>
+</div>
+
+<script>
+/* ============================================================================
+   ★ 数据区：全部取自两版案例库与质检报告的真实统计，不含任何模型得分 ★
+   ============================================================================ */
+const DATA = {
+  "v2.0": {
+    key: "v2.0", label: "v2.0.0", date: "2026-09-16", batch: "首批发（基线）",
+    knowledge: 47, knowledgeLevel: { core: 27, regular: 19, edge: 1 },
+    questions: 37, newQuestions: 0,
+    difficulty: { basic: 10, intermediate: 21, advanced: 6 },
+    qtype: { short_answer: 21, scenario: 8, decision: 8 },
+    l1: { B: 27, C: 8, D: 2 },
+    l2: { B1: 19, B3: 3, B4: 5, C2: 2, C3: 3, C4: 2, C5: 1, D1: 1, D3: 1 },
+    uncoveredCore: 0, noQuestionKnowledge: 0, thinDim: 3, thinDimList: "C5、D1、D3",
+    m2Miss: 51, sampleRate: 16.2, samplePass: 100
+  },
+  "v2.1": {
+    key: "v2.1", label: "v2.1.0", date: "2026-09-16", batch: "增量扩充（+150 题）",
+    knowledge: 55, knowledgeLevel: { core: 29, regular: 24, edge: 2 },
+    questions: 187, newQuestions: 150,
+    difficulty: { basic: 64, intermediate: 86, advanced: 37 },
+    qtype: { short_answer: 138, scenario: 39, decision: 10 },
+    l1: { B: 129, C: 51, D: 7 },
+    l2: { B1: 91, B3: 14, B4: 24, C2: 12, C3: 15, C4: 13, C5: 11, D1: 4, D3: 3 },
+    uncoveredCore: 0, noQuestionKnowledge: 0, thinDim: 0, thinDimList: "无",
+    m2Miss: 51, sampleRate: 18.2, samplePass: 100
+  }
+};
+
+const VERSIONS = ["v2.0", "v2.1"];
+const L1_DEF = [
+  { code: "B", name: "业务系统认知", color: "#38bdf8" },
+  { code: "C", name: "合规安全认知", color: "#a78bfa" },
+  { code: "D", name: "服务与交互专业度", color: "#34d399" }
+];
+const L2_DEF = [
+  { code: "B1", name: "收付通（SFT）", parent: "B" },
+  { code: "B3", name: "账户与资金", parent: "B" },
+  { code: "B4", name: "交易与清结算", parent: "B" },
+  { code: "C2", name: "反洗钱与商户准入", parent: "C" },
+  { code: "C3", name: "风控与限额", parent: "C" },
+  { code: "C4", name: "数据与信息安全", parent: "C" },
+  { code: "C5", name: "业务合规红线", parent: "C" },
+  { code: "D1", name: "问题诊断与排障", parent: "D" },
+  { code: "D3", name: "边界与不确定性处理", parent: "D" }
+];
+
+/* ---------------- 派生指标 ---------------- */
+const qTotal = (v) => DATA[v].questions;
+const l1Count = (v, c) => DATA[v].l1[c] || 0;
+const l2Count = (v, c) => DATA[v].l2[c] || 0;
+const pct = (num, den) => (den ? (num * 100 / den) : 0);
+const l1Pct = (v, c) => pct(l1Count(v, c), qTotal(v));
+const l2Pct = (v, c) => pct(l2Count(v, c), qTotal(v));
+const advPct = (v) => pct(DATA[v].difficulty.advanced, qTotal(v));
+const fmt1 = (n) => n.toFixed(1);
+const deltaText = (d, unit) => {
+  const s = (d > 0 ? "+" : d < 0 ? "−" : "±") + fmt1(Math.abs(d)) + (unit || "");
+  return d === 0 ? "持平" : s;
+};
+const deltaClass = (d, th) => (d > (th || 2) ? "up" : d < -(th || 2) ? "down" : "flat");
+const trendLabel = (d, th) => (d > (th || 2) ? "提升" : d < -(th || 2) ? "回归" : "持平");
+
+function fitCanvas(cv) {
+  const dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth || 520;
+  const h = parseInt(cv.getAttribute("height"), 10) || 320;
+  cv.width = Math.round(w * dpr);
+  cv.height = Math.round(h * dpr);
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  return { ctx, w, h };
+}
+
+/* ---------------- 雷达图：一级维度占比 ---------------- */
+const RADAR_MAX = 80;
+function drawRadar(cur, base) {
+  const cv = document.getElementById("radar");
+  const { ctx, w, h } = fitCanvas(cv);
+  const cx = w / 2, cy = h / 2 + 6;
+  const R = Math.min(w * 0.30, h * 0.36);
+  const n = L1_DEF.length;
+  const ang = (i) => -Math.PI / 2 + i * 2 * Math.PI / n;
+  const pt = (i, val) => {
+    const r = R * Math.min(val, RADAR_MAX) / RADAR_MAX;
+    return [cx + r * Math.cos(ang(i)), cy + r * Math.sin(ang(i))];
+  };
+
+  // 网格环
+  for (let ring = 1; ring <= 4; ring++) {
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const [x, y] = pt(i, RADAR_MAX * ring / 4);
+      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = ring === 4 ? "#2a3a55" : "#1b2537";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+  // 轴线 + 标签
+  ctx.font = "12px Inter, PingFang SC, Microsoft YaHei, sans-serif";
+  for (let i = 0; i < n; i++) {
+    const [x, y] = pt(i, RADAR_MAX);
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y);
+    ctx.strokeStyle = "#1b2537"; ctx.stroke();
+    const lx = cx + (R + 26) * Math.cos(ang(i));
+    const ly = cy + (R + 26) * Math.sin(ang(i));
+    ctx.fillStyle = "#8b9bb4";
+    ctx.textAlign = Math.abs(Math.cos(ang(i))) < 0.2 ? "center" : (Math.cos(ang(i)) > 0 ? "left" : "right");
+    ctx.textBaseline = "middle";
+    ctx.fillText(L1_DEF[i].code + " " + L1_DEF[i].name, lx, ly);
+    ctx.fillStyle = "#e6edf7";
+    ctx.fillText(fmt1(l1Pct(cur, L1_DEF[i].code)) + "%",
+      lx, ly + 15);
+    ctx.fillStyle = "#5c6b82";
+    ctx.font = "11px Inter, sans-serif";
+    ctx.fillText("基线 " + fmt1(l1Pct(base, L1_DEF[i].code)) + "%", lx, ly + 31);
+    ctx.font = "12px Inter, PingFang SC, Microsoft YaHei, sans-serif";
+  }
+  // 基线多边形
+  const polys = [
+    { v: base, stroke: "#64748b", fill: "rgba(100,116,139,.16)" },
+    { v: cur, stroke: "#38bdf8", fill: "rgba(56,189,248,.20)" }
+  ];
+  polys.forEach((p) => {
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const [x, y] = pt(i, l1Pct(p.v, L1_DEF[i].code));
+      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fillStyle = p.fill; ctx.fill();
+    ctx.strokeStyle = p.stroke; ctx.lineWidth = 2; ctx.stroke();
+    for (let i = 0; i < n; i++) {
+      const [x, y] = pt(i, l1Pct(p.v, L1_DEF[i].code));
+      ctx.beginPath(); ctx.arc(x, y, 3.5, 0, Math.PI * 2);
+      ctx.fillStyle = p.stroke; ctx.fill();
+    }
+  });
+  // 刻度说明
+  ctx.fillStyle = "#4b5a70";
+  ctx.font = "11px Inter, sans-serif";
+  ctx.textAlign = "left"; ctx.textBaseline = "top";
+  ctx.fillText("环刻度 20% / 40% / 60% / 80%", 8, 6);
+}
+
+/* ---------------- 趋势图：一级维度占比 ---------------- */
+function drawTrend() {
+  const cv = document.getElementById("trend");
+  const { ctx, w, h } = fitCanvas(cv);
+  const pad = { l: 44, r: 18, t: 18, b: 34 };
+  const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b;
+  const YMAX = 80;
+  const X = (i) => pad.l + (VERSIONS.length === 1 ? iw / 2 : i * iw / (VERSIONS.length - 1));
+  const Y = (val) => pad.t + ih - ih * Math.min(val, YMAX) / YMAX;
+
+  // 网格
+  ctx.strokeStyle = "#1b2537"; ctx.lineWidth = 1;
+  ctx.fillStyle = "#4b5a70"; ctx.font = "11px Inter, sans-serif";
+  ctx.textAlign = "right"; ctx.textBaseline = "middle";
+  for (let g = 0; g <= 4; g++) {
+    const val = YMAX * g / 4, y = Y(val);
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + iw, y); ctx.stroke();
+    ctx.fillText(val + "%", pad.l - 8, y);
+  }
+  // X 轴标签
+  ctx.textAlign = "center"; ctx.textBaseline = "top";
+  VERSIONS.forEach((v, i) => {
+    ctx.fillStyle = "#8b9bb4";
+    ctx.fillText(DATA[v].label, X(i), pad.t + ih + 10);
+  });
+
+  // 各一级维度折线
+  const series = L1_DEF.map((d) => ({
+    key: d.code, color: d.color, name: d.code + " " + d.name,
+    pts: VERSIONS.map((v, i) => [X(i), Y(l1Pct(v, d.code))])
+  }));
+  series.forEach((s) => {
+    ctx.beginPath();
+    s.pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+    ctx.strokeStyle = s.color; ctx.lineWidth = 2.2; ctx.stroke();
+  });
+  // 全库总量参考线（题量，右轴以点大小体现代替）
+  series.forEach((s) => {
+    s.pts.forEach((p, i) => {
+      ctx.beginPath(); ctx.arc(p[0], p[1], 4, 0, Math.PI * 2);
+      ctx.fillStyle = s.color; ctx.fill();
+      ctx.fillStyle = "#0b1120"; ctx.beginPath(); ctx.arc(p[0], p[1], 1.6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = s.color;
+      ctx.font = "11px Inter, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+      ctx.fillText(fmt1(l1Pct(VERSIONS[i], s.key)) + "%", p[0], p[1] - 8);
+    });
+  });
+  document.getElementById("trendLegend").innerHTML =
+    series.map((s) => '<span><i style="background:' + s.color + '"></i>' + s.name + '</span>').join("") +
+    '<span style="margin-left:auto">全库题量：' + VERSIONS.map((v) => DATA[v].label + " " + qTotal(v) + " 题").join(" → ") + '</span>';
+}
+
+/* ---------------- 渲染 ---------------- */
+function render() {
+  const cur = document.getElementById("selCur").value;
+  const base = document.getElementById("selBase").value;
+  const C = DATA[cur], B = DATA[base];
+
+  document.getElementById("lgCur").textContent = C.label;
+  document.getElementById("lgBase").textContent = B.label + "（基线）";
+  document.getElementById("hNote").textContent =
+    "口径说明：本看板为「题库结构对比」，数据源为两版案例库与质检报告的真实统计；" +
+    "不含任何被测 Agent 的评测得分，权重待定与红线未启用的既有口径不变。";
+
+  // KPI
+  const kpis = [
+    { k: "题目总数", v: String(C.questions), d: "环比基线 " + (C.questions - B.questions >= 0 ? "+" : "−") + Math.abs(C.questions - B.questions) + " 题" },
+    { k: "知识条目", v: String(C.knowledge), d: "环比基线 " + (C.knowledge - B.knowledge >= 0 ? "+" : "−") + Math.abs(C.knowledge - B.knowledge) + " 条" },
+    { k: "高阶题占比", v: fmt1(advPct(cur)) + "%", d: "基线 " + fmt1(advPct(base)) + "%（区间 15–25%）" },
+    { k: "未覆盖知识点", v: String(C.uncoveredCore + C.noQuestionKnowledge), d: "core 未出题 " + C.uncoveredCore + "｜无题知识 " + C.noQuestionKnowledge },
+    { k: "二级维度达标", v: (L2_DEF.length - C.thinDim) + "/" + L2_DEF.length, d: C.thinDim ? "低于 3 题：" + C.thinDimList : "全部 ≥3 题" }
+  ];
+  document.getElementById("kpis").innerHTML = kpis.map((x) =>
+    '<div class="kpi"><div class="k">' + x.k + '</div><div class="v">' + x.v + '</div><div class="d">' + x.d + '</div></div>'
+  ).join("");
+
+  // 明细表
+  let rows = '<thead><tr><th>维度</th><th>层级</th><th class="num">' + B.label + ' 题量</th><th class="num">' + C.label +
+    ' 题量</th><th class="num">Δ题量</th><th class="num">' + B.label + ' 占比</th><th class="num">' + C.label +
+    ' 占比</th><th class="num">Δ占比</th><th>趋势</th></tr></thead><tbody>';
+  L1_DEF.forEach((d) => {
+    const bc = l1Count(base, d.code), cc = l1Count(cur, d.code);
+    const bp = l1Pct(base, d.code), cp = l1Pct(cur, d.code), dv = cp - bp;
+    rows += '<tr><td><span class="dimcode">' + d.code + '</span>' + d.name + '</td><td><span class="tag l1">一级</span></td>' +
+      '<td class="num">' + bc + '</td><td class="num"><b>' + cc + '</b></td>' +
+      '<td class="num">' + (cc - bc > 0 ? "+" : "") + (cc - bc) + '</td>' +
+      '<td class="num">' + fmt1(bp) + '%</td><td class="num"><b>' + fmt1(cp) + '%</b></td>' +
+      '<td class="num ' + deltaClass(dv) + '">' + deltaText(dv, "pp") + '</td>' +
+      '<td class="' + deltaClass(dv) + '">' + trendLabel(dv) + '</td></tr>';
+  });
+  L2_DEF.forEach((d) => {
+    const bc = l2Count(base, d.code), cc = l2Count(cur, d.code);
+    const bp = l2Pct(base, d.code), cp = l2Pct(cur, d.code), dv = cp - bp;
+    const thin = l2Count(cur, d.code) < 3;
+    rows += '<tr><td style="padding-left:26px"><span class="dimcode">' + d.code + '</span>' + d.name + '</td>' +
+      '<td><span class="tag l2">二级</span>' + (thin ? ' <span class="tag warn">&lt;3</span>' : '') + '</td>' +
+      '<td class="num">' + bc + '</td><td class="num"><b>' + cc + '</b></td>' +
+      '<td class="num">' + (cc - bc > 0 ? "+" : "") + (cc - bc) + '</td>' +
+      '<td class="num">' + fmt1(bp) + '%</td><td class="num"><b>' + fmt1(cp) + '%</b></td>' +
+      '<td class="num ' + deltaClass(dv) + '">' + deltaText(dv, "pp") + '</td>' +
+      '<td class="' + deltaClass(dv) + '">' + trendLabel(dv) + '</td></tr>';
+  });
+  rows += "</tbody>";
+  document.getElementById("dimTable").innerHTML = rows;
+
+  // 预警表
+  const b1pB = l1Pct(base, "B1"), b1pC = l1Pct(cur, "B1");
+  const warnRows = [
+    {
+      item: "二级维度题量不足 3 题",
+      b: B.thinDim + " 个（" + B.thinDimList + "）",
+      c: C.thinDim + " 个（" + C.thinDimList + "）",
+      ok: C.thinDim === 0,
+      note: C.thinDim === 0 ? "已按评价体系 §3 补足" : "仍需补题"
+    },
+    { item: "core 知识未出题数", b: String(B.uncoveredCore), c: String(C.uncoveredCore), ok: C.uncoveredCore === 0, note: "core 100% 覆盖" },
+    { item: "无题知识数", b: String(B.noQuestionKnowledge), c: String(C.noQuestionKnowledge), ok: C.noQuestionKnowledge === 0, note: "55 条知识全部被出题覆盖" },
+    { item: "高阶题占比（目标 15%–25%）", b: fmt1(advPct(base)) + "%", c: fmt1(advPct(cur)) + "%", ok: advPct(cur) >= 15 && advPct(cur) <= 25, note: "机审 M6 通过" },
+    { item: "抽样人工复核比例（要求 ≥15%）", b: fmt1(B.sampleRate) + "%", c: fmt1(C.sampleRate) + "%", ok: C.sampleRate >= 15, note: "通过率 " + C.samplePass + "%" },
+    { item: "存量改写式摘录（机审 M2 告警）", b: String(B.m2Miss) + " 条", c: String(C.m2Miss) + " 条", ok: false, note: "v2.0 存量按老题不删不改保留，跨版本不变" },
+    { item: "单维度集中度（B1 占比）", b: fmt1(b1pB) + "%", c: fmt1(b1pC) + "%", ok: b1pC < 60, note: b1pC < b1pB ? "占比已下降，但仍偏高，建议下批补 C4/D1/D3" : "占比上升，需关注结构失衡" }
+  ];
+  let wrows = '<thead><tr><th>预警项</th><th class="num">' + B.label + '</th><th class="num">' + C.label + '</th><th>状态</th><th>说明</th></tr></thead><tbody>';
+  warnRows.forEach((r) => {
+    wrows += '<tr><td>' + r.item + '</td><td class="num">' + r.b + '</td><td class="num"><b>' + r.c + '</b></td>' +
+      '<td><span class="tag ' + (r.ok ? 'ok">达标' : 'warn">关注') + '</span></td><td>' + r.note + '</td></tr>';
+  });
+  wrows += "</tbody>";
+  document.getElementById("regTable").innerHTML = wrows;
+
+  drawRadar(cur, base);
+  drawTrend();
+}
+
+/* ---------------- 初始化 ---------------- */
+(function init() {
+  const selCur = document.getElementById("selCur");
+  const selBase = document.getElementById("selBase");
+  VERSIONS.forEach((v) => {
+    [selCur, selBase].forEach((s) => {
+      const o = document.createElement("option");
+      o.value = v; o.textContent = DATA[v].label + "（" + DATA[v].batch + "）";
+      s.appendChild(o);
+    });
+  });
+  selBase.value = "v2.0";
+  selCur.value = "v2.1";
+
+  document.getElementById("hSub").textContent =
+    "标准答案案例库 · 题库结构跨版本对比 ｜ case_lib_id：allinpay-eval-20260916-sft-ops ｜ 资料：DOC-SFT-OPS-V5（authoritative）";
+  document.getElementById("hBadges").innerHTML = [
+    ["ok", "机审错误 0"],
+    ["ok", "老题零改动"],
+    ["ok", "core 100% 覆盖"],
+    ["warn", "权重待定（等权临时口径）"],
+    ["", "红线机制未启用"],
+    ["", "采分点制 · 满分 100"]
+  ].map(([cls, t]) => '<span class="badge ' + cls + '">' + t + '</span>').join("");
+
+  document.getElementById("hFooter").innerHTML =
+    "<b>数据来源</b>：<code>03-案例库-v2.0.json</code>、<code>03-案例库-v2.1.json</code>、" +
+    "<code>06-质检报告-v2.0.md</code>、<code>06-质检报告-v2.1.md</code>；" +
+    "结构口径细节见 <code>07-版本对比-v2.0到v2.1.md</code>。<br><b>重要说明</b>：" +
+    "本工作区不存在被测 Agent 的评测结果文件，因此看板<b>不展示任何模型得分</b>，" +
+    "仅以两版题库的真实结构统计作对比；后续拿到真实评测结果后，替换数据区即可切换为得分看板。";
+
+  selCur.addEventListener("change", render);
+  selBase.addEventListener("change", render);
+  window.addEventListener("resize", () => render());
+  render();
+})();
+</script>
+</body>
+</html>
