@@ -374,7 +374,7 @@ img[data-zoom],.deck img{cursor:zoom-in}
   <div class="blob blob-orange" style="width:230px;height:230px;top:-60px;right:8%"></div>
   <div class="content">
     <div class="sec-title">智多星的定位</div>
-    <div class="sec-sub">通联支付的统一 AI（人工智能，Artificial Intelligence）基础平台 —— 把大模型、知识库、业务调用、编排、记忆做成一套公共底座</div>
+    <div class="sec-sub">通联支付的统一AI基础平台 —— 把大模型、知识库、业务调用、编排、记忆做成一套公共底座</div>
     <div class="pos-rows">
       <div class="pos-row">
         <div class="pos-tag" style="background:var(--brand-xl);border-left-color:var(--brand)">
@@ -1134,61 +1134,91 @@ img[data-zoom],.deck img{cursor:zoom-in}
 
 
 <!-- ════════ P19 接入与共创（idx 18）════════ -->
-<div class="slide" data-index="18">
+<div class="slide p19" data-index="18">
+  <style>
+  /* P19 接入与共创：两块面板（4 列接入方式 / 3 列共创路径），面板内用竖分隔，去掉独立小卡与底部提示 */
+  .p19 .p19-panel{display:flex;flex-direction:column;border-radius:14px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow);padding:14px 24px 16px;min-height:0}
+  .p19 .p19-panel.t1{flex:1.1}
+  .p19 .p19-panel.t2{flex:1;margin-top:14px}
+  .p19 .p19-head{display:flex;align-items:center;gap:12px}
+  .p19 .p19-pill{display:inline-flex;align-items:center;padding:4px 15px;border-radius:99px;font-size:15px;font-weight:700;line-height:1.4;color:#fff}
+  .p19 .p19-note{font-size:15.5px;color:var(--mut);line-height:1.4}
+  .p19 .p19-cols{flex:1;min-height:0;display:grid;margin-top:8px}
+  .p19 .p19-cols.c4{grid-template-columns:repeat(4,1fr)}
+  .p19 .p19-cols.c3{grid-template-columns:repeat(3,1fr)}
+  .p19 .p19-item{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:4px 18px;min-width:0}
+  .p19 .p19-item + .p19-item{border-left:1px solid var(--border)}
+  .p19 .p19-item:first-child{padding-left:2px}
+  .p19 .p19-item:last-child{padding-right:2px}
+  .p19 .p19-item:nth-child(1){--pc:var(--brand);--pcl:var(--brand-xl)}
+  .p19 .p19-item:nth-child(2){--pc:var(--green);--pcl:var(--green-l)}
+  .p19 .p19-item:nth-child(3){--pc:var(--accent);--pcl:var(--accent-l)}
+  .p19 .p19-item:nth-child(4){--pc:var(--purple);--pcl:var(--purple-l)}
+  .p19 .p19-k{display:flex;align-items:center;gap:8px}
+  .p19 .p19-ico{font-size:22px;line-height:1}
+  .p19 .p19-chip{padding:2px 10px;border-radius:99px;background:var(--pcl);color:var(--pc);font-size:15px;font-weight:700;line-height:1.5;white-space:nowrap}
+  .p19 .p19-t{font-size:23px;font-weight:700;color:var(--pc);line-height:1.3}
+  .p19 .p19-d{font-size:17px;color:var(--ink2);line-height:1.62}
+  .p19 .p19-ready{font-size:15px;color:var(--mut);line-height:1.5}
+  </style>
   <div class="blob blob-blue" style="width:300px;height:300px;bottom:-90px;right:-60px;opacity:.12"></div>
   <div class="blob blob-orange" style="width:240px;height:240px;top:-70px;left:-40px"></div>
   <div class="content">
     <div class="sec-title">接入与共创</div>
-    <div class="sec-sub">四条路把 AI 接进你的系统，三条路径把你手上的东西变成平台能力</div>
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
-      <span class="mchip mchip-blue" style="font-size:15px;padding:4px 14px">接入 · 四种方式</span>
-      <span style="font-size:15.5px;color:var(--mut)">不需要懂 AI 底层，按自己的情况选一种</span>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;flex:1.15;min-height:0">
-      <div style="padding:12px 16px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);border-top:4px solid var(--brand);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;gap:10px">
-        <div style="display:flex;align-items:center;gap:8px"><span style="font-size:22px">&#x1f50c;</span><span style="font-size:15px;font-weight:700;color:var(--mut)">方式 01</span><span class="mchip mchip-blue" style="margin-left:auto;font-size:15px;padding:3px 10px">有接口</span></div>
-        <div style="font-size:21px;font-weight:700;color:var(--brand);line-height:1.3">业务能力挂接</div>
-        <div style="font-size:15px;color:var(--ink2);line-height:1.6">把已有的业务接口挂上来，AI 就能查你的业务数据（账户、交易等）</div>
+    <div class="sec-sub" style="margin-bottom:16px">四条路把 AI 接进你的系统，三条路径把你手上的东西变成平台能力</div>
+    <div class="p19-panel t1">
+      <div class="p19-head">
+        <span class="p19-pill" style="background:var(--brand)">接入 · 四种方式</span>
+        <span class="p19-note">按自己的情况选一种，不需要懂 AI 底层</span>
       </div>
-      <div style="padding:12px 16px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);border-top:4px solid var(--green);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;gap:10px">
-        <div style="display:flex;align-items:center;gap:8px"><span style="font-size:22px">&#x1f5bc;&#xfe0f;</span><span style="font-size:15px;font-weight:700;color:var(--mut)">方式 02</span><span class="mchip mchip-green" style="margin-left:auto;font-size:15px;padding:3px 10px">有页面</span></div>
-        <div style="font-size:21px;font-weight:700;color:var(--green);line-height:1.3">页面嵌入</div>
-        <div style="font-size:15px;color:var(--ink2);line-height:1.6">在现有系统里嵌一个链接，就多一个 AI 对话窗口</div>
-      </div>
-      <div style="padding:12px 16px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);border-top:4px solid var(--accent);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;gap:10px">
-        <div style="display:flex;align-items:center;gap:8px"><span style="font-size:22px">&#x1f310;</span><span style="font-size:15px;font-weight:700;color:var(--mut)">方式 03</span><span class="mchip mchip-orange" style="margin-left:auto;font-size:15px;padding:3px 10px">有前端</span></div>
-        <div style="font-size:21px;font-weight:700;color:var(--accent);line-height:1.3">开放接口调用</div>
-        <div style="font-size:15px;color:var(--ink2);line-height:1.6">有自己的前端，按标准协议调用 AI 能力，用应用密钥鉴权</div>
-      </div>
-      <div style="padding:12px 16px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);border-top:4px solid var(--purple);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;gap:10px">
-        <div style="display:flex;align-items:center;gap:8px"><span style="font-size:22px">&#x1f504;</span><span style="font-size:15px;font-weight:700;color:var(--mut)">方式 04</span><span class="mchip mchip-purple" style="margin-left:auto;font-size:15px;padding:3px 10px">已有应用</span></div>
-        <div style="font-size:21px;font-weight:700;color:var(--purple);line-height:1.3">对接已有 AI 应用</div>
-        <div style="font-size:15px;color:var(--ink2);line-height:1.6">已用第三方 AI 应用，按约定协议接入，统一计量</div>
-      </div>
-    </div>
-    <div style="display:flex;align-items:center;gap:10px;margin:13px 0 9px">
-      <span class="mchip mchip-green" style="font-size:15px;padding:4px 14px">共创 · 三条路径</span>
-      <span style="font-size:15.5px;color:var(--mut)">有想法 / 有经验 / 有系统 —— 把你们手上的东西变成平台能复用的能力</span>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:1;min-height:0">
-      <div style="padding:12px 16px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);border-top:4px solid var(--brand);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;gap:6px">
-        <div style="display:flex;align-items:center;gap:9px"><span style="font-size:22px">&#x1f916;</span><span style="font-size:19px;font-weight:700;color:var(--brand);line-height:1.25">Agent · 智能体</span><span class="mchip mchip-blue" style="margin-left:auto;font-size:15px;padding:3px 10px">有想法 → 建 Agent</span></div>
-        <div style="font-size:15px;color:var(--ink2);line-height:1.6">想要一个贴合自己业务的智能体 —— 现成方向直接用，也能基于框架搭一个。</div>
-        <div style="font-size:15px;color:var(--mut);line-height:1.4">已备好：装配框架、开发规范、示例智能体</div>
-      </div>
-      <div style="padding:12px 16px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);border-top:4px solid var(--green);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;gap:6px">
-        <div style="display:flex;align-items:center;gap:9px"><span style="font-size:22px">&#x1f9e9;</span><span style="font-size:19px;font-weight:700;color:var(--green);line-height:1.25">Skills · 技能包</span><span class="mchip mchip-green" style="margin-left:auto;font-size:15px;padding:3px 10px">有经验 → 沉淀 Skill</span></div>
-        <div style="font-size:15px;color:var(--ink2);line-height:1.6">有一套工作流或经验 —— 抽象成技能包，一次沉淀、长期复用。</div>
-        <div style="font-size:15px;color:var(--mut);line-height:1.4">已备好：技能包模板、沉淀规范、示例参考</div>
-      </div>
-      <div style="padding:12px 16px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);border-top:4px solid var(--accent);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;gap:6px">
-        <div style="display:flex;align-items:center;gap:9px"><span style="font-size:22px">&#x1f310;</span><span style="font-size:19px;font-weight:700;color:var(--accent);line-height:1.25">MCP · 开放接入</span><span class="mchip mchip-orange" style="margin-left:auto;font-size:15px;padding:3px 10px">有系统 → MCP 接入</span></div>
-        <div style="font-size:15px;color:var(--ink2);line-height:1.6">有一套系统 —— 按标准 MCP（模型上下文协议，Model Context Protocol）协议接入，直接调用知识库与服务。</div>
-        <div style="font-size:15px;color:var(--mut);line-height:1.4">已备好：接入规范、联调支持、示例服务</div>
+      <div class="p19-cols c4">
+        <div class="p19-item">
+          <div class="p19-k"><span class="p19-ico">&#x1f50c;</span><span class="p19-chip">有接口</span></div>
+          <div class="p19-t">业务能力挂接</div>
+          <div class="p19-d">把已有的业务接口挂上来，<br>AI 就能查你的业务数据</div>
+        </div>
+        <div class="p19-item">
+          <div class="p19-k"><span class="p19-ico">&#x1f5bc;&#xfe0f;</span><span class="p19-chip">有页面</span></div>
+          <div class="p19-t">页面嵌入</div>
+          <div class="p19-d">在现有系统里嵌一个链接，<br>就多一个 AI 对话窗口</div>
+        </div>
+        <div class="p19-item">
+          <div class="p19-k"><span class="p19-ico">&#x1f310;</span><span class="p19-chip">有前端</span></div>
+          <div class="p19-t">开放接口调用</div>
+          <div class="p19-d">按标准协议调用 AI 能力，<br>用应用密钥鉴权</div>
+        </div>
+        <div class="p19-item">
+          <div class="p19-k"><span class="p19-ico">&#x1f504;</span><span class="p19-chip">已有应用</span></div>
+          <div class="p19-t">对接已有 AI 应用</div>
+          <div class="p19-d">已用第三方 AI 应用，<br>按约定协议接入、统一计量</div>
+        </div>
       </div>
     </div>
-    <div class="tip" style="margin-top:9px;padding:9px 16px;font-size:15.5px;display:block;line-height:1.6">
-      <span style="font-size:16px;margin-right:4px">&#x1f381;</span><strong style="color:var(--brand-d)">接入后得到：</strong>一个能查、能办、能答的 AI 助手，平台统一的知识库、权限、密钥与内外隔离；<strong style="color:var(--brand-d)">AI Coding 支持：</strong>可打包 SDK（软件开发工具包，Software Development Kit）给发仔学习，生成符合通联规范的接入代码。
+    <div class="p19-panel t2">
+      <div class="p19-head">
+        <span class="p19-pill" style="background:var(--green)">共创 · 三条路径</span>
+        <span class="p19-note">把你们的想法、经验、系统变成平台能复用的能力</span>
+      </div>
+      <div class="p19-cols c3">
+        <div class="p19-item">
+          <div class="p19-k"><span class="p19-ico">&#x1f916;</span><span class="p19-chip">有想法</span></div>
+          <div class="p19-t">Agent · 智能体</div>
+          <div class="p19-d">现成方向直接用，<br>也能基于框架搭一个贴合自己业务的智能体</div>
+          <div class="p19-ready">已备好：装配框架 · 开发规范 · 示例智能体</div>
+        </div>
+        <div class="p19-item">
+          <div class="p19-k"><span class="p19-ico">&#x1f9e9;</span><span class="p19-chip">有经验</span></div>
+          <div class="p19-t">Skills · 技能包</div>
+          <div class="p19-d">把工作流或经验抽象成技能包，<br>一次沉淀、长期复用</div>
+          <div class="p19-ready">已备好：技能包模板 · 沉淀规范 · 示例参考</div>
+        </div>
+        <div class="p19-item">
+          <div class="p19-k"><span class="p19-ico">&#x1f310;</span><span class="p19-chip">有系统</span></div>
+          <div class="p19-t">MCP · 开放接入</div>
+          <div class="p19-d">按标准 MCP 协议接入，<br>直接调用知识库与服务</div>
+          <div class="p19-ready">已备好：接入规范 · 联调支持 · 示例服务</div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
