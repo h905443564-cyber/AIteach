@@ -370,14 +370,17 @@ img[data-zoom],.deck img{cursor:zoom-in}
 <div class="slide p5" data-index="4">
   <style>
   .p5 .pos-rows{display:grid;grid-template-rows:repeat(3,1fr);gap:14px;flex:1;min-height:0}
-  .p5 .pos-row{display:grid;grid-template-columns:272px 1fr;gap:18px;min-height:0}
-  .p5 .pos-tag{border-radius:var(--radius);border-left:5px solid var(--brand);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:12px 16px;box-shadow:var(--shadow)}
-  .p5 .pos-ico{width:46px;height:46px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 1px 4px rgba(0,59,112,.1)}
-  .p5 .pos-name{font-size:27px;font-weight:800;line-height:1.25;letter-spacing:.5px}
-  .p5 .pos-desc{font-size:16px;font-weight:600;color:var(--ink2);line-height:1.45}
-  .p5 .pos-body{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:15px 24px;display:flex;flex-direction:column;justify-content:center;gap:12px;font-size:17px;color:var(--ink2);line-height:1.65}
-  .p5 .pos-body>div{display:flex;align-items:baseline;gap:9px}
-  .p5 .pos-body>div::before{content:'';flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:var(--brand-l);transform:translateY(-2px)}
+  .p5 .pos-row{display:grid;grid-template-columns:236px 1fr;gap:16px;min-height:0}
+  .p5 .pos-row:nth-child(1){--pc:var(--brand)}
+  .p5 .pos-row:nth-child(2){--pc:var(--green)}
+  .p5 .pos-row:nth-child(3){--pc:var(--accent)}
+  .p5 .pos-tag{border-radius:var(--radius);border-left:5px solid var(--brand);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;padding:12px 14px;box-shadow:var(--shadow)}
+  .p5 .pos-ico{width:54px;height:54px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:30px;box-shadow:0 1px 4px rgba(0,59,112,.1)}
+  .p5 .pos-name{font-size:30px;font-weight:800;line-height:1.2;letter-spacing:.5px}
+  .p5 .pos-desc{display:block;font-size:19px;font-weight:800;color:var(--pc);line-height:1.3;padding-bottom:4px;border-bottom:1px dashed var(--border)}
+  .p5 .pos-body{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px 24px;display:flex;flex-direction:column;justify-content:center;gap:6px;font-size:17px;color:var(--ink2);line-height:1.52}
+  .p5 .pos-body>div:not(.pos-desc){display:flex;align-items:baseline;gap:9px}
+  .p5 .pos-body>div:not(.pos-desc)::before{content:'';flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:var(--pc);opacity:.55;transform:translateY(-2px)}
   .p5 .pos-body b{color:var(--ink);font-weight:700}
   </style>
   <div class="blob blob-blue" style="width:330px;height:330px;bottom:-90px;left:-70px"></div>
@@ -390,9 +393,9 @@ img[data-zoom],.deck img{cursor:zoom-in}
         <div class="pos-tag" style="background:var(--brand-xl);border-left-color:var(--brand)">
           <div class="pos-ico">&#x1f3d7;&#xfe0f;</div>
           <div class="pos-name" style="color:var(--brand)">做基建的</div>
-          <div class="pos-desc">合理的技术架构 · 全可控开发</div>
         </div>
         <div class="pos-body">
+          <div class="pos-desc">合理的技术架构 · 全可控开发</div>
           <div><b>四层自研架构</b>：入口层 → 智能助手层 → 平台管理层 → AI 内核层</div>
           <div>自建独立算力、只部署开源模型，数据在可控环境内流转</div>
           <div>平台统一管理权限与密钥；业务线不用重复造轮子，按规范「挂」上来就能用</div>
@@ -402,9 +405,9 @@ img[data-zoom],.deck img{cursor:zoom-in}
         <div class="pos-tag" style="background:var(--green-l);border-left-color:var(--green)">
           <div class="pos-ico">&#x1f4da;</div>
           <div class="pos-name" style="color:var(--green)">懂业务的</div>
-          <div class="pos-desc">深度的自建知识库</div>
         </div>
         <div class="pos-body">
+          <div class="pos-desc">深度的自建知识库</div>
           <div>公共 / 部门 / 个人三级知识库，覆盖 <b>12 个业务域</b></div>
           <div>公共知识库 87 篇：收银宝 23 · 云商通 17 · 跨境 13 · 收付通 10</div>
           <div>按仅内部 / 仅外部 / 全部控制可见范围，回答带引用溯源</div>
@@ -414,18 +417,14 @@ img[data-zoom],.deck img{cursor:zoom-in}
         <div class="pos-tag" style="background:var(--accent-l);border-left-color:var(--accent)">
           <div class="pos-ico">&#x26a1;</div>
           <div class="pos-name" style="color:var(--accent)">能办事的</div>
-          <div class="pos-desc">具备业务系统能力与文件生成</div>
         </div>
         <div class="pos-body">
+          <div class="pos-desc">具备业务系统能力与文件生成</div>
           <div>已接入 <b>56 项业务能力、6 大业务域</b>，对外 21 项</div>
           <div>一句话查商户、查交易、查结算；终端新增报备可直接发起办理</div>
           <div>生成 Word / Excel / PPT（演示文稿，PowerPoint）/ 图表；安全沙箱里跑程序算结果</div>
         </div>
       </div>
-    </div>
-    <div class="tip" style="margin-top:14px">
-      <span style="font-size:17px">&#x1f517;</span>
-      <span><strong>那用户看到的是谁？</strong>底座在背后，送到你面前的是「发仔」—— 下一页认识这个数字人。</span>
     </div>
   </div>
 </div>
