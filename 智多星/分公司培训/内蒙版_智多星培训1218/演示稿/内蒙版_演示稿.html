@@ -632,27 +632,46 @@ img[data-zoom],.deck img{cursor:zoom-in}
 <!-- ════════ P9 业务调用能力（idx 8）════════ -->
 <div class="slide p9" data-index="8">
   <style>
-  /* P9 业务调用能力：统计条 + 六大业务域（2 列 × 3 行，卡片内容撑满）+ 对内 / 对外说明 */
+  /* P9 业务调用能力：三个数字 + 对外重点（收银宝 / 收付通）+ 对内六大业务域（能查也能办） */
   .p9 .p9-stats{display:flex;gap:14px}
   .p9 .p9-stat{flex:1;padding:10px 18px;border-radius:var(--radius-sm);color:#fff;display:flex;align-items:center;gap:14px}
   .p9 .p9-stat b{font-size:36px;font-weight:800;line-height:1}
   .p9 .p9-stat .t{font-size:17px;font-weight:700;line-height:1.35}
   .p9 .p9-stat .s{font-size:15px;font-weight:400;opacity:.88;line-height:1.4}
-  .p9 .p9-domains{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:10px;margin-top:12px;flex:1;min-height:0}
-  .p9 .p9-dom{padding:12px 16px;border-radius:10px;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--brand);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px;min-height:0}
-  .p9 .p9-dom-h{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;color:var(--brand);line-height:1.35}
-  .p9 .p9-dom-h .n{margin-left:auto;font-size:15px;font-weight:600;color:var(--mut)}
-  .p9 .p9-dom-h .tag{margin-left:auto;padding:2px 10px;border-radius:99px;background:var(--green);color:#fff;font-size:15px;font-weight:700;line-height:1.35}
-  .p9 .p9-dom p{font-size:16px;color:var(--ink2);line-height:1.65}
-  .p9 .p9-dom p strong{font-weight:700}
-  .p9 .p9-foot{display:flex;gap:10px;margin-top:10px}
-  .p9 .p9-foot>div{padding:9px 14px;border-radius:8px;font-size:15px;color:var(--ink2);line-height:1.55}
-  .p9 .p9-foot>div strong{font-weight:700}
+  .p9 .p9-main{flex:1;min-height:0;display:grid;grid-template-columns:1.16fr 1fr;gap:16px;margin-top:12px;padding-bottom:12px}
+  .p9 .p9-panel{border-radius:var(--radius);padding:13px 18px;display:flex;flex-direction:column;min-height:0}
+  .p9 .p9-ext{background:linear-gradient(155deg,#EAF3FC,#fff 62%);border:1px solid rgba(0,91,172,.14);box-shadow:var(--shadow)}
+  .p9 .p9-int{background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow)}
+  .p9 .p9-panel-h{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:700;color:var(--ink);line-height:1.35}
+  .p9 .p9-flag{flex:none;padding:2px 11px;border-radius:99px;font-size:15px;font-weight:700;line-height:1.5;color:#fff}
+  .p9 .p9-flag.ext{background:var(--brand)}
+  .p9 .p9-flag.int{background:var(--green)}
+  /* 对外：两个主力产品卡 */
+  .p9 .p9-prods{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:11px}
+  .p9 .p9-prod{--pc:var(--brand);--pbg:rgba(0,91,172,.07);border-radius:11px;background:#fff;border:1px solid var(--border);border-top:4px solid var(--pc);box-shadow:var(--shadow);padding:13px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:0}
+  .p9 .p9-prod-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+  .p9 .p9-prod-top b{font-size:25px;font-weight:800;color:var(--pc);line-height:1.2}
+  .p9 .p9-prod-n{font-size:30px;font-weight:800;color:var(--ink);line-height:1;white-space:nowrap}
+  .p9 .p9-prod-n em{font-size:15px;font-weight:700;font-style:normal;color:var(--mut);margin-left:3px}
+  .p9 .p9-prod-keys{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .p9 .p9-prod-keys span{padding:7px 8px;border-radius:8px;background:var(--pbg);color:var(--pc);font-size:15.5px;font-weight:700;line-height:1.35;text-align:center;white-space:nowrap}
+  .p9 .p9-prod p{font-size:15px;color:var(--ink2);line-height:1.55}
+  .p9 .p9-ext-note{padding-top:9px;margin-top:10px;border-top:1px dashed rgba(0,91,172,.2);font-size:15.5px;color:var(--ink2);line-height:1.5}
+  .p9 .p9-ext-note b{color:var(--brand-d);font-weight:700}
+  /* 对内：六大业务域 */
+  .p9 .p9-doms{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:7px;margin-top:10px}
+  .p9 .p9-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 13px;border-radius:8px;background:rgba(0,91,172,.04);border:1px solid rgba(0,91,172,.08)}
+  .p9 .p9-row span{font-size:16px;font-weight:700;color:var(--ink);line-height:1.4}
+  .p9 .p9-row b{font-size:15px;font-weight:800;color:var(--brand);line-height:1.4;white-space:nowrap}
+  .p9 .p9-row.hot{background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.22)}
+  .p9 .p9-row.hot span{color:#047857}
+  .p9 .p9-row.hot b{padding:1px 9px;border-radius:99px;background:var(--green);color:#fff;font-size:15px}
+  .p9 .p9-doable{padding-top:9px;margin-top:9px;border-top:1px dashed rgba(16,185,129,.35);font-size:15.5px;font-weight:700;color:#047857;line-height:1.45}
   </style>
   <div class="blob blob-orange" style="width:270px;height:270px;bottom:-70px;right:20%"></div>
   <div class="content">
     <div class="sec-title">业务调用能力</div>
-    <div class="sec-sub" style="margin-bottom:14px">已接入 56 项业务能力 —— 一句话查商户、查交易、查结算，部分事项还能直接办理</div>
+    <div class="sec-sub" style="margin-bottom:14px">已接入 56 项业务能力 —— 收银宝、收付通日常查询一句话搞定，部分事项还能直接办理</div>
     <div class="p9-stats">
       <div class="p9-stat" style="background:linear-gradient(135deg,var(--brand),var(--brand-d))">
         <b>56</b>
@@ -667,35 +686,37 @@ img[data-zoom],.deck img{cursor:zoom-in}
         <div><div class="t">项对外能力</div><div class="s">收银宝 14 · 收付通 6 · 统一运营 1</div></div>
       </div>
     </div>
-    <div class="p9-domains">
-      <div class="p9-dom">
-        <div class="p9-dom-h">商户与门店<span class="n">13 项</span></div>
-        <p>模糊查商户 · 基本信息 / 结算 / 产品配置 · 风控限额 · 门店网点 · 终端码牌 · 渠道报备 · 合规审核 · 电子合同 · 营销活动 · 套餐余量 · 发票 · 银联网联报备</p>
+    <div class="p9-main">
+      <!-- 对外：重点支持收银宝 / 收付通日常使用 -->
+      <div class="p9-panel p9-ext">
+        <div class="p9-panel-h"><span class="p9-flag ext">对外</span><span>商户日常使用，重点支持这两个</span></div>
+        <div class="p9-prods">
+          <div class="p9-prod" style="--pc:var(--brand);--pbg:rgba(0,91,172,.07)">
+            <div class="p9-prod-top"><b>收银宝</b><span class="p9-prod-n">14<em>项</em></span></div>
+            <div class="p9-prod-keys"><span>商户信息</span><span>结算记录</span><span>交易查询</span><span>失败原因</span></div>
+            <p>商户配置、结算、交易，日常问题问一句就查出来</p>
+          </div>
+          <div class="p9-prod" style="--pc:var(--green);--pbg:rgba(16,185,129,.09)">
+            <div class="p9-prod-top"><b>收付通</b><span class="p9-prod-n">6<em>项</em></span></div>
+            <div class="p9-prod-keys"><span>账户余额</span><span>交易批次</span><span>单笔明细</span><span>交易统计</span></div>
+            <p>余额、批次、明细、统计、分析，账务问题直接问</p>
+          </div>
+        </div>
+        <div class="p9-ext-note"><b>统一运营 1 项</b>：持卡人交易查询　·　对外能力<b>只查自己名下的数据</b></div>
       </div>
-      <div class="p9-dom" style="background:linear-gradient(160deg,var(--green-l),#fff);border-color:rgba(16,185,129,.2);border-left-color:var(--green)">
-        <div class="p9-dom-h" style="color:var(--green)">终端报备<span class="tag">可办理</span></div>
-        <p>终端在各渠道的报备状态；<strong style="color:var(--green)">终端新增报备</strong> —— 不只是查，可以直接发起办理，是目前少有的「不止于查」能力</p>
+      <!-- 对内：六大业务域，能查也能办 -->
+      <div class="p9-panel p9-int">
+        <div class="p9-panel-h"><span class="p9-flag int">对内</span><span>6 大业务域 56 项，能查也能办</span></div>
+        <div class="p9-doms">
+                  <div class="p9-row"><span>商户与门店</span><b>13 项</b></div>
+                  <div class="p9-row"><span>交易</span><b>核心域</b></div>
+                  <div class="p9-row"><span>账户与结算</span><b>3 项</b></div>
+                  <div class="p9-row hot"><span>终端报备</span><b>可办理</b></div>
+                  <div class="p9-row"><span>权限（统一运营）</span><b>2 项</b></div>
+                  <div class="p9-row"><span>保付通与联调</span><b>2 项</b></div>
+        </div>
+        <div class="p9-doable">不止于查：终端新增报备可直接发起办理</div>
       </div>
-      <div class="p9-dom" style="border-left-color:var(--accent)">
-        <div class="p9-dom-h" style="color:var(--accent)">账户与结算<span class="n">3 项</span></div>
-        <p>账户余额 / 历史余额；结算记录；秒到结算记录 —— 账上还有多少钱、结算到哪一批</p>
-      </div>
-      <div class="p9-dom" style="border-left-color:var(--brand-d)">
-        <div class="p9-dom-h" style="color:var(--brand-d)">交易<span class="n">核心域</span></div>
-        <p>交易汇总 · 商户质量与经营分析 · 交易批次 · 单笔交易（批次 / 订单号 / 18 位单号）· 失败原因分析 · 按卡号查流水 · 持卡人交易查询 · 卡 bin</p>
-      </div>
-      <div class="p9-dom" style="border-left-color:var(--purple)">
-        <div class="p9-dom-h" style="color:var(--purple)">权限（统一运营）<span class="n">2 项</span></div>
-        <p>UDP 菜单权限；UDP 权限所属角色 —— 谁能看到哪些菜单、这个权限属于哪个角色</p>
-      </div>
-      <div class="p9-dom" style="border-left-color:var(--teal)">
-        <div class="p9-dom-h" style="color:var(--teal)">保付通与联调<span class="n">2 项</span></div>
-        <p>保付通订单状态查询；收银宝 / 收付通联调日志检索（<span style="color:var(--accent);font-weight:600">仅测试环境开放</span>）—— 联调排障时可以查日志</p>
-      </div>
-    </div>
-    <div class="p9-foot">
-      <div style="flex:1.25;background:rgba(0,91,172,.055);border:1px solid rgba(0,91,172,.12)"><strong style="color:var(--brand)">对内（员工）：</strong>风控限额、合规审核、合同、发票、渠道报备、终端报备办理、UDP 权限、联调日志等</div>
-      <div style="flex:1;background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.15)"><strong style="color:var(--green)">对外（商户 / 持卡人）：</strong>收银宝 14 + 收付通 6 + 统一运营 1，只查自己名下数据</div>
     </div>
   </div>
 </div>
