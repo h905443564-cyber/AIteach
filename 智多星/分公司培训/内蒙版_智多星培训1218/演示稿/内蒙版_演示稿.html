@@ -632,6 +632,114 @@ img[data-zoom],.deck img{cursor:zoom-in}
 <!-- ════════ P9 业务调用能力（idx 8）════════ -->
 <div class="slide p9" data-index="8">
   <style>
+  /* P9 业务调用能力 · 工具库：顶部深蓝 Hero（56 项工具 + 已对接业务系统 + 助手调用），下方 6 大业务域纯净白卡 */
+  .p9 .p9-hero{border-radius:14px;padding:14px 24px 11px;background:linear-gradient(135deg,#002C55 0%,var(--brand-d) 38%,var(--brand) 100%);color:#fff;box-shadow:0 8px 22px rgba(0,45,90,.26);display:flex;flex-direction:column;gap:11px}
+  .p9 .p9-hero-main{display:flex;align-items:center;gap:26px}
+  .p9 .p9-hero-kpi{flex:0 0 auto;display:flex;flex-direction:column;gap:2px;padding-right:26px;border-right:1px solid rgba(255,255,255,.2)}
+  .p9 .p9-hero-kpi .lbl{font-size:15.5px;color:rgba(255,255,255,.78);line-height:1.4;letter-spacing:.5px}
+  .p9 .p9-hero-kpi .num{display:flex;align-items:baseline;gap:8px;line-height:1}
+  .p9 .p9-hero-kpi .num b{font-size:62px;font-weight:800;letter-spacing:-2px;line-height:1}
+  .p9 .p9-hero-kpi .num span{font-size:21px;font-weight:700}
+  .p9 .p9-hero-kpi .sub{font-size:15.5px;color:rgba(255,255,255,.82);line-height:1.45}
+  .p9 .p9-hero-kpi .sub b{color:#fff;font-weight:700}
+  .p9 .p9-sys{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+  .p9 .p9-sys .cap{display:flex;align-items:baseline;gap:8px;font-size:15.5px;color:rgba(255,255,255,.78);line-height:1.4}
+  .p9 .p9-sys .cap b{color:#fff;font-weight:700;font-size:16.5px}
+  .p9 .p9-sys-row{display:flex;align-items:stretch;gap:10px}
+  .p9 .p9-sys-item{flex:1;padding:7px 14px;border-radius:9px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);display:flex;align-items:baseline;justify-content:space-between;gap:6px;white-space:nowrap}
+  .p9 .p9-sys-item b{font-size:18px;font-weight:700;line-height:1.35}
+  .p9 .p9-sys-item span{font-size:15px;color:rgba(255,255,255,.8)}
+  .p9 .p9-sys-note{font-size:15px;color:rgba(255,255,255,.78);line-height:1.45}
+  .p9 .p9-hero-foot{border-top:1px solid rgba(255,255,255,.16);padding-top:9px;display:flex;align-items:center;gap:14px;font-size:15.5px;line-height:1.5;color:rgba(255,255,255,.9)}
+  .p9 .p9-hero-foot .k{flex:0 0 auto;font-weight:700;color:#fff}
+  .p9 .p9-hero-foot .v{flex:1;min-width:0}
+  .p9 .p9-hero-foot .ok{flex:0 0 auto;display:flex;align-items:center;gap:5px;padding:3px 11px;border-radius:99px;background:rgba(16,185,129,.22);border:1px solid rgba(16,185,129,.5);color:#A7F3D0;font-size:15px;font-weight:700;white-space:nowrap}
+  /* 业务域卡片 */
+  .p9 .p9-sec{display:flex;align-items:baseline;gap:9px;margin:10px 2px 7px;line-height:1.35}
+  .p9 .p9-sec b{font-size:17px;font-weight:700;color:var(--ink)}
+  .p9 .p9-sec span{font-size:15px;color:var(--mut)}
+  .p9 .p9-sec::after{content:'';flex:1;height:1px;align-self:center;background:linear-gradient(90deg,rgba(0,91,172,.2),transparent)}
+  .p9 .p9-domains{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:10px;padding-bottom:14px}
+  .p9 .p9-dom{padding:10px 14px;border-radius:11px;background:var(--card);border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,59,112,.05);display:flex;flex-direction:column;justify-content:space-between;gap:4px;min-height:0}
+  .p9 .p9-dom-h{display:flex;align-items:center;gap:9px;line-height:1.3}
+  .p9 .p9-dom-ico{flex:0 0 32px;width:32px;height:32px;border-radius:9px;background:var(--brand-xl);display:grid;place-items:center;font-size:17px}
+  .p9 .p9-dom-tt{font-size:17.5px;font-weight:700;color:var(--ink);line-height:1.3}
+  .p9 .p9-dom .meta{margin-left:auto;font-size:15px;font-weight:600;color:var(--mut);white-space:nowrap}
+  .p9 .p9-dom .tag{margin-left:auto;padding:2px 9px;border-radius:99px;background:var(--green);color:#fff;font-size:15px;font-weight:700;line-height:1.35;white-space:nowrap}
+  .p9 .p9-dom p{font-size:15.5px;color:var(--ink2);line-height:1.48}
+  .p9 .p9-dom p strong{color:var(--green);font-weight:700}
+  .p9 .p9-ask{font-size:15px;color:var(--mut);line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .p9 .p9-ask::before{content:'问：';color:var(--brand);font-weight:700}
+  .p9 .p9-dom.hi{background:linear-gradient(160deg,var(--green-l),#fff 70%);border-color:rgba(16,185,129,.28)}
+  .p9 .p9-dom.hi .p9-dom-ico{background:rgba(16,185,129,.16)}
+  </style>
+  <div class="blob blob-orange" style="width:270px;height:270px;bottom:-70px;right:20%"></div>
+  <div class="content">
+    <div class="sec-title">业务调用能力</div>
+    <div class="sec-sub" style="margin-bottom:13px">56 项业务能力挂接成「工具库」—— 覆盖收银宝、收付通、统一运营等多个业务系统，让 AI 能查、能办</div>
+    <!-- Hero：工具库 -->
+    <div class="p9-hero">
+      <div class="p9-hero-main">
+        <div class="p9-hero-kpi">
+          <div class="lbl">智多星 · 工具库</div>
+          <div class="num"><b>56</b><span>项业务工具</span></div>
+          <div class="sub"><b>6 大业务域</b> · 统一规范挂接，即插即用</div>
+        </div>
+        <div class="p9-sys">
+          <div class="cap"><b>已对接的业务系统</b><span>对外 21 项</span></div>
+          <div class="p9-sys-row">
+            <div class="p9-sys-item"><b>收银宝</b><span>14 项</span></div>
+            <div class="p9-sys-item"><b>收付通</b><span>6 项</span></div>
+            <div class="p9-sys-item"><b>统一运营</b><span>1 项</span></div>
+          </div>
+          <div class="p9-sys-note">内部还接入统一运营 UDP 权限、保付通、收银宝 / 收付通联调日志等系统能力</div>
+        </div>
+      </div>
+      <div class="p9-hero-foot">
+        <span class="k">助手随时调用</span>
+        <span class="v">一句话查商户、查交易、查结算；一次问答可串起多项工具，用户不用记能力清单</span>
+        <span class="ok">&#x2713; 对外只查自己名下数据</span>
+      </div>
+    </div>
+    <div class="p9-sec"><b>6 大业务域 · 56 项工具都分布在哪</b><span>每张卡附一句典型问法</span></div>
+    <div class="p9-domains">
+      <div class="p9-dom">
+        <div class="p9-dom-h"><span class="p9-dom-ico">&#x1f3ea;</span><span class="p9-dom-tt">商户与门店</span><span class="meta">13 项</span></div>
+        <p>商户档案、结算与产品配置、风控限额、门店终端、渠道报备、合规审核、合同发票等</p>
+        <div class="p9-ask">查一下这个商户的结算配置和限额</div>
+      </div>
+      <div class="p9-dom">
+        <div class="p9-dom-h"><span class="p9-dom-ico">&#x1f4ca;</span><span class="p9-dom-tt">交易</span><span class="meta">核心域</span></div>
+        <p>交易汇总、批次与单笔查询、失败原因分析、持卡人流水、卡 bin 等，覆盖三大对外系统</p>
+        <div class="p9-ask">这个商户最近交易怎么样？有没有失败？</div>
+      </div>
+      <div class="p9-dom hi">
+        <div class="p9-dom-h"><span class="p9-dom-ico">&#x1f4e1;</span><span class="p9-dom-tt">终端报备</span><span class="tag">可办理</span></div>
+        <p>查终端在各渠道的报备状态；<strong>终端新增报备</strong>可直接发起办理，是目前少有的「不止于查」能力</p>
+        <div class="p9-ask">这台终端在微信、支付宝报备了吗？</div>
+      </div>
+      <div class="p9-dom">
+        <div class="p9-dom-h"><span class="p9-dom-ico">&#x1f4b0;</span><span class="p9-dom-tt">账户与结算</span><span class="meta">3 项</span></div>
+        <p>账户余额 / 历史余额、结算记录、秒到结算记录 —— 账上还有多少钱、结算到哪一批</p>
+        <div class="p9-ask">这个商户账上还有多少钱？</div>
+      </div>
+      <div class="p9-dom">
+        <div class="p9-dom-h"><span class="p9-dom-ico">&#x1f511;</span><span class="p9-dom-tt">权限 <span style="font-size:15px;font-weight:600;color:var(--mut)">统一运营</span></span><span class="meta">2 项</span></div>
+        <p>UDP 菜单权限、UDP 权限所属角色 —— 谁能看到哪些菜单、这个权限属于哪个角色</p>
+        <div class="p9-ask">这个角色能看到哪些菜单？</div>
+      </div>
+      <div class="p9-dom">
+        <div class="p9-dom-h"><span class="p9-dom-ico">&#x1f527;</span><span class="p9-dom-tt">保付通与联调</span><span class="meta">2 项</span></div>
+        <p>保付通订单状态查询；收银宝 / 收付通联调日志检索（<span style="color:var(--accent);font-weight:600">仅测试环境开放</span>）</p>
+        <div class="p9-ask">这笔保付通订单到哪一步了？</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 上一版 P9（链路条+问法卡，2026-12-22 保留备用，如需回退可取消注释并删除新版 P9）
+<div class="slide p9" data-index="8">
+  <style>
   /* P9 业务调用能力 · 工具库：业务系统 → 智多星工具库 → 助手调用，下方 6 大业务域（3 列 × 2 行） */
   .p9 .p9-flow{display:grid;grid-template-columns:1.18fr auto 0.82fr auto 1fr;align-items:stretch;gap:0;min-height:0}
   .p9 .p9-node{border-radius:var(--radius);padding:11px 18px;display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:0}
@@ -670,7 +778,7 @@ img[data-zoom],.deck img{cursor:zoom-in}
   <div class="content">
     <div class="sec-title">业务调用能力</div>
     <div class="sec-sub" style="margin-bottom:14px">56 项业务能力已挂接成「工具库」—— 覆盖收银宝、收付通、统一运营等多个业务系统，让 AI 能查、能办</div>
-    <!-- 流程条：业务系统 → 工具库 → 助手调用 -->
+    
     <div class="p9-flow">
       <div class="p9-node p9-sys">
         <div class="p9-node-h">已对接的业务系统</div>
@@ -729,7 +837,7 @@ img[data-zoom],.deck img{cursor:zoom-in}
     </div>
   </div>
 </div>
-
+-->
 
 <!-- 旧版 P9（2026-12-22 归档保留，如需回退可取消注释并删除新版 P9）
 <div class="slide p9" data-index="8">
