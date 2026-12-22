@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280,height=720">
+<title>通联智多星平台交流 · 内蒙古分公司</title>
+<style>
+/* ═══════════════════════════════════════════════════════════
+   DESIGN TOKENS（沿用贵州版，保证两套材料视觉同源）
+   ═══════════════════════════════════════════════════════════ */
+:root {
+  --brand:     #005BAC;
+  --brand-d:   #003D75;
+  --brand-l:   #3A8FD6;
+  --brand-xl:  #E8F2FC;
+  --accent:    #FF6B35;
+  --accent-l:  #FFF0E8;
+  --green:     #10B981;
+  --green-l:   #ECFDF5;
+  --red:       #EF4444;
+  --red-l:     #FEF2F2;
+  --ink:       #1E293B;
+  --ink2:      #475569;
+  --mut:       #94A3B8;
+  --bg:        #F8FAFC;
+  --card:      #FFFFFF;
+  --border:    #E2E8F0;
+  --shadow:    0 3px 18px rgba(0,59,112,.08);
+  --shadow-lg: 0 9px 36px rgba(0,59,112,.12);
+  --radius:    12px;
+  --radius-sm: 8px;
+  --font:      'Microsoft YaHei','PingFang SC','Segoe UI',system-ui,sans-serif;
+  --fz:        #E4393C;
+  --fz-d:      #B01E22;
+  --fz-l:      #FEF2F2;
+  --purple:    #7C3AED;
+  --purple-l:  #F3EEFF;
+  --teal:      #0891B2;
+  --teal-l:    #E0F5FA;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:18px;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);overflow:hidden;height:100vh;width:100vw}
+
+/* SLIDE ENGINE */
+.deck{position:relative;width:100vw;height:100vh}
+.slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  padding:40px 40px 30px;
+  opacity:0;pointer-events:none;
+  transform:translateX(30px);
+  transition:opacity .45s ease,transform .45s ease;
+  overflow:hidden;
+}
+.slide.active{opacity:1;pointer-events:auto;transform:translateX(0)}
+.slide.exit{opacity:0;transform:translateX(-30px)}
+
+/* NAVIGATION */
+.nav{
+  position:fixed;bottom:8px;right:16px;z-index:100;
+  display:flex;align-items:center;gap:9px;
+  background:rgba(255,255,255,.85);backdrop-filter:blur(9px);
+  padding:6px 12px;border-radius:30px;
+  box-shadow:0 1.5px 12px rgba(0,0,0,.08);
+  font-size:15px;color:var(--mut);
+}
+.nav button{
+  width:27px;height:27px;border:none;border-radius:50%;
+  background:var(--brand);color:#fff;cursor:pointer;
+  display:grid;place-items:center;font-size:16px;
+  transition:background .2s;
+}
+.nav button:hover{background:var(--brand-d)}
+.nav button:disabled{background:var(--border);cursor:default}
+.dots{display:flex;gap:4px}
+.dots span{width:5px;height:5px;border-radius:50%;background:var(--border);transition:all .3s;cursor:pointer}
+.dots span.on{background:var(--brand);width:15px;border-radius:3px}
+
+/* REUSABLE COMPONENTS */
+.sec-title{font-size:46px;font-weight:700;color:var(--brand);margin-bottom:7px;letter-spacing:-.5px}
+.sec-sub{font-size:19px;color:var(--mut);margin-bottom:22px}
+
+.badge{display:inline-flex;align-items:center;gap:3px;padding:4px 12px;border-radius:15px;font-size:16px;font-weight:600}
+.badge-blue{background:var(--brand-xl);color:var(--brand)}
+.badge-green{background:var(--green-l);color:var(--green)}
+.badge-orange{background:var(--accent-l);color:var(--accent)}
+.badge-red{background:var(--red-l);color:var(--red)}
+
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.18;pointer-events:none;z-index:0}
+.blob-blue{background:var(--brand)}
+.blob-orange{background:var(--accent)}
+
+.content{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;min-height:0;padding-bottom:26px}
+
+.tip{display:flex;align-items:flex-start;gap:9px;padding:11px 16px;border-radius:var(--radius-sm);
+  background:var(--brand-xl);border-left:3px solid var(--brand);font-size:16px;color:var(--brand-d);line-height:1.6}
+.tip-warn{background:var(--accent-l);border-left-color:var(--accent);color:#9A3412}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1;min-height:0}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;flex:1;min-height:0}
+.four-col{display:grid;grid-template-columns:repeat(4,1fr);gap:21px;flex:1;min-height:0}
+
+.chips-row{margin-top:auto;padding-top:10px;border-top:1px dashed var(--border);display:flex;flex-wrap:wrap;gap:6px}
+.mchip{display:inline-block;padding:3px 10px;border-radius:6px;font-size:15px;font-weight:600;line-height:1.5}
+.mchip-blue{background:var(--brand-xl);color:var(--brand)}
+.mchip-orange{background:var(--accent-l);color:var(--accent)}
+.mchip-green{background:var(--green-l);color:var(--green)}
+.mchip-red{background:var(--fz-l);color:var(--fz)}
+.mchip-purple{background:var(--purple-l);color:var(--purple)}
+.mchip-teal{background:var(--teal-l);color:var(--teal)}
+
+.scene-card{padding:18px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);
+  box-shadow:var(--shadow);border-top:2px solid var(--brand);display:flex;flex-direction:column;gap:9px}
+.scene-card .num{width:33px;height:33px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-l));
+  color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px}
+.scene-card h3{font-size:19px;font-weight:700;color:var(--ink)}
+.scene-card .desc{font-size:16px;color:var(--ink2);line-height:1.7;flex:1}
+
+.agenda-item{display:flex;align-items:center;gap:18px;padding:16px 22px;border-radius:var(--radius);
+  background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow)}
+.agenda-num{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-l));
+  color:#fff;display:grid;place-items:center;font-weight:800;font-size:24px;flex-shrink:0}
+.agenda-item h3{font-size:21px;font-weight:700;color:var(--ink)}
+.agenda-item p{font-size:16px;color:var(--mut);margin-top:3px}
+
+/* Closing & divider */
+.closing-bg,.divider-bg{position:absolute;inset:0;background:linear-gradient(135deg,var(--brand-d) 0%,var(--brand) 50%,var(--brand-l) 100%)}
+.divider-bg{background:linear-gradient(160deg,var(--brand-d) 0%,var(--brand) 60%,#1A7FD4 100%)}
+.closing-content,.divider-content{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:center}
+.closing-content{align-items:center;text-align:center;color:#fff}
+.divider-content{padding-left:21px}
+.divider-chips{display:flex;gap:10px;margin-top:27px;flex-wrap:wrap}
+.divider-chip{padding:9px 20px;border-radius:21px;background:rgba(255,255,255,.15);backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.2);color:#fff;font-size:16px;font-weight:500}
+
+.cover-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+
+/* 发仔形象容器 */
+.fz-panel{position:relative;display:grid;place-items:center;flex-shrink:0;
+  padding:0;background:none;border-radius:0;box-shadow:none}
+.fz-panel::before{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:132%;aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.26) 0%,rgba(255,255,255,.08) 42%,transparent 68%);
+  filter:blur(10px)}
+.fz-panel::after{content:'';position:absolute;left:50%;bottom:1%;transform:translateX(-50%);
+  width:56%;height:5%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse,rgba(0,23,48,.26) 0%,rgba(0,23,48,.10) 45%,transparent 76%);
+  filter:blur(5px)}
+.fz-panel img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;display:block;
+  filter:drop-shadow(0 6px 14px rgba(0,31,63,.18))}
+.fz-panel.fz-light::before{background:radial-gradient(circle,rgba(0,91,172,.10) 0%,rgba(0,91,172,.04) 46%,transparent 70%)}
+.fz-panel.fz-light::after{background:radial-gradient(ellipse,rgba(0,59,112,.14) 0%,rgba(0,59,112,.06) 45%,transparent 76%)}
+.fz-panel.fz-light img{filter:drop-shadow(0 8px 16px rgba(0,59,112,.14))}
+
+/* 场景页组件 */
+.sc-box{padding:20px 20px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.sc-h{font-size:17px;font-weight:700;color:var(--brand);display:flex;align-items:center;gap:7px}
+.sc-b{font-size:16px;color:var(--ink2);line-height:1.75;flex:1}
+.sc-b>div{width:100%}
+.sc-box.warn{background:linear-gradient(160deg,#FFF7ED,#fff);border-color:rgba(255,107,53,.18)}
+.sc-box.warn .sc-h{color:var(--accent)}
+.sc-box.add{background:linear-gradient(160deg,#ECFDF5,#fff);border-color:rgba(16,185,129,.18)}
+.sc-box.add .sc-h{color:var(--green)}
+
+/* 演示示意（Mock chat，用于新增场景页） */
+.mock{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;padding:12px 14px;border-radius:var(--radius-sm);
+  background:linear-gradient(165deg,#F8FAFC,#EEF4FB);border:1px solid var(--border);overflow:hidden}
+.mock-u{align-self:flex-end;max-width:90%;padding:8px 12px;border-radius:12px 12px 4px 12px;background:var(--brand);
+  color:#fff;font-size:14px;line-height:1.55;box-shadow:0 2px 6px rgba(0,91,172,.18)}
+.mock-a{align-self:flex-start;max-width:94%;padding:8px 12px;border-radius:12px 12px 12px 4px;background:#fff;
+  border:1px solid var(--border);color:var(--ink2);font-size:14px;line-height:1.6;box-shadow:0 1px 4px rgba(0,59,112,.05)}
+.mock-card{align-self:flex-start;width:86%;background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;box-shadow:var(--shadow)}
+.mock-note{font-size:12px;color:var(--mut);text-align:right;margin-top:auto}
+
+/* 灯箱：点击截图放大查看 */
+.lb{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(15,23,42,.82);cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:84vh;border-radius:10px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb-cap{position:absolute;bottom:24px;left:0;right:0;text-align:center;color:#fff;font-size:19px;font-weight:600;letter-spacing:.5px}
+.lb-close{position:absolute;top:20px;right:28px;color:#fff;font-size:34px;font-weight:700;line-height:1;cursor:pointer}
+img[data-zoom]{cursor:zoom-in}
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+<!-- ════════ P1 封面（idx 0）════════ -->
+<div class="slide" data-index="0">
+  <div style="position:absolute;inset:0;background:linear-gradient(135deg,#003D75 0%,#005BAC 40%,#3A8FD6 100%)"></div>
+  <div class="blob blob-orange" style="width:450px;height:450px;top:-90px;right:-75px;opacity:.12"></div>
+  <div class="blob blob-blue" style="width:525px;height:525px;bottom:-180px;left:-90px;opacity:.15"></div>
+  <div style="position:absolute;inset:0;z-index:0;opacity:.04;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:30px 30px"></div>
+  <div class="cover-wrap">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:34px">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px">
+          <div style="width:42px;height:4px;border-radius:2px;background:var(--accent)"></div>
+          <span style="color:rgba(255,255,255,.7);font-size:18px;letter-spacing:2px">TONG LIAN AI PLATFORM · NEIMENGGU</span>
+        </div>
+        <h1 style="font-size:66px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:14px;letter-spacing:-1px">
+          通联智多星<br>
+        </h1>
+        <p style="font-size:23px;color:rgba(255,255,255,.75);margin-bottom:36px;line-height:1.6">
+          通联统一的 AI 底座与智能体服务出口
+        </p>
+        <div style="display:flex;gap:13px;flex-wrap:wrap">
+          <div style="padding:9px 21px;border-radius:24px;background:rgba(255,255,255,.12);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.15);color:#fff;font-size:16px">&#x1f4c5;&ensp;2026年交流</div>
+          <div style="padding:9px 21px;border-radius:24px;background:rgba(255,255,255,.12);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.15);color:#fff;font-size:16px">&#x1f464;&ensp;数字人：发仔</div>
+        </div>
+      </div>
+      <div class="fz-panel" style="width:376px;height:424px;margin-right:12px">
+        <img src="../素材/fazai_mascot.png" alt="发仔" style="transform:scale(1.06)">
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ P2 本次交流概览（idx 1）════════ -->
+<div class="slide" data-index="1">
+  <style>.slide[data-index="1"] .agenda-item{flex:1}</style>
+  <div class="blob blob-blue" style="width:300px;height:300px;top:-75px;right:-38px"></div>
+  <div class="content">
+    <div class="sec-title">本次交流概览</div>
+    <div style="display:flex;flex-direction:column;gap:16px;flex:1">
+      <div class="agenda-item">
+        <div class="agenda-num">01</div>
+        <div><h3>智多星介绍</h3><p>通联的 AI 底座是什么 · 为什么要有它 · 由「发仔」把能力送到你面前</p></div>
+      </div>
+      <div class="agenda-item">
+        <div class="agenda-num">02</div>
+        <div><h3>智多星的能力</h3><p>技术架构 · 能力全景 · 知识库 · 业务调用 · 文件生成 · 平台管理</p></div>
+      </div>
+      <div class="agenda-item">
+        <div class="agenda-num">03</div>
+        <div><h3>已发布的服务</h3><p>智能助手 · 八个业务场景</p></div>
+      </div>
+      <div class="agenda-item">
+        <div class="agenda-num">04</div>
+        <div><h3>接入与共创</h3><p>四种接入方式 · 共创支持 · 能力边界 · 改进方向</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ P3 分隔页 PART 01（idx 2）════════ -->
+<div class="slide" data-index="2">
+  <div class="divider-bg"></div>
+  <div style="position:absolute;inset:0;z-index:0;opacity:.05;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:27px 27px"></div>
+  <div class="divider-content">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
+      <div style="width:36px;height:3px;border-radius:1.5px;background:var(--accent)"></div>
+      <span style="color:rgba(255,255,255,.6);font-size:18px;letter-spacing:2px">PART 01</span>
+    </div>
+    <h2 style="font-size:56px;font-weight:800;color:#fff;margin-bottom:12px">智多星介绍</h2>
+    <p style="font-size:22px;color:rgba(255,255,255,.7);margin-bottom:33px">由谁把能力送到你面前，以及底座是什么</p>
+    <div class="divider-chips">
+      <div class="divider-chip">发仔服务门面</div>
+      <div class="divider-chip">AI 底座定位</div>
+      <div class="divider-chip">六个老问题</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ P4 发仔是谁（idx 3）════════ -->
+<div class="slide" data-index="3">
+  <div class="blob blob-blue" style="width:330px;height:330px;bottom:-90px;right:-70px"></div>
+  <div class="content">
+    <div class="sec-title">发仔是谁</div>
+    <div class="sec-sub">发仔是门面，智多星是底座，智多星的能力是通过发仔送到你面前。</div>
+    <div style="display:flex;gap:26px;align-items:stretch">
+      <div class="fz-panel fz-light" style="width:280px">
+        <img src="../素材/fazai_mascot.png" alt="发仔" style="transform:scale(1.06)">
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:11px">
+        <div style="padding:14px 16px;border-radius:var(--radius);background:linear-gradient(160deg,var(--fz-l),#fff);border:1px solid rgba(228,57,60,.15);box-shadow:var(--shadow)">
+          <div style="font-size:18px;font-weight:700;color:var(--fz);margin-bottom:5px">&#x1f464; 为什么要有发仔</div>
+          <div style="font-size:16px;color:var(--ink2);line-height:1.7">发仔 —— 通联的<strong>数字人服务形象</strong>。只需要记住：<strong>有问题，找发仔</strong>。</div>
+        </div>
+        <div style="padding:14px 16px;border-radius:var(--radius);background:linear-gradient(160deg,var(--brand-xl),#fff);border:1px solid rgba(0,91,172,.15);box-shadow:var(--shadow)">
+          <div style="font-size:18px;font-weight:700;color:var(--brand-d);margin-bottom:5px">&#x2699;&#xfe0f; 发仔和智多星的关系</div>
+          <div style="font-size:16px;color:var(--ink2);line-height:1.7"><strong>智多星</strong> —— 通联统一的 AI 底座，为发仔提供知识与数据能力。</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:13px">
+      <div style="display:flex;gap:12px">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+          <span style="padding:3px 11px;border-radius:99px;background:var(--brand);color:#fff;font-size:15px;font-weight:700">PC 网页端</span>
+          <div style="width:100%;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--border);background:#fff"><img data-zoom="../素材/入口_PC网页端.png" src="../素材/入口_PC网页端.png" alt="PC 网页端" style="width:100%;height:86px;object-fit:contain;display:block"></div>
+          <div style="font-size:14px;color:var(--ink2);text-align:center;line-height:1.45">浏览器打开 <strong style="color:var(--brand)">ai.allinpay.com</strong><br>企业微信扫码登录</div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+          <span style="padding:3px 11px;border-radius:99px;background:var(--fz);color:#fff;font-size:15px;font-weight:700">好老板 APP</span>
+          <div style="width:100%;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--border);background:#fff"><img data-zoom="../素材/入口_好老板APP.png" src="../素材/入口_好老板APP.png" alt="好老板 APP" style="width:100%;height:86px;object-fit:contain;display:block"></div>
+          <div style="font-size:14px;color:var(--ink2);text-align:center;line-height:1.45">打开 APP → 点击<strong style="color:var(--fz)">发仔</strong>图标<br>智能问答 + 交易查询</div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+          <span style="padding:3px 11px;border-radius:99px;background:var(--green);color:#fff;font-size:15px;font-weight:700">企业微信</span>
+          <div style="width:100%;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--border);background:#fff"><img data-zoom="../素材/入口_企业微信.png" src="../素材/入口_企业微信.png" alt="企业微信" style="width:100%;height:86px;object-fit:contain;display:block"></div>
+          <div style="font-size:14px;color:var(--ink2);text-align:center;line-height:1.45">工作台内直接进入<br>无需额外安装</div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+          <span style="padding:3px 11px;border-radius:99px;background:var(--accent);color:#fff;font-size:15px;font-weight:700">QQ 群机器人</span>
+          <div style="width:100%;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--border);background:#fff"><img data-zoom="../素材/入口_QQ群机器人.png" src="../素材/入口_QQ群机器人.png" alt="QQ 群机器人" style="width:100%;height:86px;object-fit:contain;display:block"></div>
+          <div style="font-size:14px;color:var(--ink2);text-align:center;line-height:1.45">群内 <strong style="color:var(--accent)">@发仔</strong> 提问<br>群里直接答，也能查数据</div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+          <span style="padding:3px 11px;border-radius:99px;background:var(--brand-d);color:#fff;font-size:15px;font-weight:700">微信小程序</span>
+          <div style="width:100%;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--border);background:#fff"><img data-zoom="../素材/入口_微信小程序.png" src="../素材/入口_微信小程序.png" alt="微信小程序" style="width:100%;height:86px;object-fit:contain;display:block"></div>
+          <div style="font-size:14px;color:var(--ink2);text-align:center;line-height:1.45">扫码即用<br>想问发仔，立刻知道</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ P5 智多星是什么（idx 4）════════ -->
+<div class="slide" data-index="4">
+  <div class="blob blob-blue" style="width:315px;height:315px;bottom:-75px;left:-60px"></div>
+  <div class="blob blob-orange" style="width:195px;height:195px;top:-38px;right:10%"></div>
+  <div class="content">
+    <div class="sec-title">智多星是什么</div>
+    <div class="sec-sub">通联自研的 AI 基础设施层 —— 发仔能答得准，靠的就是它</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+      <div class="sc-box" style="border-top:3px solid var(--brand);padding:15px 18px;gap:6px">
+        <div class="sc-h" style="font-size:18px">做基建的</div>
+        <div class="sc-b" style="display:flex;flex-direction:column;gap:4px;font-size:15px;line-height:1.6">
+          <div>通联支付的统一 AI 基础平台</div>
+          <div>大模型、知识库、业务调用、编排、记忆做成一套公共底座</div>
+        </div>
+      </div>
+      <div class="sc-box" style="border-top:3px solid var(--green);padding:15px 18px;gap:6px">
+        <div class="sc-h" style="font-size:18px;color:var(--green)">懂业务的</div>
+        <div class="sc-b" style="display:flex;flex-direction:column;gap:4px;font-size:15px;line-height:1.6">
+          <div>三级知识库打通文档中心</div>
+          <div>回答有出处，可追溯到具体文档</div>
+        </div>
+      </div>
+      <div class="sc-box" style="border-top:3px solid var(--accent);padding:15px 18px;gap:6px">
+        <div class="sc-h" style="font-size:18px;color:var(--accent)">能办事的</div>
+        <div class="sc-b" style="display:flex;flex-direction:column;gap:4px;font-size:15px;line-height:1.6">
+          <div>直连业务系统，既能查也能办</div>
+          <div>还能生成文件、算结果；改动作仍走原流程</div>
+        </div>
+      </div>
+    </div>
+    <!-- 定位对齐 -->
+    <div style="margin-top:auto">
+      <div style="display:flex;gap:12px;align-items:stretch">
+        <div style="flex:1;padding:14px 18px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px">
+          <div style="font-size:16px;font-weight:700;color:var(--mut)">&#x274c; 容易误解为</div>
+          <div style="display:flex;flex-direction:column;gap:5px;font-size:15px;color:var(--ink2);line-height:1.55">
+            <div>一个聊天机器人</div>
+            <div>市面上的通用大模型</div>
+            <div>单一功能工具</div>
+          </div>
+        </div>
+        <div style="flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:26px">
+          <div style="width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,91,172,.25)">&#x2192;</div>
+        </div>
+        <div style="flex:1;padding:14px 18px;border-radius:var(--radius);background:linear-gradient(160deg,var(--brand-xl),#fff);border:1px solid rgba(0,91,172,.16);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px">
+          <div style="font-size:16px;font-weight:700;color:var(--brand)">&#x2705; 实际定位是</div>
+          <div style="display:flex;flex-direction:column;gap:5px;font-size:15px;color:var(--ink);line-height:1.55">
+            <div>支撑智能应用的 <strong style="color:var(--brand-d)">AI 基础设施</strong></div>
+            <div>通联自研、懂通联业务的 <strong style="color:var(--brand-d)">专属底座</strong></div>
+            <div>让 AI 能力落地到业务的 <strong style="color:var(--brand-d)">统一底座</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 四层口诀 -->
+    <div style="display:flex;align-items:center;gap:6px;margin-top:10px;padding:8px 12px;border-radius:10px;background:#fff;border:1px solid var(--border);box-shadow:var(--shadow);font-size:14px;font-weight:700">
+      <span style="color:var(--brand-d)">&#x1f9e0; 内核负责聪明</span>
+      <span style="color:var(--mut)">&#x2192;</span>
+      <span style="color:var(--brand)">&#x1f6e1;&#xfe0f; 平台负责管得住</span>
+      <span style="color:var(--mut)">&#x2192;</span>
+      <span style="color:var(--green)">&#x1f916; 助手负责用起来</span>
+      <span style="color:var(--mut)">&#x2192;</span>
+      <span style="color:var(--accent)">&#x1f6aa; 入口负责触达用户</span>
+    </div>
+    <div style="margin-top:8px;padding:9px 16px;border-radius:var(--radius);background:linear-gradient(135deg,var(--brand-xl),#E8F4FD);border:1px solid rgba(0,91,172,.12)">
+      <div style="font-size:15px;color:var(--ink);line-height:1.6"><strong>&#x1f517; 和发仔的关系：</strong>发仔在前、智多星在后 —— 发仔之所以答得准、查得到，靠的是底座提供的知识与数据能力。</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ P6 为什么做智多星 · 六个老问题（idx 5）════════ -->
+<div class="slide" data-index="5">
+  <div class="blob blob-orange" style="width:280px;height:280px;top:-70px;right:-50px"></div>
+  <div class="blob blob-blue" style="width:200px;height:200px;bottom:-60px;left:-40px;opacity:.1"></div>
+  <div class="content">
+    <div class="sec-title">为什么做智多星</div>
+    <div class="sec-sub">六个老问题 —— 这就是我们为什么要把智多星做成「公共底座」，而不是各业务线各建一套</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:12px;flex:1;min-height:0">
+      <div style="padding:13px 15px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);border-top:3px solid var(--brand);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="width:28px;height:28px;border-radius:8px;background:var(--brand-xl);display:grid;place-items:center;font-size:16px">&#x1f512;</span>
+          <span style="font-size:17px;font-weight:700;color:var(--ink)">数据保密</span>
+          <span style="margin-left:auto;font-size:12px;font-weight:700;color:var(--mut)">老问题 01</span>
+        </div>
+        <div style="font-size:13.5px;color:var(--mut);line-height:1.55"><strong>以前</strong>　涉及公司规范、敏感数据的 AI 应用，不敢把数据送到外部闭源模型</div>
+        <div style="font-size:14.5px;color:var(--ink2);line-height:1.6;padding-top:6px;border-top:1px dashed var(--border)"><strong style="color:var(--brand)">现在</strong>　自建独立算力，只部署开源模型，数据在可控环境内流转</div>
+      </div>
+      <div style="padding:13px 15px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);border-top:3px solid var(--accent);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="width:28px;height:28px;border-radius:8px;background:var(--accent-l);display:grid;place-items:center;font-size:16px">&#x1f4da;</span>
+          <span style="font-size:17px;font-weight:700;color:var(--ink)">知识分散</span>
+          <span style="margin-left:auto;font-size:12px;font-weight:700;color:var(--mut)">老问题 02</span>
+        </div>
+        <div style="font-size:13.5px;color:var(--mut);line-height:1.55"><strong>以前</strong>　文档、FAQ、手册散落各处，问答引不准</div>
+        <div style="font-size:14.5px;color:var(--ink2);line-height:1.6;padding-top:6px;border-top:1px dashed var(--border)"><strong style="color:var(--accent)">现在</strong>　建公司级知识库，统一检索、统一命中</div>
+      </div>
+      <div style="padding:13px 15px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);border-top:3px solid var(--green);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="width:28px;height:28px;border-radius:8px;background:var(--green-l);display:grid;place-items:center;font-size:16px">&#x1f50c;</span>
+          <span style="font-size:17px;font-weight:700;color:var(--ink)">集成标准不统一</span>
+          <span style="margin-left:auto;font-size:12px;font-weight:700;color:var(--mut)">老问题 03</span>
+        </div>
+        <div style="font-size:13.5px;color:var(--mut);line-height:1.55"><strong>以前</strong>　各系统对接方式、鉴权、入口标识五花八门</div>
+        <div style="font-size:14.5px;color:var(--ink2);line-height:1.6;padding-top:6px;border-top:1px dashed var(--border)"><strong style="color:var(--green)">现在</strong>　统一对接规范、统一入口体系、统一应用密钥</div>
+      </div>
+      <div style="padding:13px 15px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);border-top:3px solid var(--fz);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="width:28px;height:28px;border-radius:8px;background:var(--fz-l);display:grid;place-items:center;font-size:16px">&#x1f916;</span>
+          <span style="font-size:17px;font-weight:700;color:var(--ink)">智能助手落不了业务</span>
+          <span style="margin-left:auto;font-size:12px;font-weight:700;color:var(--mut)">老问题 04</span>
+        </div>
+        <div style="font-size:13.5px;color:var(--mut);line-height:1.55"><strong>以前</strong>　能「聊」，但查不了账户、调不了交易、对不了日志</div>
+        <div style="font-size:14.5px;color:var(--ink2);line-height:1.6;padding-top:6px;border-top:1px dashed var(--border)"><strong style="color:var(--fz)">现在</strong>　助手既能答知识，也能调用业务能力办事</div>
+      </div>
+      <div style="padding:13px 15px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);border-top:3px solid var(--brand-l);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="width:28px;height:28px;border-radius:8px;background:var(--brand-xl);display:grid;place-items:center;font-size:16px">&#x1f504;</span>
+          <span style="font-size:17px;font-weight:700;color:var(--ink)">重复建设</span>
+          <span style="margin-left:auto;font-size:12px;font-weight:700;color:var(--mut)">老问题 05</span>
+        </div>
+        <div style="font-size:13.5px;color:var(--mut);line-height:1.55"><strong>以前</strong>　每条业务线都重做一遍大模型、知识检索、工具调度</div>
+        <div style="font-size:14.5px;color:var(--ink2);line-height:1.6;padding-top:6px;border-top:1px dashed var(--border)"><strong style="color:var(--brand)">现在</strong>　统一内核，业务线按需接入即可</div>
+      </div>
+      <div style="padding:13px 15px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);border-top:3px solid #0891B2;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="width:28px;height:28px;border-radius:8px;background:var(--teal-l);display:grid;place-items:center;font-size:16px">&#x1f6e1;&#xfe0f;</span>
+          <span style="font-size:17px;font-weight:700;color:var(--ink)">运维与安全难管控</span>
+          <span style="margin-left:auto;font-size:12px;font-weight:700;color:var(--mut)">老问题 06</span>
+        </div>
+        <div style="font-size:13.5px;color:var(--mut);line-height:1.55"><strong>以前</strong>　多入口、多密钥、多模型配置分散，审计边界不清</div>
+        <div style="font-size:14.5px;color:var(--ink2);line-height:1.6;padding-top:6px;border-top:1px dashed var(--border)"><strong style="color:var(--teal)">现在</strong>　统一平台管理、对话记录、质量评估、内外隔离</div>
+      </div>
+    </div>
+    <div class="tip" style="margin-top:12px;padding:9px 14px;font-size:15px;align-items:center">
+      <span style="font-size:17px;margin-right:3px">&#x1f3d7;</span> <strong>一句话收口：</strong>各业务线不用重复造轮子，把业务能力按统一规范「挂」上来就行。
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ P7 分隔页 PART 02（idx 6）════════ -->
+<div class="slide" data-index="6">
+  <div class="divider-bg"></div>
+  <div style="position:absolute;inset:0;z-index:0;opacity:.05;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:27px 27px"></div>
+  <div class="divider-content">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
+      <div style="width:36px;height:3px;border-radius:1.5px;background:var(--accent)"></div>
+      <span style="color:rgba(255,255,255,.6);font-size:18px;letter-spacing:2px">PART 02</span>
+    </div>
+    <h2 style="font-size:54px;font-weight:800;color:#fff;margin-bottom:12px">智多星的能力</h2>
+    <p style="font-size:22px;color:rgba(255,255,255,.7);margin-bottom:33px">全栈自研架构 · 四项能力 —— 知识 / 业务调用 / 文件生成 / 平台管理</p>
+    <div class="divider-chips">
+      <div class="divider-chip">技术架构</div>
+      <div class="divider-chip">能力全景</div>
+      <div class="divider-chip">知识库</div>
+      <div class="divider-chip">业务调用</div>
+      <div class="divider-chip">文件生成</div>
+      <div class="divider-chip">平台管理</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ P8 技术架构（idx 7）════════ -->
+<div class="slide" data-index="7">
+  <div class="blob blob-blue" style="width:240px;height:240px;top:-50px;right:-40px"></div>
+  <div class="blob blob-orange" style="width:180px;height:180px;bottom:-40px;left:-30px"></div>
+  <div class="content">
+    <div class="sec-title">技术架构</div>
+    <div class="sec-sub" style="margin-bottom:16px">全栈自研、分层解耦 —— 从入口到内核，每一层各司其职</div>
+    <div style="display:grid;grid-template-columns:1fr 1.05fr;gap:34px;flex:1;min-height:0">
+      <!-- 左栏 -->
+      <div style="display:flex;flex-direction:column;gap:20px;min-height:0;padding-right:6px">
+        <div style="font-size:17px;color:var(--ink2);line-height:1.85">智多星按 <strong style="color:var(--brand);font-size:19px">四层架构</strong> 搭起来：从用户入口，到智能助手、平台管理，再到最底层的 AI 内核 —— 一句话，<strong style="color:var(--brand-d)">内核负责聪明，平台负责管得住，助手负责用起来，入口负责触达用户</strong>。</div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;align-items:flex-start;gap:12px"><div style="width:11px;height:11px;border-radius:50%;background:var(--brand);margin-top:8px;flex-shrink:0;box-shadow:0 0 0 4px rgba(0,91,172,.13)"></div><div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:18px;font-weight:700;color:var(--ink);line-height:1.5">全栈自研</div><div style="font-size:15.5px;color:var(--ink2);line-height:1.65">从模型服务到编排引擎，核心能力全部自研</div></div></div>
+          <div style="display:flex;align-items:flex-start;gap:12px"><div style="width:11px;height:11px;border-radius:50%;background:var(--accent);margin-top:8px;flex-shrink:0;box-shadow:0 0 0 4px rgba(255,107,53,.15)"></div><div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:18px;font-weight:700;color:var(--ink);line-height:1.5">分层解耦</div><div style="font-size:15.5px;color:var(--ink2);line-height:1.65">每层职责单一，任一层的升级不影响其他层</div></div></div>
+          <div style="display:flex;align-items:flex-start;gap:12px"><div style="width:11px;height:11px;border-radius:50%;background:var(--green);margin-top:8px;flex-shrink:0;box-shadow:0 0 0 4px rgba(16,185,129,.18)"></div><div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:18px;font-weight:700;color:var(--ink);line-height:1.5">安全可控</div><div style="font-size:15.5px;color:var(--ink2);line-height:1.65">自建独立算力、只部署开源模型，数据在可控环境内流转</div></div></div>
+        </div>
+        <div style="margin-top:auto;padding:12px 15px;border-radius:10px;background:rgba(0,91,172,.055);border:1px solid rgba(0,91,172,.12);border-left:4px solid var(--brand);font-size:15px;color:var(--ink2);line-height:1.7">
+          <span style="margin-right:5px">&#x1f512;</span><strong style="color:var(--brand);font-size:16px">数据安全：</strong>所有数据在通联自己的可控环境内处理，不经过第三方闭源模型服务商。
+        </div>
+      </div>
+      <!-- 右栏：四层架构图 -->
+      <div style="display:flex;flex-direction:column;height:100%;min-height:0;justify-content:center">
+        <div style="padding:9px 14px;border-radius:10px;background:linear-gradient(160deg,#EBF4FF,#fff);border:1px solid rgba(0,91,172,.18);border-left:5px solid var(--brand);box-shadow:0 2px 10px rgba(0,91,172,.07);text-align:center">
+          <div style="font-size:18px;font-weight:800;color:var(--brand);line-height:1.35">入口层</div>
+          <div style="font-size:14px;color:var(--ink2);line-height:1.45">网页 / 小程序 / H5 / 开放接口 / 客服 / 运营后台</div>
+        </div>
+        <div style="text-align:center;line-height:1;height:14px"><span style="font-size:15px;color:var(--brand)">&#x2193;</span></div>
+        <div style="padding:9px 14px;border-radius:10px;background:linear-gradient(160deg,#ECFDF5,#fff);border:1px solid rgba(16,185,129,.18);border-left:5px solid var(--green);box-shadow:0 2px 10px rgba(16,185,129,.07);text-align:center">
+          <div style="font-size:18px;font-weight:800;color:var(--green);line-height:1.35">智能助手层</div>
+          <div style="font-size:14px;color:var(--ink2);line-height:1.45">发仔（对内 / 对外 / 客服）· 对话助手</div>
+        </div>
+        <div style="text-align:center;line-height:1;height:14px"><span style="font-size:15px;color:var(--green)">&#x2193;</span></div>
+        <div style="padding:9px 14px;border-radius:10px;background:linear-gradient(160deg,#FFF7ED,#fff);border:1px solid rgba(255,107,53,.18);border-left:5px solid var(--accent);box-shadow:0 2px 10px rgba(255,107,53,.07);text-align:center">
+          <div style="font-size:18px;font-weight:800;color:var(--accent);line-height:1.35">平台管理层</div>
+          <div style="font-size:14px;color:var(--ink2);line-height:1.45">知识库 / 应用密钥 / 对话记录 / 质量评估 / 权限</div>
+        </div>
+        <div style="text-align:center;line-height:1;height:14px"><span style="font-size:15px;color:var(--accent)">&#x2193;</span></div>
+        <div style="padding:9px 14px;border-radius:10px;background:linear-gradient(160deg,#E8F2FC,#fff);border:1px solid rgba(0,61,117,.2);border-left:5px solid var(--brand-d);box-shadow:0 2px 10px rgba(0,61,117,.07);text-align:center">
+          <div style="font-size:18px;font-weight:800;color:var(--brand-d);line-height:1.35">AI 内核层</div>
+          <div style="font-size:14px;color:var(--ink2);line-height:1.45">大模型 / 记忆 / 知识检索 / 业务调用 / 编排</div>
+        </div>
+        <div style="text-align:center;line-height:1;height:14px"><span style="font-size:15px;color:var(--brand-d)">&#x2193;</span></div>
+        <div style="position:relative;width:100%">
+          <div style="position:absolute;inset:0;clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);background:linear-gradient(180deg,#3C4A5E,#1F2937);filter:drop-shadow(0 4px 10px rgba(15,23,42,.28))"></div>
+          <div style="position:relative;padding:9px 14px;text-align:center">
+            <div style="font-size:17px;font-weight:800;color:#fff;line-height:1.35">&#x2601; 云服务 · 独立算力</div>
+            <div style="font-size:13.5px;color:rgba(255,255,255,.82);line-height:1.4">通联云底座 / 自建算力 / 开源模型</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ P9 能力全景（idx 8）════════ -->
+<div class="slide" data-index="8">
+  <div class="blob blob-orange" style="width:270px;height:270px;bottom:-60px;left:30%"></div>
+  <div class="content">
+    <div class="sec-title">能力全景</div>
+    <div class="sec-sub">答得准 · 查得到 · 办得了 · 管得住 —— 智多星的四张底牌</div>
+    <div class="four-col" style="align-items:stretch;gap:16px">
+      <div style="padding:18px 16px;border-radius:var(--radius);background:linear-gradient(160deg,var(--brand-xl),#fff);border:1px solid rgba(0,91,172,.15);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px">
+        <div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-l));display:grid;place-items:center;font-size:22px">&#x1f4da;</div>
+        <div style="font-size:22px;font-weight:800;color:var(--brand);line-height:1.3">答得准</div>
+        <div style="font-size:13.5px;color:var(--mut);font-weight:600">统一知识库 · 有依据、可溯源</div>
+        <div style="font-size:15px;color:var(--ink2);line-height:1.7;flex:1;display:flex;flex-direction:column;gap:4px">
+          <div>公共 / 部门 / 个人三级</div>
+          <div>公共知识库 87 篇 · 12 业务域</div>
+          <div>回答带引用溯源</div>
+        </div>
+        <div class="chips-row" style="justify-content:flex-start"><span class="mchip mchip-blue">知识供给</span></div>
+      </div>
+      <div style="padding:18px 16px;border-radius:var(--radius);background:linear-gradient(160deg,var(--accent-l),#fff);border:1px solid rgba(255,107,53,.15);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px">
+        <div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#FF9F6B);display:grid;place-items:center;font-size:22px">&#x1f4ca;</div>
+        <div style="font-size:22px;font-weight:800;color:var(--accent);line-height:1.3">查得到</div>
+        <div style="font-size:13.5px;color:var(--mut);font-weight:600">业务调用 · 一句话查数</div>
+        <div style="font-size:15px;color:var(--ink2);line-height:1.7;flex:1;display:flex;flex-direction:column;gap:4px">
+          <div>已接入 56 项业务能力</div>
+          <div>覆盖商户、终端、账户、交易、权限、保付通与联调</div>
+          <div>一次问答可串起多项能力</div>
+        </div>
+        <div class="chips-row" style="justify-content:flex-start"><span class="mchip mchip-orange">业务调用</span></div>
+      </div>
+      <div style="padding:18px 16px;border-radius:var(--radius);background:linear-gradient(160deg,var(--green-l),#fff);border:1px solid rgba(16,185,129,.15);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px">
+        <div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--green),#34D399);display:grid;place-items:center;font-size:22px">&#x26a1;</div>
+        <div style="font-size:22px;font-weight:800;color:var(--green);line-height:1.3">办得了</div>
+        <div style="font-size:13.5px;color:var(--mut);font-weight:600">能办能生成 · 不只是聊天</div>
+        <div style="font-size:15px;color:var(--ink2);line-height:1.7;flex:1;display:flex;flex-direction:column;gap:4px">
+          <div>终端新增报备可发起办理</div>
+          <div>生成 Word / Excel / PPT / 图表</div>
+          <div>安全沙箱里跑程序、算结果</div>
+        </div>
+        <div class="chips-row" style="justify-content:flex-start"><span class="mchip mchip-green">办理 + 生成</span></div>
+      </div>
+      <div style="padding:18px 16px;border-radius:var(--radius);background:linear-gradient(160deg,#E8F2FC,#fff);border:1px solid rgba(0,61,117,.15);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px">
+        <div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--brand-d),var(--brand));display:grid;place-items:center;font-size:22px">&#x1f6e1;&#xfe0f;</div>
+        <div style="font-size:22px;font-weight:800;color:var(--brand-d);line-height:1.3">管得住</div>
+        <div style="font-size:13.5px;color:var(--mut);font-weight:600">平台管理 · 可控可审计</div>
+        <div style="font-size:15px;color:var(--ink2);line-height:1.7;flex:1;display:flex;flex-direction:column;gap:4px">
+          <div>用户与权限、应用密钥</div>
+          <div>对话记录留痕、可检索可导出</div>
+          <div>回答自动打分、问题归类</div>
+        </div>
+        <div class="chips-row" style="justify-content:flex-start"><span class="mchip mchip-blue">平台管理</span></div>
+      </div>
+    </div>
+    <div class="tip" style="margin-top:12px;padding:9px 14px;font-size:15px;align-items:center">
+      <span style="font-size:17px;margin-right:3px">&#x1f3d7;</span> <strong>统一底座：</strong>以查询为主、办理有明确边界，判断和决定还是留给大家 —— 所有能力都生长在同一底座之上。
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ P10 知识库（idx 9）════════ -->
+<div class="slide" data-index="9">
+  <div class="blob blob-blue" style="width:270px;height:270px;top:-70px;left:35%"></div>
+  <div class="content">
+    <div class="sec-title">知识库</div>
+    <div class="sec-sub">把通联的知识与文档喂给 AI，让回答有依据、可溯源</div>
+    <div style="display:flex;gap:18px;flex:1;min-height:0">
+      <!-- 左：三级知识库 + 可见范围 + 质量闭环 -->
+      <div style="flex:1;display:flex;flex-direction:column;gap:8px;min-height:0">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:5px">
+          <div style="width:62%;padding:8px 14px;border-radius:9px;background:linear-gradient(135deg,var(--brand-d),var(--brand));text-align:center;box-shadow:var(--shadow)">
+            <div style="font-size:16px;font-weight:700;color:#fff;line-height:1.35">公共知识库</div>
+            <div style="font-size:13px;color:rgba(255,255,255,.88);line-height:1.35">公司管理员维护 · 全公司可见</div>
+          </div>
+          <div style="width:82%;padding:8px 14px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-l));text-align:center;box-shadow:var(--shadow)">
+            <div style="font-size:16px;font-weight:700;color:#fff;line-height:1.35">部门知识库</div>
+            <div style="font-size:13px;color:rgba(255,255,255,.88);line-height:1.35">分公司 / 部门自行维护 · 部门内可见</div>
+          </div>
+          <div style="width:100%;padding:8px 14px;border-radius:9px;background:linear-gradient(135deg,var(--brand-l),#6BB3E8);text-align:center;box-shadow:var(--shadow)">
+            <div style="font-size:16px;font-weight:700;color:#fff;line-height:1.35">个人知识库</div>
+            <div style="font-size:13px;color:rgba(255,255,255,.88);line-height:1.35">个人常用资料 · 仅本人可见</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:2px">
+          <div style="flex:1;padding:8px 11px;border-radius:9px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow)">
+            <div style="font-size:14px;font-weight:700;color:var(--brand);margin-bottom:2px">&#x1f441;&#xfe0f; 可见范围</div>
+            <div style="font-size:13px;color:var(--ink2);line-height:1.5">仅内部 / 仅外部 / 全部 —— 敏感内容不会被不该看到的人问到</div>
+          </div>
+          <div style="flex:1;padding:8px 11px;border-radius:9px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow)">
+            <div style="font-size:14px;font-weight:700;color:var(--green);margin-bottom:2px">&#x1f501; 质量闭环</div>
+            <div style="font-size:13px;color:var(--ink2);line-height:1.5">自动发现知识缺失、内容漂移，反哺运营团队补充完善</div>
+          </div>
+        </div>
+      </div>
+      <!-- 右：覆盖数据 -->
+      <div style="flex:1.1;padding:14px 16px;border-radius:var(--radius);background:linear-gradient(160deg,var(--brand-xl),#fff);border:1px solid rgba(0,91,172,.15);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;min-height:0">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="font-size:16px;font-weight:700;color:var(--ink)">&#x1f4da; 公共知识库覆盖</div>
+          <span style="margin-left:auto;padding:2px 10px;border-radius:99px;background:#fff;border:1px solid var(--border);font-size:12px;color:var(--mut);font-weight:600">公共知识库口径</span>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:16px">
+          <div><span style="font-size:40px;font-weight:800;color:var(--brand);line-height:1">87</span><span style="font-size:16px;color:var(--ink2);margin-left:3px">篇文档</span></div>
+          <div style="width:1px;height:26px;background:var(--border)"></div>
+          <div><span style="font-size:40px;font-weight:800;color:var(--green);line-height:1">12</span><span style="font-size:16px;color:var(--ink2);margin-left:3px">个业务域</span></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px">
+          <span style="padding:3px 8px;border-radius:6px;background:var(--brand);color:#fff;font-size:13px;font-weight:600;display:flex;justify-content:space-between"><span>收银宝</span><span>23</span></span>
+          <span style="padding:3px 8px;border-radius:6px;background:var(--brand);color:#fff;font-size:13px;font-weight:600;display:flex;justify-content:space-between"><span>云商通 2.0</span><span>17</span></span>
+          <span style="padding:3px 8px;border-radius:6px;background:var(--brand);color:#fff;font-size:13px;font-weight:600;display:flex;justify-content:space-between"><span>跨境</span><span>13</span></span>
+          <span style="padding:3px 8px;border-radius:6px;background:var(--brand);color:#fff;font-size:13px;font-weight:600;display:flex;justify-content:space-between"><span>收付通</span><span>10</span></span>
+          <span style="padding:3px 8px;border-radius:6px;background:#fff;border:1px solid var(--border);color:var(--ink2);font-size:13px;font-weight:600;display:flex;justify-content:space-between"><span>营销</span><span>6</span></span>
+          <span style="padding:3px 8px;border-radius:6px;background:#fff;border:1px solid var(--border);color:var(--ink2);font-size:13px;font-weight:600;display:flex;justify-content:space-between"><span>连锁通</span><span>6</span></span>
+          <span style="padding:3px 8px;border-radius:6px;background:#fff;border:1px solid var(--border);color:var(--ink2);font-size:13px;font-weight:600;display:flex;justify-content:space-between"><span>客服</span><span>4</span></span>
+          <span style="padding:3px 8px;border-radius:6px;background:#fff;border:1px solid var(--border);color:var(--ink2);font-size:13px;font-weight:600;display:flex;justify-content:space-between"><span>金服宝</span><span>2</span></span>
+          <span style="padding:3px 8px;border-radius:6px;background:#fff;border:1px solid var(--border);color:var(--ink2);font-size:13px;font-weight:600;display:flex;justify-content:space-between"><span>业务与风险合规</span><span>2</span></span>
+          <span style="padding:3px 8px;border-radius:6px;background:#fff;border:1px solid var(--border);color:var(--ink2);font-size:13px;font-weight:600;display:flex;justify-content:space-between"><span>智多星</span><span>2</span></span>
+          <span style="padding:3px 8px;border-radius:6px;background:#fff;border:1px solid var(--border);color:var(--ink2);font-size:13px;font-weight:600;display:flex;justify-content:space-between"><span>妙收银</span><span>1</span></span>
+          <span style="padding:3px 8px;border-radius:6px;background:#fff;border:1px solid var(--border);color:var(--ink2);font-size:13px;font-weight:600;display:flex;justify-content:space-between"><span>运营</span><span>1</span></span>
+        </div>
+        <div style="font-size:12.5px;color:var(--mut);line-height:1.5;margin-top:auto">四条主力业务线（收银宝 / 云商通 / 跨境 / 收付通）合计 63 篇，约 72%；不含个人 / 部门知识。</div>
+      </div>
+    </div>
+    <!-- 三种录入方式 -->
+    <div style="display:flex;gap:14px;margin-top:10px">
+      <div style="flex:1;text-align:center">
+        <img data-zoom="../素材/kb_create_group.png" src="../素材/kb_create_group.png" alt="创建知识分组" style="width:100%;height:76px;object-fit:contain;display:block;border-radius:var(--radius-sm);background:var(--card);border:1px solid var(--border)">
+        <div style="margin-top:4px;font-size:14px;font-weight:600;color:var(--brand)">创建知识分组</div>
+      </div>
+      <div style="flex:1;text-align:center">
+        <img data-zoom="../素材/kb_upload_file.png" src="../素材/kb_upload_file.png" alt="上传知识文件" style="width:100%;height:76px;object-fit:contain;display:block;border-radius:var(--radius-sm);background:var(--card);border:1px solid var(--border)">
+        <div style="margin-top:4px;font-size:14px;font-weight:600;color:var(--brand)">支持上传文件或者URL抓取</div>
+      </div>
+      <div style="flex:1;text-align:center">
+        <img data-zoom="../素材/kb_create_settings.png" src="../素材/kb_create_settings.png" alt="知识自动分块入库" style="width:100%;height:76px;object-fit:contain;display:block;border-radius:var(--radius-sm);background:var(--card);border:1px solid var(--border)">
+        <div style="margin-top:4px;font-size:14px;font-weight:600;color:var(--brand)">知识自动分块入库</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ P11 业务调用能力（idx 10）════════ -->
+<div class="slide" data-index="10">
+  <div class="blob blob-orange" style="width:270px;height:270px;bottom:-70px;right:20%"></div>
+  <div class="content">
+    <div class="sec-title">业务调用能力</div>
+    <div class="sec-sub" style="margin-bottom:14px">已接入 56 项业务能力 —— 一句话查商户、查交易、查结算，部分事项还能直接办理</div>
+    <!-- 统计条 -->
+    <div style="display:flex;gap:14px">
+      <div style="flex:1;padding:10px 16px;border-radius:var(--radius-sm);background:linear-gradient(135deg,var(--brand),var(--brand-d));color:#fff;display:flex;align-items:center;gap:12px">
+        <div style="font-size:34px;font-weight:800;line-height:1">56</div>
+        <div style="font-size:15px;line-height:1.35">项业务能力<div style="font-size:13px;opacity:.82">已接入，贴近日常业务</div></div>
+      </div>
+      <div style="flex:1;padding:10px 16px;border-radius:var(--radius-sm);background:linear-gradient(135deg,var(--green),#059669);color:#fff;display:flex;align-items:center;gap:12px">
+        <div style="font-size:34px;font-weight:800;line-height:1">6</div>
+        <div style="font-size:15px;line-height:1.35">大业务域<div style="font-size:13px;opacity:.85">商户终端 · 账户交易 · 权限联调</div></div>
+      </div>
+      <div style="flex:1;padding:10px 16px;border-radius:var(--radius-sm);background:linear-gradient(135deg,var(--accent),#FF9F6B);color:#fff;display:flex;align-items:center;gap:12px">
+        <div style="font-size:34px;font-weight:800;line-height:1">21</div>
+        <div style="font-size:15px;line-height:1.35">项对外能力<div style="font-size:13px;opacity:.85">收银宝 14 · 收付通 6 · 统一运营 1</div></div>
+      </div>
+    </div>
+    <!-- 六大业务域 -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:10px;margin-top:10px;flex:1;min-height:0">
+      <div style="padding:10px 13px;border-radius:10px;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--brand);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px">
+        <div style="display:flex;align-items:center;gap:6px"><span style="font-size:15px;font-weight:700;color:var(--brand)">商户与门店</span><span style="margin-left:auto;font-size:12px;color:var(--mut);font-weight:600">13 项</span></div>
+        <div style="font-size:13px;color:var(--ink2);line-height:1.5">模糊查商户 · 基本信息 / 结算 / 产品配置 · 风控限额 · 门店网点 · 终端码牌 · 渠道报备 · 合规审核 · 电子合同 · 营销活动 · 套餐余量 · 发票 · 银联网联报备</div>
+      </div>
+      <div style="padding:10px 13px;border-radius:10px;background:linear-gradient(160deg,var(--green-l),#fff);border:1px solid rgba(16,185,129,.2);border-left:4px solid var(--green);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px">
+        <div style="display:flex;align-items:center;gap:6px"><span style="font-size:15px;font-weight:700;color:var(--green)">终端报备（可办理）</span><span style="margin-left:auto;padding:1px 8px;border-radius:99px;background:var(--green);color:#fff;font-size:11.5px;font-weight:700">可办理</span></div>
+        <div style="font-size:13px;color:var(--ink2);line-height:1.5">终端在各渠道的报备状态；<strong style="color:var(--green)">终端新增报备</strong> —— 不只是查，可以直接发起办理</div>
+      </div>
+      <div style="padding:10px 13px;border-radius:10px;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px">
+        <div style="display:flex;align-items:center;gap:6px"><span style="font-size:15px;font-weight:700;color:var(--accent)">账户与结算</span><span style="margin-left:auto;font-size:12px;color:var(--mut);font-weight:600">3 项</span></div>
+        <div style="font-size:13px;color:var(--ink2);line-height:1.5">账户余额 / 历史余额；结算记录；秒到结算记录 —— 账上还有多少钱、结算到哪一批</div>
+      </div>
+      <div style="padding:10px 13px;border-radius:10px;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--brand-d);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px">
+        <div style="display:flex;align-items:center;gap:6px"><span style="font-size:15px;font-weight:700;color:var(--brand-d)">交易</span><span style="margin-left:auto;font-size:12px;color:var(--mut);font-weight:600">核心域</span></div>
+        <div style="font-size:13px;color:var(--ink2);line-height:1.5">交易汇总 · 商户质量与经营分析 · 交易批次 · 单笔交易（批次 / 订单号 / 18 位单号）· 失败原因分析 · 按卡号查流水 · 持卡人交易查询 · 卡 bin</div>
+      </div>
+      <div style="padding:10px 13px;border-radius:10px;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--purple);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px">
+        <div style="display:flex;align-items:center;gap:6px"><span style="font-size:15px;font-weight:700;color:var(--purple)">权限（统一运营）</span><span style="margin-left:auto;font-size:12px;color:var(--mut);font-weight:600">2 项</span></div>
+        <div style="font-size:13px;color:var(--ink2);line-height:1.5">UDP 菜单权限；UDP 权限所属角色 —— 谁能看到哪些菜单、这个权限属于哪个角色</div>
+      </div>
+      <div style="padding:10px 13px;border-radius:10px;background:var(--card);border:1px solid var(--border);border-left:4px solid #0891B2;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px">
+        <div style="display:flex;align-items:center;gap:6px"><span style="font-size:15px;font-weight:700;color:var(--teal)">保付通与联调</span><span style="margin-left:auto;font-size:12px;color:var(--mut);font-weight:600">2 项</span></div>
+        <div style="font-size:13px;color:var(--ink2);line-height:1.5">保付通订单状态查询；收银宝 / 收付通联调日志检索（<span style="color:var(--accent);font-weight:600">仅测试环境开放</span>）</div>
+      </div>
+    </div>
+    <!-- 对内 / 对外 -->
+    <div style="display:flex;gap:10px;margin-top:10px">
+      <div style="flex:1.25;padding:8px 12px;border-radius:8px;background:rgba(0,91,172,.055);border:1px solid rgba(0,91,172,.12);font-size:12.5px;color:var(--ink2);line-height:1.5"><strong style="color:var(--brand)">对内（员工）：</strong>风控限额、合规审核、合同、发票、渠道报备、终端报备办理、UDP 权限、联调日志等</div>
+      <div style="flex:1;padding:8px 12px;border-radius:8px;background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.15);font-size:12.5px;color:var(--ink2);line-height:1.5"><strong style="color:var(--green)">对外（商户 / 持卡人）：</strong>收银宝 14 + 收付通 6 + 统一运营 1，只查自己名下数据</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ P12 文件生成与程序处理（idx 11）════════ -->
+<div class="slide" data-index="11">
+  <div class="blob blob-blue" style="width:280px;height:280px;top:-70px;right:-50px;opacity:.12"></div>
+  <div class="content">
+    <div class="sec-title">文件生成与程序处理</div>
+    <div class="sec-sub">从「对话」到「产出」—— 不只回一段文字，还能产出文件、算出结果</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1;min-height:0">
+      <div style="padding:20px;border-radius:var(--radius);background:linear-gradient(160deg,var(--brand-xl),#fff);border:1px solid rgba(0,91,172,.15);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px">
+        <div style="width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand-l));display:grid;place-items:center;font-size:24px">&#x1f4c4;</div>
+        <div style="font-size:22px;font-weight:800;color:var(--brand)">生成文件</div>
+        <div style="font-size:15.5px;color:var(--ink2);line-height:1.7">按你的需求直接产出成品文件，不用再复制粘贴、自己排版。</div>
+        <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:2px">
+          <span class="mchip mchip-blue" style="font-size:14px;padding:4px 11px">Word 文档</span>
+          <span class="mchip mchip-blue" style="font-size:14px;padding:4px 11px">Excel 表格</span>
+          <span class="mchip mchip-blue" style="font-size:14px;padding:4px 11px">PPT 演示文稿</span>
+          <span class="mchip mchip-blue" style="font-size:14px;padding:4px 11px">PDF</span>
+          <span class="mchip mchip-blue" style="font-size:14px;padding:4px 11px">图表</span>
+          <span class="mchip mchip-blue" style="font-size:14px;padding:4px 11px">CSV</span>
+          <span class="mchip mchip-blue" style="font-size:14px;padding:4px 11px">HTML</span>
+        </div>
+        <div style="margin-top:auto;padding:10px 12px;border-radius:9px;background:#fff;border:1px dashed rgba(0,91,172,.3);font-size:14px;color:var(--ink2);line-height:1.6"><strong style="color:var(--brand)">例：</strong>「把这些交易数据整理成一份 Excel 报表，带汇总和图表」</div>
+      </div>
+      <div style="padding:20px;border-radius:var(--radius);background:linear-gradient(160deg,var(--green-l),#fff);border:1px solid rgba(16,185,129,.15);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px">
+        <div style="width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,var(--green),#34D399);display:grid;place-items:center;font-size:24px">&#x2699;&#xfe0f;</div>
+        <div style="font-size:22px;font-weight:800;color:var(--green)">程序处理</div>
+        <div style="font-size:15.5px;color:var(--ink2);line-height:1.7">在<strong>安全沙箱</strong>里跑一段程序 —— 处理数据、算结果，把中间过程交给机器。</div>
+        <div style="display:flex;flex-direction:column;gap:7px;font-size:15px;color:var(--ink2);line-height:1.6">
+          <div style="display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0"></span>数据清洗与去重、格式转换</div>
+          <div style="display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0"></span>汇总统计、指标计算</div>
+          <div style="display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0"></span>批量处理重复性工作</div>
+          <div style="display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0"></span>算出结果并给出说明</div>
+        </div>
+        <div style="margin-top:auto;padding:10px 12px;border-radius:9px;background:#fff;border:1px dashed rgba(16,185,129,.35);font-size:14px;color:var(--ink2);line-height:1.6"><strong style="color:var(--green)">例：</strong>「帮我把这份流水的成功率和退款率算出来」</div>
+      </div>
+    </div>
+    <div class="tip" style="margin-top:12px;padding:9px 14px;font-size:15px;align-items:center">
+      <span style="font-size:17px;margin-right:3px">&#x1f4a1;</span> 让 AI 帮你「生成一份报表」或「算一个结果」，而不是只能给你一段文字建议 —— 场景演示见后面「文件生成与数据处理」。
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ P13 平台管理（idx 12）════════ -->
+<div class="slide" data-index="12">
+  <div class="blob blob-orange" style="width:260px;height:260px;bottom:-70px;left:30%"></div>
+  <div class="content">
+    <div class="sec-title">平台管理：可控、可审计</div>
+    <div class="sec-sub">让 AI 可控、可审计 —— 不是黑箱，管理层能看清它答得怎么样、用得怎么样</div>
+    <div class="four-col" style="align-items:stretch;gap:16px">
+      <div class="sc-box" style="border-top:3px solid var(--brand);padding:18px 16px;gap:8px">
+        <div style="font-size:30px">&#x1f465;</div>
+        <div style="font-size:19px;font-weight:700;color:var(--brand)">用户与权限</div>
+        <div style="font-size:14.5px;color:var(--ink2);line-height:1.7;flex:1">谁能用、用什么角色、什么权限，清清楚楚 —— 不越界、不错给。<br><span style="color:var(--ink)">· 按角色分配菜单与权限</span><br><span style="color:var(--ink)">· 对外只查自己名下数据</span></div>
+        <div class="chips-row" style="justify-content:flex-start"><span class="mchip mchip-blue">权限清晰</span></div>
+      </div>
+      <div class="sc-box" style="border-top:3px solid var(--accent);padding:18px 16px;gap:8px">
+        <div style="font-size:30px">&#x1f511;</div>
+        <div style="font-size:19px;font-weight:700;color:var(--accent)">应用密钥</div>
+        <div style="font-size:14.5px;color:var(--ink2);line-height:1.7;flex:1">每个接入系统一把钥匙，控制访问范围、限流 —— 谁能调、能调多少，都有数。<br><span style="color:var(--ink)">· 每个接入系统一把钥匙</span><br><span style="color:var(--ink)">· 访问范围与调用限流可控</span></div>
+        <div class="chips-row" style="justify-content:flex-start"><span class="mchip mchip-orange">接入可控</span></div>
+      </div>
+      <div class="sc-box" style="border-top:3px solid var(--green);padding:18px 16px;gap:8px">
+        <div style="font-size:30px">&#x1f4dd;</div>
+        <div style="font-size:19px;font-weight:700;color:var(--green)">对话记录</div>
+        <div style="font-size:14.5px;color:var(--ink2);line-height:1.7;flex:1">所有对话留痕，可检索、可导出 —— 答过什么、用户问了什么，都能回看。<br><span style="color:var(--ink)">· 所有对话自动留痕</span><br><span style="color:var(--ink)">· 支持检索与导出</span></div>
+        <div class="chips-row" style="justify-content:flex-start"><span class="mchip mchip-green">全程留痕</span></div>
+      </div>
+      <div class="sc-box" style="border-top:3px solid var(--purple);padding:18px 16px;gap:8px">
+        <div style="font-size:30px">&#x2b50;</div>
+        <div style="font-size:19px;font-weight:700;color:var(--purple)">质量评估</div>
+        <div style="font-size:14.5px;color:var(--ink2);line-height:1.7;flex:1">回答自动打分、问题归类，运营团队据此持续优化 —— 越用越好。<br><span style="color:var(--ink)">· 回答自动打分</span><br><span style="color:var(--ink)">· 问题归类，反哺知识完善</span></div>
+        <div class="chips-row" style="justify-content:flex-start"><span class="mchip mchip-purple">持续优化</span></div>
+      </div>
+    </div>
+    <div class="tip" style="margin-top:12px;padding:9px 14px;font-size:15px;align-items:center">
+      <span style="font-size:17px;margin-right:3px">&#x1f6e1;&#xfe0f;</span> <strong>AI 不是「黑箱」：</strong>答得怎么样、用得怎么样，都看得见、管得住。
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ P14 分隔页 PART 03（idx 13）════════ -->
+<div class="slide" data-index="13">
+  <div class="divider-bg"></div>
+  <div style="position:absolute;inset:0;z-index:0;opacity:.05;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:27px 27px"></div>
+  <div class="divider-content">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
+      <div style="width:36px;height:3px;border-radius:1.5px;background:var(--accent)"></div>
+      <span style="color:rgba(255,255,255,.6);font-size:18px;letter-spacing:2px">PART 03</span>
+    </div>
+    <h2 style="font-size:54px;font-weight:800;color:#fff;margin-bottom:12px">已发布的服务</h2>
+    <p style="font-size:22px;color:rgba(255,255,255,.7);margin-bottom:33px">已上线的智能助手 · 已验证的业务场景 · 可复用的共创能力</p>
+    <div class="divider-chips">
+      <div class="divider-chip">智能助手</div>
+      <div class="divider-chip">八个业务场景</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ P15 智能助手（idx 14）════════ -->
+<div class="slide" data-index="14">
+  <div class="blob blob-orange" style="width:270px;height:270px;top:-60px;left:40%"></div>
+  <div class="content">
+    <div class="sec-title">智能助手</div>
+    <div class="sec-sub">不同场景，不同人设 —— 平台里住着几位「助手」，各管一摊</div>
+    <div class="four-col" style="align-items:stretch;gap:16px">
+      <div style="padding:18px 16px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);border-top:4px solid var(--fz);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px">
+        <div style="width:40px;height:40px;border-radius:11px;background:var(--fz-l);display:grid;place-items:center;font-size:22px">&#x1f464;</div>
+        <div style="font-size:20px;font-weight:700;color:var(--fz)">发仔（对内）</div>
+        <div style="display:inline-flex;align-self:flex-start;padding:2px 10px;border-radius:99px;background:var(--fz-l);color:var(--fz);font-size:13px;font-weight:700">服务内部员工</div>
+        <div style="font-size:15px;color:var(--ink2);line-height:1.85;flex:1">知识问答<br>内部业务查询<br>联调排障<br>公网搜索<br>平台运行分析</div>
+      </div>
+      <div style="padding:18px 16px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);border-top:4px solid var(--brand);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px">
+        <div style="width:40px;height:40px;border-radius:11px;background:var(--brand-xl);display:grid;place-items:center;font-size:22px">&#x1f4ac;</div>
+        <div style="font-size:20px;font-weight:700;color:var(--brand)">发仔（对外）</div>
+        <div style="display:inline-flex;align-self:flex-start;padding:2px 10px;border-radius:99px;background:var(--brand-xl);color:var(--brand);font-size:13px;font-weight:700">服务商户 / 外部用户</div>
+        <div style="font-size:15px;color:var(--ink2);line-height:1.85;flex:1">知识问答<br>外部业务查询<br>公网搜索<br><span style="color:var(--mut);font-size:13.5px">只查自己名下的数据</span></div>
+      </div>
+      <div style="padding:18px 16px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);border-top:4px solid var(--green);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px">
+        <div style="width:40px;height:40px;border-radius:11px;background:var(--green-l);display:grid;place-items:center;font-size:22px">&#x1f3a7;</div>
+        <div style="font-size:20px;font-weight:700;color:var(--green)">发仔（客服）</div>
+        <div style="display:inline-flex;align-self:flex-start;padding:2px 10px;border-radius:99px;background:var(--green-l);color:var(--green);font-size:13px;font-weight:700">服务持卡人 / 商户</div>
+        <div style="font-size:15px;color:var(--ink2);line-height:1.85;flex:1">交易查询<br>商户服务<br>必要时转人工<br><span style="color:var(--mut);font-size:13.5px">能办就办、办不了转人</span></div>
+      </div>
+      <div style="padding:18px 16px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);border-top:4px solid var(--purple);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px">
+        <div style="width:40px;height:40px;border-radius:11px;background:var(--purple-l);display:grid;place-items:center;font-size:22px">&#x1f9e0;</div>
+        <div style="font-size:20px;font-weight:700;color:var(--purple)">对话助手</div>
+        <div style="display:inline-flex;align-self:flex-start;padding:2px 10px;border-radius:99px;background:var(--purple-l);color:var(--purple);font-size:13px;font-weight:700">服务平台自身</div>
+        <div style="font-size:15px;color:var(--ink2);line-height:1.85;flex:1">自动生成会话标题<br>自动生成会话摘要<br>给回答打分</div>
+      </div>
+    </div>
+    <div class="tip" style="margin-top:12px;padding:9px 14px;font-size:15px;align-items:center">
+      <span style="font-size:17px;margin-right:3px">&#x1f517;</span> 同一套底座，能同时撑起「内部提效」和「外部服务」两条线，不用为每个场景各建一套。
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ P16 场景总览（idx 15）════════ -->
+<div class="slide" data-index="15">
+  <div class="blob blob-blue" style="width:290px;height:290px;bottom:-90px;right:-70px"></div>
+  <div class="content">
+    <div class="sec-title">场景总览</div>
+    <div class="sec-sub" style="margin-bottom:16px">全部基于现有能力与已收录知识，不是规划中的功能；重点的六个场景后面单独展开，其余两个讲稿中简要提及</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:13px;flex:1;min-height:0">
+      <div class="sc-box" style="position:relative;overflow:hidden;border-top:3px solid var(--fz);padding:12px 13px;padding-right:42px;gap:6px">
+        <div style="position:absolute;top:0;right:0;width:50px;height:50px;background:var(--fz);clip-path:polygon(100% 0,100% 100%,0 0)"></div>
+        <div style="position:absolute;top:9px;right:1px;transform:rotate(45deg);color:#fff;font-size:12px;font-weight:700;letter-spacing:1px">通用</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="width:29px;height:29px;border-radius:9px;background:linear-gradient(135deg,var(--fz),#F87171);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;flex-shrink:0">01</span>
+          <div style="font-size:17px;font-weight:700;color:var(--ink);line-height:1.3">知识问答与培训赋能</div>
+        </div>
+        <div class="sc-b" style="flex:1;font-size:14px;line-height:1.6">找制度、找产品参数、做新人培训，答案带引用溯源</div>
+      </div>
+      <div class="sc-box" style="position:relative;overflow:hidden;border-top:3px solid var(--brand);padding:12px 13px;padding-right:42px;gap:6px">
+        <div style="position:absolute;top:0;right:0;width:50px;height:50px;background:var(--brand);clip-path:polygon(100% 0,100% 100%,0 0)"></div>
+        <div style="position:absolute;top:9px;right:1px;transform:rotate(45deg);color:#fff;font-size:12px;font-weight:700;letter-spacing:1px">运营</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="width:29px;height:29px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-l));color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;flex-shrink:0">02</span>
+          <div style="font-size:17px;font-weight:700;color:var(--ink);line-height:1.3">日常商户统计</div>
+        </div>
+        <div class="sc-b" style="flex:1;font-size:14px;line-height:1.6">一句话拉出商户交易概览，交易量、成功率、退款一目了然</div>
+      </div>
+      <div class="sc-box" style="position:relative;overflow:hidden;border-top:3px solid var(--brand);padding:12px 13px;padding-right:42px;gap:6px">
+        <div style="position:absolute;top:0;right:0;width:50px;height:50px;background:var(--brand);clip-path:polygon(100% 0,100% 100%,0 0)"></div>
+        <div style="position:absolute;top:9px;right:1px;transform:rotate(45deg);color:#fff;font-size:12px;font-weight:700;letter-spacing:1px">运营</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="width:29px;height:29px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-l));color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;flex-shrink:0">03</span>
+          <div style="font-size:17px;font-weight:700;color:var(--ink);line-height:1.3">商户资料变更</div>
+        </div>
+        <div class="sc-b" style="flex:1;font-size:14px;line-height:1.6">入网建档、资料变更、门店终端一站式查</div>
+      </div>
+      <div class="sc-box" style="position:relative;overflow:hidden;border-top:3px solid var(--green);padding:12px 13px;padding-right:42px;gap:6px">
+        <div style="position:absolute;top:0;right:0;width:50px;height:50px;background:var(--green);clip-path:polygon(100% 0,100% 100%,0 0)"></div>
+        <div style="position:absolute;top:9px;right:1px;transform:rotate(45deg);color:#fff;font-size:12px;font-weight:700;letter-spacing:1px">市场</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="width:29px;height:29px;border-radius:9px;background:linear-gradient(135deg,var(--green),#34D399);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;flex-shrink:0">04</span>
+          <div style="font-size:17px;font-weight:700;color:var(--ink);line-height:1.3">经营分析</div>
+        </div>
+        <div class="sc-b" style="flex:1;font-size:14px;line-height:1.6">看单店经营是否健康</div>
+      </div>
+      <div class="sc-box" style="position:relative;overflow:hidden;border-top:3px solid var(--green);padding:12px 13px;padding-right:42px;gap:6px">
+        <div style="position:absolute;top:0;right:0;width:50px;height:50px;background:var(--green);clip-path:polygon(100% 0,100% 100%,0 0)"></div>
+        <div style="position:absolute;top:9px;right:1px;transform:rotate(45deg);color:#fff;font-size:12px;font-weight:700;letter-spacing:1px">市场</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="width:29px;height:29px;border-radius:9px;background:linear-gradient(135deg,var(--green),#34D399);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;flex-shrink:0">05</span>
+          <div style="font-size:17px;font-weight:700;color:var(--ink);line-height:1.3">营销与文案生成</div>
+        </div>
+        <div class="sc-b" style="flex:1;font-size:14px;line-height:1.6">门店宣传语、音箱播报文案，说一句特色就能生成</div>
+      </div>
+      <div class="sc-box" style="position:relative;overflow:hidden;border-top:3px solid var(--accent);padding:12px 13px;padding-right:42px;gap:6px">
+        <div style="position:absolute;top:0;right:0;width:50px;height:50px;background:var(--accent);clip-path:polygon(100% 0,100% 100%,0 0)"></div>
+        <div style="position:absolute;top:9px;right:1px;transform:rotate(45deg);color:#fff;font-size:12px;font-weight:700;letter-spacing:1px">研发</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="width:29px;height:29px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#FF9F6B);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;flex-shrink:0">06</span>
+          <div style="font-size:17px;font-weight:700;color:var(--ink);line-height:1.3">接入联调报错</div>
+        </div>
+        <div class="sc-b" style="flex:1;font-size:14px;line-height:1.6">接口报错、报文分析，接入经验沉淀成技能</div>
+      </div>
+      <div class="sc-box" style="position:relative;overflow:hidden;border-top:3px solid var(--purple);padding:12px 13px;padding-right:42px;gap:6px">
+        <div style="position:absolute;top:0;right:0;width:50px;height:50px;background:var(--purple);clip-path:polygon(100% 0,100% 100%,0 0)"></div>
+        <div style="position:absolute;top:9px;right:1px;transform:rotate(45deg);color:#fff;font-size:12px;font-weight:700;letter-spacing:1px">通用</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="width:29px;height:29px;border-radius:9px;background:linear-gradient(135deg,var(--purple),#A78BFA);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;flex-shrink:0">07</span>
+          <div style="font-size:17px;font-weight:700;color:var(--ink);line-height:1.3">文件生成与数据处理</div>
+        </div>
+        <div class="sc-b" style="flex:1;font-size:14px;line-height:1.6">出一份报表、算一个结果，不再手工做表写文档</div>
+      </div>
+      <div class="sc-box" style="position:relative;overflow:hidden;border-top:3px solid var(--teal);padding:12px 13px;padding-right:42px;gap:6px">
+        <div style="position:absolute;top:0;right:0;width:50px;height:50px;background:var(--teal);clip-path:polygon(100% 0,100% 100%,0 0)"></div>
+        <div style="position:absolute;top:9px;right:1px;transform:rotate(45deg);color:#fff;font-size:12px;font-weight:700;letter-spacing:1px">对外</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="width:29px;height:29px;border-radius:9px;background:linear-gradient(135deg,var(--teal),#22C1DC);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;flex-shrink:0">08</span>
+          <div style="font-size:17px;font-weight:700;color:var(--ink);line-height:1.3">对外服务：<br>商户自助与智能客服</div>
+        </div>
+        <div class="sc-b" style="flex:1;font-size:14px;line-height:1.6">商户自助查账户交易，持卡人交易查询能办就办</div>
+      </div>
+    </div>
+    <div class="tip" style="margin-top:12px;padding:9px 14px;font-size:15px;align-items:center">
+      <span style="font-size:17px;margin-right:3px">&#x1f91d;</span> <strong>欢迎补充与拓展：</strong>内蒙古本地的高频场景、常见问题与接入需求。
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ P17 知识问答与培训赋能（idx 16）════════ -->
+<div class="slide" data-index="16">
+  <div class="blob blob-blue" style="width:260px;height:260px;top:-70px;right:-50px"></div>
+  <div class="blob blob-orange" style="width:180px;height:180px;bottom:-50px;left:-30px;opacity:.06"></div>
+  <div class="content">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+      <span style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--fz),#F87171);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;flex-shrink:0">01</span>
+      <div class="sec-title" style="margin:0">知识问答与培训赋能</div>
+    </div>
+    <div class="sec-sub">找产品参数、找接口文档、找版本记录 —— 答案带引用溯源，打开原文就能核对</div>
+    <div style="display:grid;grid-template-columns:1fr 1.15fr;gap:18px;flex:1;min-height:0">
+      <div style="display:flex;flex-direction:column;gap:14px;min-height:0">
+        <div class="sc-box" style="flex:0 0 auto">
+          <div class="sc-h">&#x1f4cc; 场景是什么</div>
+          <div class="sc-b"><div>开发要找接口文档、运营同事查常用Q&A、市场同事找产品手册 —— 过去要么翻文档中心，要么问老同事。<br>现在直接问发仔，<strong>答案附带原文出处</strong>，点开就能核对原文。</div></div>
+        </div>
+        <div class="sc-box" style="flex:1.25">
+          <div class="sc-h" style="width:100%;justify-content:space-between">
+            <span>&#x1f9f5; 这个场景是怎么搭起来的</span>
+            <span style="padding:2px 10px;border-radius:99px;background:var(--brand-xl);color:var(--brand);font-size:15px;font-weight:600;white-space:nowrap">提词 + 接口 + 模型</span>
+          </div>
+          <div class="sc-b" style="gap:9px">
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:8px">
+              <div style="display:flex;gap:9px;align-items:flex-start">
+                <span style="flex-shrink:0;padding:1px 9px;border-radius:6px;background:var(--brand-xl);color:var(--brand);font-size:15px;font-weight:700">&#9312; 提词</span>
+                <div style="font-size:16px;color:var(--ink2);line-height:1.65">问清知识类型（制度 / 产品 / 流程）与适用场景，缺信息就追问，避免泛泛而谈</div>
+              </div>
+              <div style="display:flex;gap:9px;align-items:flex-start">
+                <span style="flex-shrink:0;padding:1px 9px;border-radius:6px;background:var(--green-l);color:var(--green);font-size:15px;font-weight:700">&#9313; 接口</span>
+                <div style="font-size:16px;color:var(--ink2);line-height:1.65">调用三级知识库（公共 + 部门 + 个人）+ 引用溯源，从已收录文档中精准检索</div>
+              </div>
+              <div style="display:flex;gap:9px;align-items:flex-start">
+                <span style="flex-shrink:0;padding:1px 9px;border-radius:6px;background:var(--accent-l);color:var(--accent);font-size:15px;font-weight:700">&#9314; 模型</span>
+                <div style="font-size:16px;color:var(--ink2);line-height:1.65">匹配知识领域、定位相关文档段落，生成结论并附原文链接，支持一键核对原文</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+        <div class="sc-box" style="flex:1">
+          <div class="sc-h" style="width:100%;justify-content:space-between">
+            <span>&#x1f5a5;&#xfe0f; 现场演示</span>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:10px;min-height:0">
+            <div style="flex:1;position:relative;min-height:0;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--border);background:var(--bg)">
+              <img data-zoom="../素材/演示_知识问答.png" src="../素材/演示_知识问答.png" alt="知识问答演示截图" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block">
+            </div>
+            <div style="font-size:16px;color:var(--ink2);line-height:1.7"><strong style="color:var(--brand)">经典问题：</strong>「我有保险商户想接入收付通，应该开通哪些接口」</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ P18 日常商户统计（idx 17）════════ -->
+<div class="slide" data-index="17">
+  <div class="blob blob-blue" style="width:290px;height:290px;bottom:-90px;right:-70px"></div>
+  <div class="content">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+      <span style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-l));color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;flex-shrink:0">02</span>
+      <div class="sec-title" style="margin:0">日常商户统计</div>
+    </div>
+    <div class="sec-sub">商户每天的交易概览 —— 过去要开报表系统自己查、自己算</div>
+    <div style="display:grid;grid-template-columns:1fr 1.15fr;gap:18px;flex:1;min-height:0">
+      <div style="display:flex;flex-direction:column;gap:14px;min-height:0">
+        <div class="sc-box" style="flex:0 0 auto">
+          <div class="sc-h">&#x1f4cc; 场景是什么</div>
+          <div class="sc-b"><div>商户和运营每天都要看交易情况：<strong>做了多少笔、成功率多少、有没有退款</strong>。过去要打开报表系统自己查、自己算。<br>现在一句话问出来，直接给统计结论。</div></div>
+        </div>
+        <div class="sc-box" style="flex:1.25">
+          <div class="sc-h" style="width:100%;justify-content:space-between">
+            <span>&#x1f9f5; 这个场景是怎么搭起来的</span>
+            <span style="padding:2px 10px;border-radius:99px;background:var(--brand-xl);color:var(--brand);font-size:15px;font-weight:600;white-space:nowrap">提词 + 接口 + 模型</span>
+          </div>
+          <div class="sc-b" style="gap:9px">
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:8px">
+              <div style="display:flex;gap:9px;align-items:flex-start">
+                <span style="flex-shrink:0;padding:1px 9px;border-radius:6px;background:var(--brand-xl);color:var(--brand);font-size:15px;font-weight:700">&#9312; 提词</span>
+                <div style="font-size:16px;color:var(--ink2);line-height:1.65">先问清商户号和统计时间（昨天 / 今天 / 某一天），缺参数就追问</div>
+              </div>
+              <div style="display:flex;gap:9px;align-items:flex-start">
+                <span style="flex-shrink:0;padding:1px 9px;border-radius:6px;background:var(--green-l);color:var(--green);font-size:15px;font-weight:700">&#9313; 接口</span>
+                <div style="font-size:16px;color:var(--ink2);line-height:1.65">实时调收付通（交易查询）与商户侧（结算 / 退款），用真实数据说话</div>
+              </div>
+              <div style="display:flex;gap:9px;align-items:flex-start">
+                <span style="flex-shrink:0;padding:1px 9px;border-radius:6px;background:var(--accent-l);color:var(--accent);font-size:15px;font-weight:700">&#9314; 模型</span>
+                <div style="font-size:16px;color:var(--ink2);line-height:1.65">汇总交易笔数、成功金额、成功率等指标，生成统计结论</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+        <div class="sc-box" style="flex:1">
+          <div class="sc-h" style="width:100%;justify-content:space-between">
+            <span>&#x1f5a5;&#xfe0f; 现场演示</span>
+            <a href="https://ai.allinpay.com/web/share/v6bnoYVuyoP6awomRnh" target="_blank" style="display:inline-flex;align-items:center;gap:5px;padding:3px 12px;border-radius:99px;background:var(--brand-xl);font-size:16px;font-weight:600;color:var(--brand);text-decoration:none;white-space:nowrap">&#x1f4ac; 查看对话详情 &rarr;</a>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:10px;min-height:0">
+            <div style="flex:1;position:relative;min-height:0;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--border);background:var(--bg)">
+              <img data-zoom="../素材/演示_场景一_交易查询.png" src="../素材/演示_场景一_交易查询.png" alt="交易查询演示截图" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block">
+            </div>
+            <div style="font-size:16px;color:var(--ink2);line-height:1.7"><strong style="color:var(--brand)">经典问题：</strong>「商户号 XXXXX 昨天的交易情况怎么样」</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ P19 商户资料变更（idx 18）════════ -->
+<div class="slide" data-index="18">
+  <div class="blob blob-orange" style="width:290px;height:290px;top:-90px;left:-80px"></div>
+  <div class="content">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+      <span style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-l));color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;flex-shrink:0">03</span>
+      <div class="sec-title" style="margin:0">商户资料变更</div>
+    </div>
+    <div class="sec-sub">入网、资料变更、门店终端 —— 资料散在多个系统</div>
+    <div style="display:grid;grid-template-columns:1fr 1.15fr;gap:18px;flex:1;min-height:0">
+      <div style="display:flex;flex-direction:column;gap:14px;min-height:0">
+        <div class="sc-box" style="flex:0 0 auto">
+          <div class="sc-h">&#x1f4cc; 场景是什么</div>
+          <div class="sc-b"><div>商户换结算卡、更新证件、查门店与终端，这些资料分散在系统不同的模块中。<br>现在问发仔，档案、门店与终端一次看全。</div></div>
+        </div>
+        <div class="sc-box" style="flex:1.25">
+          <div class="sc-h" style="width:100%;justify-content:space-between">
+            <span>&#x1f9f5; 这个场景是怎么搭起来的</span>
+            <span style="padding:2px 10px;border-radius:99px;background:var(--brand-xl);color:var(--brand);font-size:15px;font-weight:600;white-space:nowrap">提词 + 接口 + 模型</span>
+          </div>
+          <div class="sc-b" style="gap:9px">
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:8px">
+              <div style="display:flex;gap:9px;align-items:flex-start">
+                <span style="flex-shrink:0;padding:1px 9px;border-radius:6px;background:var(--brand-xl);color:var(--brand);font-size:15px;font-weight:700">&#9312; 提词</span>
+                <div style="font-size:16px;color:var(--ink2);line-height:1.65">先确认商户身份与要办的事，再按对应流程给材料清单与步骤，不跨事项混答</div>
+              </div>
+              <div style="display:flex;gap:9px;align-items:flex-start">
+                <span style="flex-shrink:0;padding:1px 9px;border-radius:6px;background:var(--green-l);color:var(--green);font-size:15px;font-weight:700">&#9313; 接口</span>
+                <div style="font-size:16px;color:var(--ink2);line-height:1.65">收银宝（商户 / 门店 / 终端）、收付通（商户档案）、结算与套餐余量</div>
+              </div>
+              <div style="display:flex;gap:9px;align-items:flex-start">
+                <span style="flex-shrink:0;padding:1px 9px;border-radius:6px;background:var(--accent-l);color:var(--accent);font-size:15px;font-weight:700">&#9314; 模型</span>
+                <div style="font-size:16px;color:var(--ink2);line-height:1.65">判断属于哪一类事项，把分散资料拼成一张视图，给出下一步该做什么</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+        <div class="sc-box" style="flex:1">
+          <div class="sc-h" style="width:100%;justify-content:space-between">
+            <span>&#x1f5a5;&#xfe0f; 现场演示</span>
+            <a href="https://ai.allinpay.com/web/share/paUcK6KEHsTAKPSuBHe" target="_blank" style="display:inline-flex;align-items:center;gap:5px;padding:3px 12px;border-radius:99px;background:var(--brand-xl);font-size:16px;font-weight:600;color:var(--brand);text-decoration:none;white-space:nowrap">&#x1f4ac; 查看对话详情 &rarr;</a>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:10px;min-height:0">
+            <div style="flex:1;position:relative;min-height:0;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--border);background:var(--bg)">
+              <img data-zoom="../素材/演示_场景二_商户自助.png" src="../素材/演示_场景二_商户自助.png" alt="商户自助变更演示截图" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block">
+            </div>
+            <div style="font-size:16px;color:var(--ink2);line-height:1.7"><strong style="color:var(--brand)">经典问题：</strong>「这家商户要换结算卡，要走什么流程」</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ P20 接入联调报错（idx 19）════════ -->
+<div class="slide" data-index="19">
+  <div class="blob blob-blue" style="width:290px;height:290px;bottom:-90px;right:-70px"></div>
+  <div class="content">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+      <span style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#FF9F6B);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;flex-shrink:0">06</span>
+      <div class="sec-title" style="margin:0">接入联调报错</div>
+    </div>
+    <div class="sec-sub">接口对接、联调报错、报文分析 —— 对应网络支付类业务</div>
+    <div style="display:grid;grid-template-columns:1fr 1.15fr;gap:18px;flex:1;min-height:0">
+      <div style="display:flex;flex-direction:column;gap:14px;min-height:0">
+        <div class="sc-box" style="flex:0 0 auto">
+          <div class="sc-h">&#x1f4cc; 场景是什么</div>
+          <div class="sc-b"><div>商户或渠道接入时，最容易卡在接口报错与联调排障上：报错码看不懂、报文拿不到、文档找不到对应章节。<br>现在把报错码贴给发仔，直接给排查路径。</div></div>
+        </div>
+        <div class="sc-box" style="flex:1.25">
+          <div class="sc-h" style="width:100%;justify-content:space-between">
+            <span>&#x1f9f5; 这个场景是怎么搭起来的</span>
+            <span style="padding:2px 10px;border-radius:99px;background:var(--brand-xl);color:var(--brand);font-size:15px;font-weight:600;white-space:nowrap">提词 + 接口 + 模型</span>
+          </div>
+          <div class="sc-b" style="gap:9px">
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:8px">
+              <div style="display:flex;gap:9px;align-items:flex-start">
+                <span style="flex-shrink:0;padding:1px 9px;border-radius:6px;background:var(--brand-xl);color:var(--brand);font-size:15px;font-weight:700">&#9312; 提词</span>
+                <div style="font-size:16px;color:var(--ink2);line-height:1.65">先收齐报错码、报文、接口名，按「签名 &rarr; 参数 &rarr; 权限 &rarr; 渠道状态」顺序定位</div>
+              </div>
+              <div style="display:flex;gap:9px;align-items:flex-start">
+                <span style="flex-shrink:0;padding:1px 9px;border-radius:6px;background:var(--green-l);color:var(--green);font-size:15px;font-weight:700">&#9313; 接口</span>
+                <div style="font-size:16px;color:var(--ink2);line-height:1.65">收付通（联调日志、原始报文）、收银宝（日志查询）</div>
+              </div>
+              <div style="display:flex;gap:9px;align-items:flex-start">
+                <span style="flex-shrink:0;padding:1px 9px;border-radius:6px;background:var(--accent-l);color:var(--accent);font-size:15px;font-weight:700">&#9314; 模型</span>
+                <div style="font-size:16px;color:var(--ink2);line-height:1.65">读懂报错码与报文，匹配研发智擎技能包与接口文档，给出排查步骤与依据</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+        <div class="sc-box" style="flex:1">
+          <div class="sc-h" style="width:100%;justify-content:space-between">
+            <span>&#x1f5a5;&#xfe0f; 现场演示</span>
+            <a href="https://ai.allinpay.com/web/share/5ibb9qlO4mfyUh8U9NB" target="_blank" style="display:inline-flex;align-items:center;gap:5px;padding:3px 12px;border-radius:99px;background:var(--brand-xl);font-size:16px;font-weight:600;color:var(--brand);text-decoration:none;white-space:nowrap">&#x1f4ac; 查看对话详情 &rarr;</a>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:10px;min-height:0">
+            <div style="flex:1;position:relative;min-height:0;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--border);background:var(--bg)">
+              <img data-zoom="../素材/演示_场景六_接入联调报错.png" src="../素材/演示_场景六_接入联调报错.png" alt="接入联调报错演示截图" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block">
+            </div>
+            <div style="font-size:16px;color:var(--ink2);line-height:1.7"><strong style="color:var(--brand)">经典问题：</strong>「收付通代付报错'缺失开户行支付行号'是什么原因」</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ P21 文件生成与数据处理（idx 20）════════ -->
+<div class="slide" data-index="20">
+  <div class="blob blob-blue" style="width:260px;height:260px;top:-70px;right:-50px;opacity:.12"></div>
+  <div class="blob blob-orange" style="width:180px;height:180px;bottom:-50px;left:-30px;opacity:.06"></div>
+  <div class="content">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+      <span style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--purple),#A78BFA);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;flex-shrink:0">07</span>
+      <div class="sec-title" style="margin:0;color:var(--purple)">文件生成与数据处理</div>
+    </div>
+    <div class="sec-sub">出一份报表、算一个结果 —— 不用再手工整理数据、做表、写文档</div>
+    <div style="display:grid;grid-template-columns:1fr 1.15fr;gap:18px;flex:1;min-height:0">
+      <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+        <div class="sc-box" style="flex:0 0 auto;padding:16px 18px">
+          <div class="sc-h" style="color:var(--purple)">&#x1f4cc; 场景是什么</div>
+          <div class="sc-b" style="font-size:15.5px;line-height:1.7"><div>需要出报表、出文档、算数据的同事：过去手工整理数据、做表、写文档，重复劳动多。<br>现在一句话把活交给发仔 —— <strong>直接拿到文件或结果</strong>。</div></div>
+        </div>
+        <div class="sc-box" style="flex:1;padding:16px 18px">
+          <div class="sc-h" style="width:100%;justify-content:space-between;color:var(--purple)">
+            <span>&#x1f9f5; 这个场景是怎么搭起来的</span>
+            <span style="padding:2px 10px;border-radius:99px;background:var(--purple-l);color:var(--purple);font-size:14px;font-weight:600;white-space:nowrap">提词 + 工具 + 模型</span>
+          </div>
+          <div class="sc-b" style="gap:8px">
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:7px">
+              <div style="display:flex;gap:9px;align-items:flex-start">
+                <span style="flex-shrink:0;padding:1px 9px;border-radius:6px;background:var(--brand-xl);color:var(--brand);font-size:14px;font-weight:700">&#9312; 提词</span>
+                <div style="font-size:15px;color:var(--ink2);line-height:1.6">问清要什么格式、哪些数据、给谁看，缺信息就追问</div>
+              </div>
+              <div style="display:flex;gap:9px;align-items:flex-start">
+                <span style="flex-shrink:0;padding:1px 9px;border-radius:6px;background:var(--green-l);color:var(--green);font-size:14px;font-weight:700">&#9313; 工具</span>
+                <div style="font-size:15px;color:var(--ink2);line-height:1.6">文件生成（Word / Excel / PPT / 图表）+ 沙箱程序处理</div>
+              </div>
+              <div style="display:flex;gap:9px;align-items:flex-start">
+                <span style="flex-shrink:0;padding:1px 9px;border-radius:6px;background:var(--accent-l);color:var(--accent);font-size:14px;font-weight:700">&#9314; 模型</span>
+                <div style="font-size:15px;color:var(--ink2);line-height:1.6">组织结构、生成文件或跑程序，给出结果与说明</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;min-height:0">
+        <div class="sc-box" style="flex:1;padding:15px 16px;gap:8px">
+          <div class="sc-h" style="width:100%;justify-content:space-between;color:var(--purple)">
+            <span>&#x1f5a5;&#xfe0f; 现场演示</span>
+            <span style="padding:2px 10px;border-radius:99px;background:var(--purple-l);color:var(--purple);font-size:12.5px;font-weight:600">示意 · 内蒙本地演示截图待补</span>
+          </div>
+          <div class="mock">
+            <div class="mock-u">把商户 8888 上个月的交易汇总成一张 Excel 表</div>
+            <div class="mock-a">好的，已按商户号 8888 汇总 2026-11 的交易，生成下面这张表：</div>
+            <div class="mock-card">
+              <div style="display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--green)">&#x1f4ca; 商户交易汇总_2026-11.xlsx</div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;text-align:center">
+                <div style="padding:6px 4px;border-radius:6px;background:var(--green-l)"><div style="font-size:17px;font-weight:800;color:var(--green);line-height:1.2">1,286</div><div style="font-size:11.5px;color:var(--ink2)">交易笔数</div></div>
+                <div style="padding:6px 4px;border-radius:6px;background:var(--green-l)"><div style="font-size:17px;font-weight:800;color:var(--green);line-height:1.2">99.2%</div><div style="font-size:11.5px;color:var(--ink2)">成功率</div></div>
+                <div style="padding:6px 4px;border-radius:6px;background:var(--green-l)"><div style="font-size:16px;font-weight:800;color:var(--green);line-height:1.2">¥386,420</div><div style="font-size:11.5px;color:var(--ink2)">成功金额</div></div>
+              </div>
+              <div style="display:flex;gap:6px;margin-top:8px"><span class="mchip mchip-green">Excel</span><span class="mchip mchip-green">图表</span><span class="mchip mchip-green">可下载</span></div>
+            </div>
+            <div class="mock-note">示意效果 · 内蒙本地演示截图待补</div>
+          </div>
+          <div style="font-size:14.5px;color:var(--ink2);line-height:1.6"><strong style="color:var(--brand)">经典问题：</strong>「把商户 8888 上个月的交易汇总成一张 Excel 表」</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ P22 对外服务：商户自助与智能客服（idx 21）════════ -->
+<div class="slide" data-index="21">
+  <div class="blob blob-blue" style="width:260px;height:260px;top:-70px;right:-50px;opacity:.12"></div>
+  <div class="content">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+      <span style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--teal),#22C1DC);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;flex-shrink:0">08</span>
+      <div class="sec-title" style="margin:0;color:var(--teal)">对外服务：商户自助与智能客服</div>
+    </div>
+    <div class="sec-sub" style="margin-bottom:14px">让商户查得到、让持卡人问得清 —— 大部分查询自助办结，人工留给真正的疑难杂症</div>
+    <div style="display:grid;grid-template-columns:1.08fr 1fr;gap:16px;flex:1;min-height:0">
+      <!-- 左：两张卡片 -->
+      <div style="display:flex;flex-direction:column;gap:10px;min-height:0">
+        <div class="sc-box" style="flex:1;padding:13px 15px;gap:6px">
+          <div class="sc-h" style="color:var(--teal);font-size:16px">&#x1f3ea; 商户服务 —— 外部查询自助化</div>
+          <div style="display:flex;gap:7px;align-items:flex-start;font-size:13.5px;color:var(--ink2);line-height:1.55"><span style="flex-shrink:0;padding:0 7px;border-radius:5px;background:var(--brand-xl);color:var(--brand);font-size:12px;font-weight:700;line-height:1.7">谁用</span><span>收银宝、收付通等商户</span></div>
+          <div style="display:flex;gap:7px;align-items:flex-start;font-size:13.5px;color:var(--ink2);line-height:1.55"><span style="flex-shrink:0;padding:0 7px;border-radius:5px;background:var(--accent-l);color:var(--accent);font-size:12px;font-weight:700;line-height:1.7">痛点</span><span>有交易、结算、账户疑问只能找客服或业务经理，高峰期响应慢</span></div>
+          <div style="display:flex;gap:7px;align-items:flex-start;font-size:13.5px;color:var(--ink2);line-height:1.55"><span style="flex-shrink:0;padding:0 7px;border-radius:5px;background:var(--green-l);color:var(--green);font-size:12px;font-weight:700;line-height:1.7">怎么解</span><span>商户在 H5 或网页里直接问 AI，查账户、查交易、查结算，自助解决；答不了的复杂问题才转人工</span></div>
+          <div style="margin-top:auto;padding:6px 10px;border-radius:7px;background:var(--teal-l);font-size:13px;color:#0E6F86;line-height:1.5;font-weight:600">一句话价值：让商户的大部分查询「自助办结」，把人工留给真正的疑难杂症。</div>
+        </div>
+        <div class="sc-box" style="flex:1;padding:13px 15px;gap:6px">
+          <div class="sc-h" style="color:var(--teal);font-size:16px">&#x1f3a7; 智能客服 —— 持卡人交易服务</div>
+          <div style="display:flex;gap:7px;align-items:flex-start;font-size:13.5px;color:var(--ink2);line-height:1.55"><span style="flex-shrink:0;padding:0 7px;border-radius:5px;background:var(--brand-xl);color:var(--brand);font-size:12px;font-weight:700;line-height:1.7">谁用</span><span>持卡人、收银宝商户</span></div>
+          <div style="display:flex;gap:7px;align-items:flex-start;font-size:13.5px;color:var(--ink2);line-height:1.55"><span style="flex-shrink:0;padding:0 7px;border-radius:5px;background:var(--accent-l);color:var(--accent);font-size:12px;font-weight:700;line-height:1.7">痛点</span><span>查交易、办业务，传统客服处理慢、口径不一</span></div>
+          <div style="display:flex;gap:7px;align-items:flex-start;font-size:13.5px;color:var(--ink2);line-height:1.55"><span style="flex-shrink:0;padding:0 7px;border-radius:5px;background:var(--green-l);color:var(--green);font-size:12px;font-weight:700;line-height:1.7">怎么解</span><span>持卡人交易查询、商户服务由 AI 直接处理；需要人工时无缝转接 <strong>95193</strong></span></div>
+          <div style="margin-top:auto;padding:6px 10px;border-radius:7px;background:var(--teal-l);font-size:13px;color:#0E6F86;line-height:1.5;font-weight:600">一句话价值：能办就办、办不了转人，提升服务效率与一致性。</div>
+        </div>
+      </div>
+      <!-- 右：现场演示 -->
+      <div class="sc-box" style="padding:14px 15px;gap:8px;min-height:0">
+        <div class="sc-h" style="width:100%;justify-content:space-between;color:var(--teal)">
+          <span>&#x1f5a5;&#xfe0f; 现场演示</span>
+          <span style="padding:2px 10px;border-radius:99px;background:var(--teal-l);color:var(--teal);font-size:12.5px;font-weight:600">示意 · 内蒙本地演示截图待补</span>
+        </div>
+        <div class="mock" style="gap:7px;padding:10px 12px">
+          <div style="font-size:12px;font-weight:700;color:var(--teal);letter-spacing:1px">商户自助 · 一句话查结算</div>
+          <div class="mock-u" style="font-size:13px;padding:6px 10px">我这个月结算了多少？</div>
+          <div class="mock-a" style="font-size:13px;padding:6px 10px">本月已结算 <strong>12 笔</strong>，合计 <strong>¥86,420</strong>，最近一笔 12-20 到账。</div>
+          <div style="height:1px;background:var(--border);margin:2px 0"></div>
+          <div style="font-size:12px;font-weight:700;color:var(--teal);letter-spacing:1px">智能客服 · 持卡人交易查询</div>
+          <div class="mock-u" style="font-size:13px;padding:6px 10px">帮我查一下昨天那笔交易</div>
+          <div class="mock-a" style="font-size:13px;padding:6px 10px">已查到 12-20 一笔 <strong>¥128.00</strong> 消费…需要人工可回复「转人工」，为您转接 95193。</div>
+          <div class="mock-note">示意效果 · 内蒙本地演示截图待补</div>
+        </div>
+        <div style="font-size:13.5px;color:var(--ink2);line-height:1.55"><strong style="color:var(--brand)">经典问题：</strong>「我这个月结算了多少？」 / 「帮我查一下昨天那笔交易」</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ P23 分隔页 PART 04（idx 22）════════ -->
+<div class="slide" data-index="22">
+  <div class="divider-bg"></div>
+  <div style="position:absolute;inset:0;z-index:0;opacity:.05;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:27px 27px"></div>
+  <div class="divider-content">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
+      <div style="width:36px;height:3px;border-radius:1.5px;background:var(--green)"></div>
+      <span style="color:rgba(255,255,255,.6);font-size:18px;letter-spacing:2px">PART 04</span>
+    </div>
+    <h2 style="font-size:56px;font-weight:800;color:#fff;margin-bottom:12px">接入与共创</h2>
+    <p style="font-size:22px;color:rgba(255,255,255,.7);margin-bottom:24px">四种接入方式 · 已开放的能力 · 能做的边界 · 改进的方向 —— 欢迎一起参与</p>
+    <div class="divider-chips">
+      <div class="divider-chip">接入方式</div>
+      <div class="divider-chip">共创支持</div>
+      <div class="divider-chip">边界与方向</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ P24 四种接入方式（idx 23）════════ -->
+<div class="slide" data-index="23">
+  <div class="blob blob-blue" style="width:280px;height:280px;bottom:-80px;right:-60px;opacity:.12"></div>
+  <div class="content">
+    <div class="sec-title">四种接入方式</div>
+    <div class="sec-sub">业务线专注做业务，AI 底座智多星来做 —— 不需要懂 AI 底层，按自己的情况选一种方式</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:15px;flex:1;min-height:0">
+      <div style="padding:17px 15px;border-radius:var(--radius);background:linear-gradient(160deg,var(--brand-xl),#fff);border:1px solid rgba(0,91,172,.15);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:8px"><span style="width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-l));color:#fff;display:grid;place-items:center;font-size:19px">&#x1f50c;</span><span style="font-size:13px;font-weight:700;color:var(--mut)">方式 01</span></div>
+        <div style="font-size:19px;font-weight:700;color:var(--brand)">业务能力挂接</div>
+        <div style="font-size:14px;color:var(--ink2);line-height:1.65;flex:1"><strong style="color:var(--ink)">适合：</strong>想让 AI 调用自己的业务功能（查账户、查交易等）<br><span style="display:block;margin-top:6px"><strong style="color:var(--ink)">要做什么：</strong>提供业务接口；可自己搭对接服务，或让平台代建</span></div>
+        <div class="chips-row" style="justify-content:flex-start"><span class="mchip mchip-blue">有接口</span></div>
+      </div>
+      <div style="padding:17px 15px;border-radius:var(--radius);background:linear-gradient(160deg,var(--green-l),#fff);border:1px solid rgba(16,185,129,.15);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:8px"><span style="width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--green),#34D399);color:#fff;display:grid;place-items:center;font-size:19px">&#x1f5bc;&#xfe0f;</span><span style="font-size:13px;font-weight:700;color:var(--mut)">方式 02</span></div>
+        <div style="font-size:19px;font-weight:700;color:var(--green)">页面嵌入</div>
+        <div style="font-size:14px;color:var(--ink2);line-height:1.65;flex:1"><strong style="color:var(--ink)">适合：</strong>想在自己系统里嵌一个 AI 对话窗口<br><span style="display:block;margin-top:6px"><strong style="color:var(--ink)">要做什么：</strong>页面里嵌一个链接即可</span></div>
+        <div class="chips-row" style="justify-content:flex-start"><span class="mchip mchip-green">有页面</span></div>
+      </div>
+      <div style="padding:17px 15px;border-radius:var(--radius);background:linear-gradient(160deg,var(--accent-l),#fff);border:1px solid rgba(255,107,53,.15);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:8px"><span style="width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#FF9F6B);color:#fff;display:grid;place-items:center;font-size:19px">&#x1f310;</span><span style="font-size:13px;font-weight:700;color:var(--mut)">方式 03</span></div>
+        <div style="font-size:19px;font-weight:700;color:var(--accent)">开放接口调用</div>
+        <div style="font-size:14px;color:var(--ink2);line-height:1.65;flex:1"><strong style="color:var(--ink)">适合：</strong>有自己的前端，想自己调 AI 能力<br><span style="display:block;margin-top:6px"><strong style="color:var(--ink)">要做什么：</strong>按标准协议调用，用应用密钥鉴权</span></div>
+        <div class="chips-row" style="justify-content:flex-start"><span class="mchip mchip-orange">有前端</span></div>
+      </div>
+      <div style="padding:17px 15px;border-radius:var(--radius);background:linear-gradient(160deg,var(--purple-l),#fff);border:1px solid rgba(124,58,237,.15);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:8px"><span style="width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--purple),#A78BFA);color:#fff;display:grid;place-items:center;font-size:19px">&#x1f504;</span><span style="font-size:13px;font-weight:700;color:var(--mut)">方式 04</span></div>
+        <div style="font-size:19px;font-weight:700;color:var(--purple)">对接已有 AI 应用</div>
+        <div style="font-size:14px;color:var(--ink2);line-height:1.65;flex:1"><strong style="color:var(--ink)">适合：</strong>已经用了第三方 AI 应用，想接进平台统一计量<br><span style="display:block;margin-top:6px"><strong style="color:var(--ink)">要做什么：</strong>按约定协议对接</span></div>
+        <div class="chips-row" style="justify-content:flex-start"><span class="mchip mchip-purple">已有应用</span></div>
+      </div>
+    </div>
+    <div style="margin-top:12px;padding:10px 15px;border-radius:var(--radius-sm);background:linear-gradient(135deg,var(--brand-xl),#E8F4FD);border:1px solid rgba(0,91,172,.12);display:flex;align-items:center;gap:10px">
+      <span style="font-size:17px;flex-shrink:0">&#x1f381;</span>
+      <div style="font-size:14px;color:var(--ink);line-height:1.6"><strong style="color:var(--brand)">接入后得到什么：</strong>一个能查、能办、能答的 AI 助手，直接服务自己的用户 · 平台统一的知识库、权限、审计、质量评估 · 不用自己维护大模型、检索、调度这些底层</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ P25 共创支持·已开放能力（idx 24）════════ -->
+<div class="slide" data-index="24">
+  <div class="blob blob-orange" style="width:300px;height:300px;bottom:-90px;left:-70px"></div>
+  <div class="content">
+    <div class="sec-title">共创支持</div>
+    <div class="sec-sub">有想法、有经验、有系统 —— 总有一条路径，把你们和智多星连起来</div>
+    <div style="display:flex;gap:16px;flex:1;min-height:0;align-items:stretch">
+      <div style="flex:1;padding:18px;border-radius:var(--radius);background:linear-gradient(160deg,var(--brand-xl),#fff);border:1px solid rgba(0,91,172,.15);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px">
+        <div style="width:39px;height:39px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-l));display:grid;place-items:center;font-size:22px">&#x1f916;</div>
+        <h3 style="font-size:19px;font-weight:700;color:var(--brand)">Agent · 智能体</h3>
+        <div style="font-size:15px;color:var(--ink2);line-height:1.8;flex:1">你有想法，想要一个贴合自己业务的智能体 —— 走 Agent 这条路。现成的三个方向可以直接用，也可以基于框架搭一个自己的，从使用者变成搭建者。</div>
+        <div style="padding:8px 11px;border-radius:10px;background:rgba(0,91,172,.07);border:1px dashed rgba(0,91,172,.3);font-size:13.5px;color:var(--ink2);line-height:1.6"><strong style="color:var(--brand)">智多星已备好：</strong>装配框架、开发规范、示例智能体。</div>
+        <div class="chips-row" style="justify-content:flex-start"><span class="mchip mchip-blue">有想法</span><span class="mchip mchip-blue">建 Agent</span></div>
+      </div>
+      <div style="flex:1;padding:18px;border-radius:var(--radius);background:linear-gradient(160deg,var(--green-l),#fff);border:1px solid rgba(16,185,129,.15);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px">
+        <div style="width:39px;height:39px;border-radius:10px;background:linear-gradient(135deg,var(--green),#34D399);display:grid;place-items:center;font-size:22px">&#x1f9e9;</div>
+        <h3 style="font-size:19px;font-weight:700;color:var(--green)">Skills · 技能包</h3>
+        <div style="font-size:15px;color:var(--ink2);line-height:1.8;flex:1">你有一套工作流或经验，想让更多人反复用 —— 走 Skills 这条路。把固定流程抽象成技能包，一次沉淀、长期复用，智多星提供示例参考。</div>
+        <div style="padding:8px 11px;border-radius:10px;background:rgba(16,185,129,.07);border:1px dashed rgba(16,185,129,.35);font-size:13.5px;color:var(--ink2);line-height:1.6"><strong style="color:var(--green)">智多星已备好：</strong>技能包模板、沉淀规范、示例参考</div>
+        <div class="chips-row" style="justify-content:flex-start"><span class="mchip mchip-green">有经验</span><span class="mchip mchip-green">沉淀 Skill</span></div>
+      </div>
+      <div style="flex:1;padding:18px;border-radius:var(--radius);background:linear-gradient(160deg,var(--accent-l),#fff);border:1px solid rgba(255,107,53,.15);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px">
+        <div style="width:39px;height:39px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#FF9F6B);display:grid;place-items:center;font-size:22px">&#x1f310;</div>
+        <h3 style="font-size:19px;font-weight:700;color:var(--accent)">MCP · 开放接入</h3>
+        <div style="font-size:15px;color:var(--ink2);line-height:1.8;flex:1">你有一套系统，想让它拥有智多星的 AI 能力 —— 走 MCP 这条路。通过标准 MCP 协议接入，分公司的系统就能直接调用智多星的知识库、数据接口和智能服务，由发仔统一对外服务。</div>
+        <div style="padding:8px 11px;border-radius:10px;background:rgba(255,107,53,.07);border:1px dashed rgba(255,107,53,.35);font-size:13.5px;color:var(--ink2);line-height:1.6"><strong style="color:var(--accent)">智多星已备好：</strong>MCP 接入规范、联调支持、示例服务</div>
+        <div class="chips-row" style="justify-content:flex-start"><span class="mchip mchip-orange">有系统</span><span class="mchip mchip-orange">MCP 接入</span></div>
+      </div>
+    </div>
+    <div style="margin-top:10px;display:flex;gap:12px">
+      <div class="tip" style="flex:1;padding:10px 16px;font-size:14px;align-items:center">
+        &#x1f4bb; <strong>AI Coding 支持：</strong>可打包 SDK 给发仔学习，生成符合通联规范的接入代码，让商户接入效率极大提升。
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ P26 边界与方向（idx 25）════════ -->
+<div class="slide" data-index="25">
+  <div class="blob blob-orange" style="width:260px;height:260px;top:-70px;right:-50px"></div>
+  <div class="blob blob-blue" style="width:180px;height:180px;bottom:-50px;left:-30px;opacity:.06"></div>
+  <div class="content">
+    <div class="sec-title">边界与方向</div>
+    <div class="sec-sub" style="margin-bottom:14px">坦诚讲清边界，也讲清我们打算怎么补齐 —— 欢迎一起排优先级</div>
+    <div class="two-col" style="gap:16px;flex:1;min-height:0">
+      <!-- 左栏 -->
+      <div style="display:flex;flex-direction:column;gap:8px;min-height:0">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="padding:2px 11px;border-radius:12px;background:var(--accent-l);color:var(--accent);font-size:14px;font-weight:700">目前的能力边界</span>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:10px;padding:9px 13px;border-radius:10px;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);box-shadow:var(--shadow)">
+          <div style="width:24px;height:24px;border-radius:7px;background:var(--accent-l);color:var(--accent);display:grid;place-items:center;font-size:14px;font-weight:700;flex-shrink:0">1</div>
+          <div><div style="font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.4">以查询为主、部分事项可办理</div><div style="font-size:13.5px;color:var(--ink2);line-height:1.55">终端报备等明确办理流程可发起；涉及资金与核心改动，还是走原有流程，尽量 AI 初审、人工确认。</div></div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:10px;padding:9px 13px;border-radius:10px;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);box-shadow:var(--shadow)">
+          <div style="width:24px;height:24px;border-radius:7px;background:var(--accent-l);color:var(--accent);display:grid;place-items:center;font-size:14px;font-weight:700;flex-shrink:0">2</div>
+          <div><div style="font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.4">知识覆盖仍在补齐</div><div style="font-size:13.5px;color:var(--ink2);line-height:1.55">未收录进知识库的内容，AI 答不准 —— 需要各部门持续供数</div></div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:10px;padding:9px 13px;border-radius:10px;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);box-shadow:var(--shadow)">
+          <div style="width:24px;height:24px;border-radius:7px;background:var(--accent-l);color:var(--accent);display:grid;place-items:center;font-size:14px;font-weight:700;flex-shrink:0">3</div>
+          <div><div style="font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.4">场景方案仍在扩充</div><div style="font-size:13.5px;color:var(--ink2);line-height:1.55">8 个业务场景已就位，更多深入的、本地的场景仍需持续补充</div></div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:10px;padding:9px 13px;border-radius:10px;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);box-shadow:var(--shadow)">
+          <div style="width:24px;height:24px;border-radius:7px;background:var(--accent-l);color:var(--accent);display:grid;place-items:center;font-size:14px;font-weight:700;flex-shrink:0">4</div>
+          <div><div style="font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.4">数据范围和周期</div><div style="font-size:13.5px;color:var(--ink2);line-height:1.55">目前数据仅支持收付通、收银宝的本地数据，超过 1 个月以上以及通联全域系统的数据暂无法获取</div></div>
+        </div>
+      </div>
+      <!-- 右栏 -->
+      <div style="display:flex;flex-direction:column;gap:8px;min-height:0">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="padding:2px 11px;border-radius:12px;background:var(--brand-xl);color:var(--brand);font-size:14px;font-weight:700">改进方向</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:9px;padding:11px 14px;border-radius:10px;background:linear-gradient(160deg,var(--brand-xl),#fff);border:1px solid rgba(0,91,172,.15);box-shadow:var(--shadow)">
+          <span style="padding:2px 11px;border-radius:12px;background:var(--brand);color:#fff;font-size:14px;font-weight:700;flex-shrink:0">近期</span>
+          <div style="font-size:14px;color:var(--ink2);line-height:1.55"><strong style="color:var(--ink)">场景分批上线</strong> —— 高频场景优先，逐步覆盖更多岗位</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:9px;padding:11px 14px;border-radius:10px;background:linear-gradient(160deg,var(--accent-l),#fff);border:1px solid rgba(255,107,53,.15);box-shadow:var(--shadow)">
+          <span style="padding:2px 11px;border-radius:12px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;flex-shrink:0">中期</span>
+          <div style="font-size:14px;color:var(--ink2);line-height:1.55"><strong style="color:var(--ink)">知识与数据扩容</strong> —— 持续扩充知识库、接入更多系统接口</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:9px;padding:11px 14px;border-radius:10px;background:linear-gradient(160deg,var(--green-l),#fff);border:1px solid rgba(16,185,129,.15);box-shadow:var(--shadow)">
+          <span style="padding:2px 11px;border-radius:12px;background:var(--green);color:#fff;font-size:14px;font-weight:700;flex-shrink:0">长期</span>
+          <div style="font-size:14px;color:var(--ink2);line-height:1.55"><strong style="color:var(--ink)">分公司共创生态</strong> —— MCP 开放接入，分公司自建应用统一调度</div>
+        </div>
+        <!-- 五个不是 -->
+        <div style="margin-top:auto;padding:9px 12px;border-radius:10px;background:#fff;border:1px dashed var(--border)">
+          <div style="font-size:13px;font-weight:700;color:var(--mut);margin-bottom:5px">换个说法：智多星不是 ——</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px">
+            <span style="padding:2px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--border);font-size:12px;color:var(--ink2)">不是某一个具体业务系统</span>
+            <span style="padding:2px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--border);font-size:12px;color:var(--ink2)">不是业务数据的拥有者</span>
+            <span style="padding:2px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--border);font-size:12px;color:var(--ink2)">不是通用大模型厂商的替代品</span>
+            <span style="padding:2px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--border);font-size:12px;color:var(--ink2)">不是业务规则的执行者</span>
+            <span style="padding:2px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--border);font-size:12px;color:var(--ink2)">不是只服务一个前端的聊天机器人</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:10px;padding:9px 15px;border-radius:var(--radius);background:linear-gradient(160deg,#ECFDF5,#fff);border:1px solid rgba(16,185,129,.18);display:flex;align-items:center;gap:10px">
+      <span style="font-size:17px">&#x1f91d;</span>
+      <div style="font-size:14.5px;color:var(--ink2);line-height:1.6">这些是目前真实的短板。也想借今天听听各位的情况 —— 你们觉得哪一块最该先补？</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ P27 结束页（idx 26）════════ -->
+<div class="slide" data-index="26">
+  <div class="closing-bg"></div>
+  <div style="position:absolute;inset:0;z-index:0;opacity:.04;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:30px 30px"></div>
+  <div class="closing-content">
+    <div style="width:42px;height:3px;border-radius:2px;background:var(--accent);margin-bottom:18px"></div>
+    <h2 style="font-size:46px;font-weight:800;margin-bottom:6px;line-height:1.3">欢迎交流</h2>
+    <div style="font-size:20px;font-weight:700;color:var(--accent);margin-bottom:20px;letter-spacing:1px">有问题，找发仔</div>
+    <div style="display:flex;gap:14px;margin-bottom:18px;justify-content:center;align-items:stretch">
+      <div style="padding:16px 26px;border-radius:14px;background:var(--brand);border:1px solid rgba(255,255,255,.2);color:#fff;text-align:center;min-width:170px;box-shadow:0 4px 16px rgba(0,91,172,.35)">
+        <div style="font-size:28px;margin-bottom:4px">&#x1f464;</div>
+        <div style="font-size:18px;font-weight:700;margin-bottom:3px">体验发仔</div>
+        <div style="font-size:14px;color:rgba(255,255,255,.8)">登录直接提问</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.55);margin-top:5px">ai.allinpay.com</div>
+      </div>
+      <div style="padding:14px 22px;border-radius:12px;background:rgba(255,255,255,.10);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.13);color:#fff;text-align:center;min-width:150px">
+        <div style="font-size:26px;margin-bottom:5px">&#x1f517;</div>
+        <div style="font-size:17px;font-weight:700;margin-bottom:3px">接入系统</div>
+        <div style="font-size:15px;color:rgba(255,255,255,.6)">对接你的业务</div>
+      </div>
+      <div style="padding:14px 22px;border-radius:12px;background:rgba(255,255,255,.10);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.13);color:#fff;text-align:center;min-width:150px">
+        <div style="font-size:26px;margin-bottom:5px">&#x1f91d;</div>
+        <div style="font-size:17px;font-weight:700;margin-bottom:3px">共创场景</div>
+        <div style="font-size:15px;color:rgba(255,255,255,.6)">提需求 · 供知识</div>
+      </div>
+    </div>
+    <div style="width:100%;max-width:1060px;margin:0 auto 20px;padding:11px 20px;border-radius:12px;background:rgba(255,255,255,.08);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;gap:14px">
+      <div style="flex:0 0 auto;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:20px">&#x1f4f0;</div>
+      <div style="flex:0 0 auto;text-align:left">
+        <div style="font-size:17px;font-weight:800;color:#fff">最新资讯获取途径</div>
+        <div style="font-size:14px;color:rgba(255,255,255,.6);margin-top:2px">文档中心 · 通联企微 · 公司OA官网</div>
+      </div>
+      <div style="flex:1"></div>
+      <div style="display:flex;gap:12px">
+        <div style="text-align:center">
+          <div style="width:72px;height:72px;border-radius:8px;overflow:hidden;border:2px solid rgba(255,255,255,.45);background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2)"><img data-zoom="../素材/资讯_文档中心.png" src="../素材/资讯_文档中心.png" alt="文档中心" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+          <div style="font-size:12px;color:rgba(255,255,255,.85);margin-top:3px">文档中心</div>
+        </div>
+        <div style="text-align:center">
+          <div style="width:72px;height:72px;border-radius:8px;overflow:hidden;border:2px solid rgba(255,255,255,.45);background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2)"><img data-zoom="../素材/资讯_通联企微.png" src="../素材/资讯_通联企微.png" alt="通联企微" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+          <div style="font-size:12px;color:rgba(255,255,255,.85);margin-top:3px">通联企微</div>
+        </div>
+        <div style="text-align:center">
+          <div style="width:72px;height:72px;border-radius:8px;overflow:hidden;border:2px solid rgba(255,255,255,.45);background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2)"><img data-zoom="../素材/资讯_公司OA官网.png" src="../素材/资讯_公司OA官网.png" alt="公司OA官网" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+          <div style="font-size:12px;color:rgba(255,255,255,.85);margin-top:3px">公司OA官网</div>
+        </div>
+      </div>
+    </div>
+    <div style="font-size:50px;font-weight:800;letter-spacing:3px;margin-bottom:10px">谢谢大家</div>
+  </div>
+</div>
+
+</div><!-- /deck -->
+
+<!-- NAVIGATION -->
+<div class="nav" id="nav">
+  <button id="prev" onclick="go(-1)">&#x2190;</button>
+  <div class="dots" id="dots"></div>
+  <span id="counter" style="min-width:36px;text-align:center;font-weight:600"></span>
+  <button id="next" onclick="go(1)">&#x2192;</button>
+</div>
+
+<div class="lb" id="lb">
+  <div class="lb-close" id="lbClose">&#x2715;</div>
+  <img id="lbImg" src="" alt="">
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const total = slides.length;
+let cur = 0;
+
+function render() {
+  slides.forEach((s, i) => {
+    s.classList.remove('active', 'exit');
+    if (i === cur) s.classList.add('active');
+    else if (i < cur) s.classList.add('exit');
+  });
+  document.getElementById('counter').textContent = `${cur + 1} / ${total}`;
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').disabled = cur === total - 1;
+  const dots = document.getElementById('dots');
+  dots.innerHTML = '';
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement('span');
+    if (i === cur) d.classList.add('on');
+    d.onclick = () => { cur = i; render(); };
+    dots.appendChild(d);
+  }
+  if (location.hash.replace('#', '') !== String(cur + 1)) {
+    history.replaceState(null, '', '#' + (cur + 1));
+  }
+}
+
+function go(dir) {
+  const next = cur + dir;
+  if (next >= 0 && next < total) { cur = next; render(); }
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); go(1); }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); go(-1); }
+  if (e.key === 'Home') { cur = 0; render(); }
+  if (e.key === 'End') { cur = total - 1; render(); }
+});
+
+/* 支持 URL hash 直达指定页（如 #5 → 第 5 页） */
+(function () {
+  let h = parseInt(location.hash.replace('#', ''), 10);
+  if (!isNaN(h) && h >= 1 && h <= total) cur = h - 1;
+  window.addEventListener('hashchange', function () {
+    let n = parseInt(location.hash.replace('#', ''), 10);
+    if (!isNaN(n) && n >= 1 && n <= total) { cur = n - 1; render(); }
+  });
+})();
+
+/* 截图点击放大：对带 data-zoom 的图片生效 */
+(function () {
+  var lb = document.getElementById('lb'),
+      lbImg = document.getElementById('lbImg'),
+      lbCap = document.getElementById('lbCap'),
+      lbClose = document.getElementById('lbClose');
+  function closeLb() { lb.classList.remove('on'); lbImg.src = ''; }
+  document.querySelectorAll('img[data-zoom]').forEach(function (im) {
+    im.addEventListener('click', function (e) {
+      e.stopPropagation();
+      lbImg.src = im.getAttribute('data-zoom') || im.src;
+      lbCap.textContent = im.getAttribute('alt') || '';
+      lb.classList.add('on');
+    });
+  });
+  lb.addEventListener('click', closeLb);
+  lbClose.addEventListener('click', closeLb);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+})();
+
+render();
+</script>
+</body>
+</html>
