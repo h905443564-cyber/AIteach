@@ -539,20 +539,24 @@ img[data-zoom],.deck img{cursor:zoom-in}
 <!-- ════════ P8 知识库（idx 7）════════ -->
 <div class="slide p8" data-index="7">
   <style>
-    .p8 .kb-main{display:grid;grid-template-columns:1.08fr 1fr;gap:20px;align-items:stretch}
-    .p8 .kb-cover{background:linear-gradient(160deg,var(--brand-xl),#fff);border:1px solid rgba(0,91,172,.15);box-shadow:var(--shadow);border-radius:var(--radius);padding:11px 18px;display:flex;flex-direction:column}
+    .p8 .kb-main{display:grid;grid-template-columns:1.08fr 1fr;gap:20px;align-items:stretch;min-height:302px}
+    .p8 .kb-cover{background:linear-gradient(155deg,#EAF3FC 0%,#fff 62%);border:1px solid rgba(0,91,172,.14);box-shadow:var(--shadow);border-radius:var(--radius);padding:16px 22px 14px;display:flex;flex-direction:column;justify-content:space-between}
     .p8 .kb-cover-head{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:700;color:var(--ink);line-height:1.35}
-    .p8 .kb-badge{margin-left:auto;padding:2px 10px;border-radius:99px;background:#fff;border:1px solid var(--border);font-size:15px;color:var(--mut);font-weight:600;line-height:1.5}
-    .p8 .kb-stats{display:flex;align-items:baseline;gap:14px;margin-top:4px}
-    .p8 .kb-stats b{font-size:38px;font-weight:800;color:var(--brand);line-height:1.1}
-    .p8 .kb-stats b.grn{color:var(--green)}
-    .p8 .kb-stats span{font-size:16px;color:var(--ink2);margin-left:2px}
-    .p8 .kb-stats i{width:1px;height:24px;background:var(--border);align-self:center}
-    .p8 .kb-themes{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;margin-top:8px}
-    .p8 .kb-theme{--tc:var(--brand);display:flex;flex-direction:column;justify-content:center;gap:2px;padding:6px 11px;border-radius:8px;background:#fff;border:1px solid var(--border);border-left:3px solid var(--tc);min-height:0}
-    .p8 .kb-theme-h{display:flex;align-items:center;gap:6px;font-size:16.5px;font-weight:700;color:var(--tc);line-height:1.3}
-    .p8 .kb-theme p{font-size:15px;color:var(--ink2);line-height:1.42}
-    .p8 .kb-usable{margin-top:6px;padding:4px 10px;border-radius:7px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.26);font-size:15px;font-weight:600;color:#047857;line-height:1.45}
+    .p8 .kb-badge{margin-left:auto;padding:2px 10px;border-radius:99px;background:#fff;border:1px solid rgba(0,91,172,.16);font-size:15px;color:var(--brand);font-weight:600;line-height:1.5}
+    .p8 .kb-stats{display:flex;align-items:baseline;gap:13px}
+    .p8 .kb-stat{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+    .p8 .kb-stat b{font-size:46px;font-weight:800;line-height:1;color:var(--brand);letter-spacing:-1.2px}
+    .p8 .kb-stat b.grn{color:var(--green)}
+    .p8 .kb-stat span{font-size:16px;font-weight:700;color:var(--ink2);line-height:1.3}
+    .p8 .kb-stat + .kb-stat{padding-left:13px;border-left:1px solid rgba(0,91,172,.16)}
+    .p8 .kb-band{display:grid;grid-template-columns:repeat(4,1fr);border-radius:9px;background:linear-gradient(90deg,#003D75,#0A64B4 55%,#1E7CCB);box-shadow:0 3px 10px rgba(0,61,117,.18);overflow:hidden}
+    .p8 .kb-band span{padding:9px 4px;text-align:center;color:#fff;font-size:16px;font-weight:700;line-height:1.4;letter-spacing:.2px}
+    .p8 .kb-band span + span{border-left:1px solid rgba(255,255,255,.22)}
+    .p8 .kb-scope{font-size:15.5px;color:var(--ink2);line-height:1.6}
+    .p8 .kb-scope b{color:var(--brand-d);font-weight:700}
+    .p8 .kb-usable{padding-top:8px;border-top:1px dashed rgba(0,91,172,.2);display:flex;align-items:center;gap:8px;font-size:15.5px;color:var(--ink2);line-height:1.5}
+    .p8 .kb-usable i{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:15px;font-style:normal;font-weight:800}
+    .p8 .kb-usable b{color:var(--ink);font-weight:700}
     .p8 .kb-right{display:flex;flex-direction:column}
     .p8 .kb-tiers{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px}
     .p8 .kb-tier{flex:1;border-radius:10px;padding:10px 16px;text-align:center;color:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center;gap:2px;line-height:1.3}
@@ -577,31 +581,15 @@ img[data-zoom],.deck img{cursor:zoom-in}
       <div class="kb-cover">
         <div class="kb-cover-head"><span>&#x1f4da;</span><span>公共知识库覆盖</span><span class="kb-badge">公共知识库口径</span></div>
         <div class="kb-stats">
-          <div><b>87</b><span>篇文档</span></div>
-          <i></i>
-          <div><b>12</b><span>个业务域</span></div>
-          <i></i>
-          <div><b class="grn">2000+</b><span>知识已入库</span></div>
+          <div class="kb-stat"><b>87</b><span>篇文档</span></div>
+          <div class="kb-stat"><b class="grn">2000+</b><span>知识已入库</span></div>
+          <div class="kb-stat"><b>12</b><span>个业务域</span></div>
         </div>
-        <div class="kb-themes">
-          <div class="kb-theme" style="--tc:var(--brand)">
-            <div class="kb-theme-h"><span>&#x1f9e9;</span><span>产品与接口</span></div>
-            <p>收银宝、云商通 2.0、跨境、收付通等主力业务线的手册与接口文档</p>
-          </div>
-          <div class="kb-theme" style="--tc:var(--green)">
-            <div class="kb-theme-h"><span>&#x1f4c8;</span><span>运营与营销</span></div>
-            <p>营销、连锁通、运营等日常业务材料</p>
-          </div>
-          <div class="kb-theme" style="--tc:var(--accent)">
-            <div class="kb-theme-h"><span>&#x1f3a7;</span><span>客服与问答</span></div>
-            <p>客服知识文档，可直接问答引用</p>
-          </div>
-          <div class="kb-theme" style="--tc:var(--purple)">
-            <div class="kb-theme-h"><span>&#x1f6e1;&#xfe0f;</span><span>合规与风控</span></div>
-            <p>业务与风险合规等规范文档</p>
-          </div>
+        <div class="kb-band">
+          <span>产品与接口</span><span>运营与营销</span><span>客服与问答</span><span>合规与风控</span>
         </div>
-        <div class="kb-usable">&#x2705; 已接入发仔问答：回答带原文出处，可点回原文核对</div>
+        <div class="kb-scope">从产品手册、接口文档到运营材料、客服与合规规范，<br>均已沉淀为<b>可检索、可引用</b>的知识，随问随取。</div>
+        <div class="kb-usable"><i>&#x2713;</i><span><b>已接入发仔问答</b>：回答附原文出处，可一键点回原文核对</span></div>
       </div>
       <div class="kb-right">
         <div class="kb-tiers">
